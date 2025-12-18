@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React Interview Questions - Senior Level</title>
+    <style>
+        @media print {
+            button {
+                display: none;
+            }
+
+            body {
+                background: white;
+                color: black;
+                max-width: 100%;
+                padding: 20px;
+            }
+
+            h1 {
+                color: #1e40af;
+                -webkit-text-fill-color: #1e40af;
+                page-break-after: avoid;
+            }
+
+            h2 {
+                color: #6d28d9;
+                page-break-after: avoid;
+                page-break-inside: avoid;
+            }
+
+            h3 {
+                color: #334155;
+                page-break-after: avoid;
+            }
+
+            pre {
+                background: #f1f5f9;
+                border: 1px solid #cbd5e1;
+                page-break-inside: avoid;
+            }
+
+            code {
+                color: #1e293b;
+                background: #f1f5f9;
+            }
+
+            a {
+                color: #1e40af;
+                text-decoration: underline;
+            }
+
+            blockquote {
+                background: #f8fafc;
+                border-left: 4px solid #6d28d9;
+                color: #1e293b;
+                page-break-inside: avoid;
+            }
+
+            table {
+                page-break-inside: avoid;
+            }
+
+            th {
+                background: #e2e8f0;
+                color: #1e293b;
+            }
+
+            tr:nth-child(even) {
+                background: #f8fafc;
+            }
+
+            tr:hover {
+                background: inherit;
+            }
+
+            td {
+                color: #334155;
+            }
+
+            hr {
+                border-color: #cbd5e1;
+                page-break-after: always;
+            }
+
+            #toc-container {
+                page-break-after: always;
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            line-height: 1.7;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #0f0f1e 0%, #1a1a2e 100%);
+            color: #e4e4e7;
+            min-height: 100vh;
+        }
+
+        h1 {
+            color: #60a5fa;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #3b82f6;
+            background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        h2 {
+            color: #a78bfa;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            padding-left: 15px;
+            border-left: 4px solid #8b5cf6;
+        }
+
+        h3 {
+            color: #94a3b8;
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        pre {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid #334155;
+            border-left: 4px solid #3b82f6;
+            padding: 20px;
+            overflow-x: auto;
+            border-radius: 8px;
+            margin: 15px 0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+        }
+
+        code {
+            font-family: 'Fira Code', 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 14px;
+            color: #e0e7ff;
+            line-height: 1.6;
+        }
+
+        p {
+            margin: 15px 0;
+            color: #cbd5e1;
+            font-size: 1rem;
+        }
+
+        strong {
+            color: #fbbf24;
+            font-weight: 600;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #334155;
+            margin: 50px 0;
+            opacity: 0.5;
+        }
+
+        ul {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+
+        li {
+            margin: 8px 0;
+            color: #cbd5e1;
+            position: relative;
+        }
+
+        li::marker {
+            color: #60a5fa;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: #1e293b;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+        }
+
+        th,
+        td {
+            border: 1px solid #334155;
+            padding: 15px;
+            text-align: left;
+        }
+
+        th {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: #ffffff;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.875rem;
+            letter-spacing: 0.05em;
+        }
+
+        tr:nth-child(even) {
+            background-color: #0f172a;
+        }
+
+        tr:hover {
+            background-color: #1e293b;
+            transition: background-color 0.2s ease;
+        }
+
+        td {
+            color: #cbd5e1;
+        }
+
+        blockquote {
+            background: #1e293b;
+            border-left: 4px solid #8b5cf6;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+            color: #e0e7ff;
+            font-style: italic;
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+
+        /* Code syntax highlighting hints */
+        pre code {
+            display: block;
+        }
+    </style>
+
+
+
+
+
+    <script>
+        // Check authorization before loading content
+        (function () {
+            // Check if URL has isAuthorized=true parameter
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('isAuthorized') === 'true') {
+                localStorage.setItem('isAuthorized', 'true');
+            }
+
+            // Check if user is authorized
+            const isAuthorized = localStorage.getItem('isAuthorized');
+            if (isAuthorized !== 'true') {
+                window.location.href = 'unauthorized.html';
+            }
+        })();
+    </script>
+
+</head>
+
+<body>
+    <h1>Senior-Level React Interview Questions</h1>
+
+    <button onclick="window.print()">Save as PDF</button>
+    <p>Below is a <strong>senior-level, real-world React tricky interview question list</strong>, <strong>with code
+            examples</strong>, covering <strong>hooks, rendering, performance, state, closures, reconciliation,
+            concurrency, and common traps</strong>.</p>
+    <p>These are exactly the kinds of questions used to filter <strong>mid → senior → staff</strong> engineers.</p>
+
+
+
+    <h1>📚 Table of Contents</h1>
+
+    <div id="toc-container"></div>
+
+    <script>
+        // Generate Table of Contents
+        document.addEventListener('DOMContentLoaded', function () {
+            const h2Elements = document.querySelectorAll('h2');
+            const tocContainer = document.getElementById('toc-container');
+
+            // Create table of contents array
+            const tocItems = Array.from(h2Elements).map((h2, index) => {
+                // Add an ID to each h2 if it doesn't have one
+                if (!h2.id) {
+                    h2.id = `section-${index}`;
+                }
+
+                // Extract title and remove leading number pattern (e.g., "1. ", "10. ", "100. ")
+                let title = h2.textContent;
+                title = title.replace(/^\d+\.\s*/, '');
+
+                return {
+                    title: title,
+                    id: h2.id,
+                    index: index
+                };
+            });
+
+            // Create TOC list
+            const tocList = document.createElement('ol');
+            tocList.style.cssText = 'padding-left: 20px; margin: 20px 0;';
+
+            tocItems.forEach(item => {
+                const li = document.createElement('li');
+                li.style.cssText = 'margin: 8px 0;';
+
+                const link = document.createElement('a');
+                link.href = `#${item.id}`;
+                link.textContent = item.title;
+                link.style.cssText = 'color: #60a5fa; text-decoration: none; transition: color 0.2s;';
+
+                // Smooth scroll on click
+                link.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.getElementById(item.id);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+
+                // Hover effect
+                link.addEventListener('mouseenter', function () {
+                    this.style.color = '#93c5fd';
+                });
+
+                link.addEventListener('mouseleave', function () {
+                    this.style.color = '#60a5fa';
+                });
+
+                li.appendChild(link);
+                tocList.appendChild(li);
+            });
+
+            tocContainer.appendChild(tocList);
+        });
+    </script>
+
+    <hr>
+
+    <h2>1. Why is <code>useEffect(async () =&gt; {})</code> not recommended?</h2>
+    <p>❌ <strong>Wrong</strong></p>
+    <pre><code>useEffect(async () =&gt; {
+  const data = await fetchData();
+  setData(data);
+}, []);</code></pre>
+
+    <p>✅ <strong>Correct</strong></p>
+    <pre><code>useEffect(() =&gt; {
+  let mounted = true;
+
+  async function load() {
+    const data = await fetchData();
+    if (mounted) setData(data);
+  }
+
+  load();
+  return () =&gt; { mounted = false; };
+}, []);</code></pre>
+
+    <p>📌 <code>useEffect</code> expects a <strong>cleanup function</strong>, not a Promise.</p>
+
+    <hr>
+
+    <h2>2. What is a stale closure?</h2>
+    <pre><code>function Counter() {
+  const [count, setCount] = useState(0);
+
+  useEffect(() =&gt; {
+    setInterval(() =&gt; {
+      console.log(count); // always 0 ❌
+    }, 1000);
+  }, []);
+}</code></pre>
+
+    <p>✅ <strong>Fix</strong></p>
+    <pre><code>useEffect(() =&gt; {
+  setInterval(() =&gt; {
+    setCount(c =&gt; c + 1);
+  }, 1000);
+}, []);</code></pre>
+
+    <p>📌 Closures capture <strong>initial state</strong>, not updated state.</p>
+
+    <hr>
+
+    <h2>3. Why shouldn't you use array index as a key?</h2>
+    <pre><code>items.map((item, index) =&gt; (
+  &lt;Item key={index} /&gt;
+));</code></pre>
+
+    <p>❌ Causes:</p>
+    <ul>
+        <li>Incorrect DOM reuse</li>
+        <li>Broken animations</li>
+        <li>State jumping between items</li>
+    </ul>
+
+    <p>✅ <strong>Correct</strong></p>
+    <pre><code>items.map(item =&gt; (
+  &lt;Item key={item.id} /&gt;
+));</code></pre>
+
+    <hr>
+
+    <h2>4. When does <code>useMemo</code> NOT help?</h2>
+    <pre><code>const value = useMemo(() =&gt; compute(), []);</code></pre>
+
+    <p>❌ If:</p>
+    <ul>
+        <li>Computation is cheap</li>
+        <li>Component rarely re-renders</li>
+        <li>Dependencies change often</li>
+    </ul>
+
+    <p>📌 <code>useMemo</code> is a <strong>performance hint</strong>, not a guarantee.</p>
+
+    <hr>
+
+    <h2>5. <code>useCallback</code> vs inline function trap</h2>
+    <pre><code>const handleClick = () =&gt; doSomething();</code></pre>
+
+    <p>❌ Causes child re-render if passed as prop.</p>
+
+    <p>✅</p>
+    <pre><code>const handleClick = useCallback(() =&gt; {
+  doSomething();
+}, []);</code></pre>
+
+    <p>📌 Use <strong>only when passing to memoized children</strong>.</p>
+
+    <hr>
+
+    <h2>6. Why does this cause infinite re-renders?</h2>
+    <pre><code>useEffect(() =&gt; {
+  setCount(count + 1);
+}, [count]);</code></pre>
+
+    <p>🔁 <code>count</code> changes → effect runs → updates <code>count</code></p>
+
+    <p>✅ Fix:</p>
+    <pre><code>useEffect(() =&gt; {
+  setCount(c =&gt; c + 1);
+}, []);</code></pre>
+
+    <hr>
+
+    <h2>7. What happens if you mutate state directly?</h2>
+    <p>❌</p>
+    <pre><code>state.user.name = "John";
+setState(state);</code></pre>
+
+    <p>✅</p>
+    <pre><code>setState({
+  ...state,
+  user: { ...state.user, name: "John" }
+});</code></pre>
+
+    <p>📌 React relies on <strong>reference equality</strong>.</p>
+
+    <hr>
+
+    <h2>8. Why doesn't this re-render?</h2>
+    <pre><code>const ref = useRef(0);
+
+ref.current++;</code></pre>
+
+    <p>📌 <code>useRef</code> <strong>does not trigger re-render</strong>.</p>
+    <p>Use state if UI must update.</p>
+
+    <hr>
+
+    <h2>9. Difference between <code>useEffect</code> and <code>useLayoutEffect</code>?</h2>
+    <pre><code>useLayoutEffect(() =&gt; {
+  // DOM measurements
+});</code></pre>
+
+    <ul>
+        <li><code>useEffect</code> → after paint</li>
+        <li><code>useLayoutEffect</code> → <strong>before paint</strong> (blocks rendering)</li>
+    </ul>
+
+    <p>📌 Use sparingly.</p>
+
+    <hr>
+
+    <h2>10. Controlled vs uncontrolled input trap</h2>
+    <p>❌ Switching modes</p>
+    <pre><code>&lt;input value={value} /&gt;</code></pre>
+
+    <p>then later:</p>
+    <pre><code>&lt;input defaultValue="x" /&gt;</code></pre>
+
+    <p>📌 React warns: <strong>cannot switch control mode</strong></p>
+
+    <hr>
+
+    <h2>11. Why does this child re-render?</h2>
+    <pre><code>const Child = React.memo(({ onClick }) =&gt; {});</code></pre>
+
+    <pre><code>&lt;Child onClick={() =&gt; doSomething()} /&gt;</code></pre>
+
+    <p>❌ Inline function = new reference each render</p>
+
+    <p>✅ Fix with <code>useCallback</code></p>
+
+    <hr>
+
+    <h2>12. What is React reconciliation?</h2>
+    <pre><code>&lt;div&gt;
+  &lt;A /&gt;
+  &lt;B /&gt;
+&lt;/div&gt;</code></pre>
+
+    <p>Changing order without keys:</p>
+    <pre><code>&lt;div&gt;
+  &lt;B /&gt;
+  &lt;A /&gt;
+&lt;/div&gt;</code></pre>
+
+    <p>📌 React matches by <strong>position</strong>, not component name.</p>
+
+    <hr>
+
+    <h2>13. Why is lifting state sometimes bad?</h2>
+    <ul>
+        <li>Causes unnecessary re-renders</li>
+        <li>Prop drilling</li>
+        <li>Tight coupling</li>
+    </ul>
+
+    <p>✅ Use:</p>
+    <ul>
+        <li>Context</li>
+        <li>Colocation</li>
+        <li>Composition</li>
+    </ul>
+
+    <hr>
+
+    <h2>14. Why does Context cause performance issues?</h2>
+    <pre><code>const value = { theme, toggle };
+&lt;Context.Provider value={value}&gt;</code></pre>
+
+    <p>❌ New object every render → all consumers re-render</p>
+
+    <p>✅</p>
+    <pre><code>const value = useMemo(() =&gt; ({ theme, toggle }), [theme]);</code></pre>
+
+    <hr>
+
+    <h2>15. Why does <code>React.memo</code> not work here?</h2>
+    <pre><code>const Comp = React.memo(({ data }) =&gt; {});</code></pre>
+
+    <pre><code>&lt;Comp data={{ a: 1 }} /&gt;</code></pre>
+
+    <p>📌 New object reference every render</p>
+
+    <hr>
+
+    <h2>16. Difference: state vs ref</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Feature</th>
+                <th>useState</th>
+                <th>useRef</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Triggers render</td>
+                <td>✅</td>
+                <td>❌</td>
+            </tr>
+            <tr>
+                <td>Persist value</td>
+                <td>✅</td>
+                <td>✅</td>
+            </tr>
+            <tr>
+                <td>Async updates</td>
+                <td>✅</td>
+                <td>❌</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <hr>
+
+    <h2>17. Why batching matters</h2>
+    <pre><code>setA(1);
+setB(2);</code></pre>
+
+    <p>📌 React batches updates → <strong>one render</strong></p>
+
+    <p>Async example:</p>
+    <pre><code>setTimeout(() =&gt; {
+  setA(1);
+  setB(2);
+}, 0);</code></pre>
+
+    <p>React 18 ✅ batches async too.</p>
+
+    <hr>
+
+    <h2>18. What is <code>flushSync</code>?</h2>
+    <pre><code>flushSync(() =&gt; {
+  setState(1);
+});</code></pre>
+
+    <p>📌 Forces immediate render (dangerous, rare use).</p>
+
+    <hr>
+
+    <h2>19. What is StrictMode double rendering?</h2>
+    <pre><code>&lt;React.StrictMode&gt;
+  &lt;App /&gt;
+&lt;/React.StrictMode&gt;</code></pre>
+
+    <ul>
+        <li>Runs effects twice (DEV only)</li>
+        <li>Detects unsafe side effects</li>
+    </ul>
+
+    <p>📌 <strong>Not a bug</strong></p>
+
+    <hr>
+
+    <h2>20. What is a memory leak in React?</h2>
+    <pre><code>useEffect(() =&gt; {
+  setInterval(() =&gt; {}, 1000);
+}, []);</code></pre>
+
+    <p>❌ Missing cleanup</p>
+
+    <p>✅</p>
+    <pre><code>useEffect(() =&gt; {
+  const id = setInterval(() =&gt; {}, 1000);
+  return () =&gt; clearInterval(id);
+}, []);</code></pre>
+
+    <hr>
+
+    <h2>21. Why is derived state an anti-pattern?</h2>
+    <p>❌</p>
+    <pre><code>const [fullName, setFullName] = useState(
+  props.first + props.last
+);</code></pre>
+
+    <p>✅</p>
+    <pre><code>const fullName = props.first + props.last;</code></pre>
+
+    <hr>
+
+    <h2>22. What is render props?</h2>
+    <pre><code>&lt;DataFetcher render={data =&gt; &lt;UI data={data} /&gt;} /&gt;</code></pre>
+
+    <p>📌 Alternative to HOCs.</p>
+
+    <hr>
+
+    <h2>23. Why Suspense can break data fetching?</h2>
+    <pre><code>&lt;Suspense fallback="Loading"&gt;
+  &lt;Component /&gt;
+&lt;/Suspense&gt;</code></pre>
+
+    <p>📌 Requires <strong>concurrent-compatible data fetching</strong></p>
+
+    <hr>
+
+    <h2>24. What is virtualization?</h2>
+    <pre><code>import { FixedSizeList } from "react-window";</code></pre>
+
+    <p>📌 Renders only visible rows → massive performance gain.</p>
+
+    <hr>
+
+    <h2>25. Why this breaks memoization?</h2>
+    <pre><code>const config = { dark: true };
+useEffect(() =&gt; {}, [config]);</code></pre>
+
+    <p>📌 New object → dependency always changes</p>
+
+    <hr>
+
+    <h2>26. Why is <code>setState</code> async?</h2>
+    <pre><code>setCount(1);
+console.log(count); // old value</code></pre>
+
+    <p>📌 State updates are <strong>scheduled</strong>, not immediate.</p>
+
+    <hr>
+
+    <h2>27. Why shouldn't you fetch in render?</h2>
+    <p>❌</p>
+    <pre><code>const data = fetch("/api");</code></pre>
+
+    <p>📌 Side effects belong in <code>useEffect</code>.</p>
+
+    <hr>
+
+    <h2>28. What is prop drilling vs composition?</h2>
+    <p>❌</p>
+    <pre><code>&lt;A&gt;&lt;B&gt;&lt;C data={x} /&gt;&lt;/B&gt;&lt;/A&gt;</code></pre>
+
+    <p>✅</p>
+    <pre><code>&lt;A&gt;
+  {x =&gt; &lt;C data={x} /&gt;}
+&lt;/A&gt;</code></pre>
+
+    <hr>
+
+    <h2>29. Why fragments help?</h2>
+    <pre><code>&lt;&gt;
+  &lt;A /&gt;
+  &lt;B /&gt;
+&lt;/&gt;</code></pre>
+
+    <p>📌 No extra DOM nodes.</p>
+
+    <hr>
+
+    <h2>30. What is the biggest React interview trap?</h2>
+    <p>👉 <strong>Optimizing before measuring</strong></p>
+
+    <p>📌 Performance comes from:</p>
+    <ul>
+        <li>Profiling</li>
+        <li>Memoization only when needed</li>
+        <li>Correct keys</li>
+        <li>Avoiding unnecessary renders</li>
+    </ul>
+
+    <hr>
+
+    <h2>31. Why does this component re-render even with <code>React.memo</code>?</h2>
+    <pre><code>const Child = React.memo(({ user }) =&gt; {
+  console.log("render");
+  return null;
+});
+
+function Parent() {
+  const user = { name: "Ali" };
+  return &lt;Child user={user} /&gt;;
+}</code></pre>
+
+    <p>📌 <code>user</code> is a <strong>new object every render</strong></p>
+
+    <p>✅ Fix:</p>
+    <pre><code>const user = useMemo(() =&gt; ({ name: "Ali" }), []);</code></pre>
+
+    <hr>
+
+    <h2>32. Why does <code>useEffect</code> run twice in React 18?</h2>
+    <pre><code>useEffect(() =&gt; {
+  console.log("effect");
+}, []);</code></pre>
+
+    <p>📌 In <strong>StrictMode (DEV)</strong>:</p>
+    <ul>
+        <li>Mount → Cleanup → Mount again</li>
+        <li>Detects unsafe side effects</li>
+    </ul>
+
+    <p>❗ Production runs once.</p>
+
+    <hr>
+
+    <h2>33. Difference between <code>useEffect</code> cleanup &amp; unmount?</h2>
+    <pre><code>useEffect(() =&gt; {
+  console.log("mount");
+  return () =&gt; console.log("cleanup");
+}, []);</code></pre>
+
+    <p>Cleanup runs:</p>
+    <ul>
+        <li>On unmount</li>
+        <li>Before next effect execution</li>
+    </ul>
+
+    <hr>
+
+    <h2>34. Why is this fetch duplicated?</h2>
+    <pre><code>useEffect(() =&gt; {
+  fetch("/api");
+}, []);</code></pre>
+
+    <p>📌 StrictMode double-invokes effects in DEV.</p>
+
+    <p>✅ Use:</p>
+    <ul>
+        <li>AbortController</li>
+        <li>Idempotent APIs</li>
+        <li>Server caching</li>
+    </ul>
+
+    <hr>
+
+    <h2>35. Why does this state update behave unexpectedly?</h2>
+    <pre><code>setCount(count + 1);
+setCount(count + 1);</code></pre>
+
+    <p>❌ Result: <code>+1</code></p>
+
+    <p>✅ Correct:</p>
+    <pre><code>setCount(c =&gt; c + 1);
+setCount(c =&gt; c + 1);</code></pre>
+
+    <p>📌 Functional updates avoid stale state.</p>
+
+    <hr>
+
+    <h2>36. Why does this cause a race condition?</h2>
+    <pre><code>useEffect(() =&gt; {
+  fetchData().then(setData);
+}, [query]);</code></pre>
+
+    <p>📌 Fast-changing <code>query</code> can resolve out of order.</p>
+
+    <p>✅ Fix:</p>
+    <pre><code>let ignore = false;
+fetchData().then(d =&gt; {
+  if (!ignore) setData(d);
+});
+return () =&gt; { ignore = true };</code></pre>
+
+    <hr>
+
+    <h2>37. What is tearing in React?</h2>
+    <p>📌 When concurrent renders read <strong>inconsistent shared state</strong></p>
+
+    <p>Solution:</p>
+    <ul>
+        <li>Use <code>useSyncExternalStore</code></li>
+        <li>Avoid mutable globals</li>
+    </ul>
+
+    <hr>
+
+    <h2>38. Why is <code>useState</code> initializer a function?</h2>
+    <pre><code>useState(expensiveFn());</code></pre>
+
+    <p>❌ Runs every render</p>
+
+    <p>✅</p>
+    <pre><code>useState(() =&gt; expensiveFn());</code></pre>
+
+    <p>📌 Lazy initialization.</p>
+
+    <hr>
+
+    <h2>39. Difference: <code>useRef</code> vs closure variable?</h2>
+    <pre><code>let count = 0;</code></pre>
+
+    <p>❌ Resets every render</p>
+
+    <pre><code>const ref = useRef(0);</code></pre>
+
+    <p>✅ Persists across renders <strong>without re-render</strong></p>
+
+    <hr>
+
+    <h2>40. Why does this infinite loop happen?</h2>
+    <pre><code>const handler = () =&gt; setCount(count + 1);
+
+useEffect(() =&gt; {
+  handler();
+}, [handler]);</code></pre>
+
+    <p>📌 <code>handler</code> recreated each render</p>
+
+    <p>✅ Fix:</p>
+    <pre><code>const handler = useCallback(() =&gt; {
+  setCount(c =&gt; c + 1);
+}, []);</code></pre>
+
+    <hr>
+
+    <h2>41. Why is <code>useCallback</code> sometimes useless?</h2>
+    <pre><code>const fn = useCallback(() =&gt; {}, [count]);</code></pre>
+
+    <p>📌 Dependency changes → new function anyway</p>
+
+    <p>Rule:</p>
+    <blockquote>
+        <p>Memoization is useful <strong>only if dependencies are stable</strong></p>
+    </blockquote>
+
+    <hr>
+
+    <h2>42. Why does this break SSR?</h2>
+    <pre><code>window.addEventListener("resize", fn);</code></pre>
+
+    <p>📌 <code>window</code> is undefined on server</p>
+
+    <p>✅ Fix:</p>
+    <pre><code>useEffect(() =&gt; {
+  window.addEventListener("resize", fn);
+}, []);</code></pre>
+
+    <hr>
+
+    <h2>43. What is hydration mismatch?</h2>
+    <pre><code>&lt;div&gt;{Date.now()}&lt;/div&gt;</code></pre>
+
+    <p>📌 Server HTML ≠ Client HTML</p>
+
+    <p>❌ Causes warning &amp; re-render</p>
+
+    <hr>
+
+    <h2>44. Why is Context not a state manager?</h2>
+    <p>📌 Problems:</p>
+    <ul>
+        <li>No selectors</li>
+        <li>No partial subscriptions</li>
+        <li>All consumers re-render</li>
+    </ul>
+
+    <p>Use:</p>
+    <ul>
+        <li>Zustand</li>
+        <li>Redux</li>
+        <li>Jotai</li>
+        <li>Recoil</li>
+    </ul>
+
+    <hr>
+
+    <h2>45. Why does this break <code>useEffect</code> deps rule?</h2>
+    <pre><code>useEffect(() =&gt; {
+  doSomething(a, b);
+}, []);</code></pre>
+
+    <p>📌 Missing dependencies → stale values</p>
+
+    <p>✅ Either:</p>
+    <pre><code>[a, b]</code></pre>
+    <p>or intentionally stable refs</p>
+
+    <hr>
+
+    <h2>46. Why does this event handler see old state?</h2>
+    <pre><code>function onClick() {
+  console.log(count);
+}</code></pre>
+
+    <p>📌 Handler is created during render → closure</p>
+
+    <p>✅ Use refs if needed:</p>
+    <pre><code>const countRef = useRef(count);</code></pre>
+
+    <hr>
+
+    <h2>47. What is <code>useTransition</code> used for?</h2>
+    <pre><code>const [isPending, startTransition] = useTransition();
+
+startTransition(() =&gt; {
+  setSearch(query);
+});</code></pre>
+
+    <p>📌 Marks updates as <strong>non-urgent</strong></p>
+    <ul>
+        <li>Keeps UI responsive</li>
+        <li>Avoids blocking renders</li>
+    </ul>
+
+    <hr>
+
+    <h2>48. Why is <code>useDeferredValue</code> useful?</h2>
+    <pre><code>const deferred = useDeferredValue(value);</code></pre>
+
+    <p>📌 Delays expensive renders<br>
+        📌 Great for search &amp; filtering</p>
+
+    <hr>
+
+    <h2>49. Why does this break memoization?</h2>
+    <pre><code>&lt;Component style={{ color: "red" }} /&gt;</code></pre>
+
+    <p>📌 Inline objects always change</p>
+
+    <p>✅ Fix:</p>
+    <pre><code>const style = useMemo(() =&gt; ({ color: "red" }), []);</code></pre>
+
+    <hr>
+
+    <h2>50. What is the difference between render &amp; commit phase?</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Phase</th>
+                <th>What happens</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Render</td>
+                <td>Pure calculation</td>
+            </tr>
+            <tr>
+                <td>Commit</td>
+                <td>DOM mutations</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p>📌 Side effects must run <strong>after commit</strong></p>
+
+    <hr>
+
+    <h2>51. Why is <code>children</code> sometimes better than props?</h2>
+    <pre><code>&lt;Modal&gt;
+  &lt;Form /&gt;
+&lt;/Modal&gt;</code></pre>
+
+    <p>📌 Improves:</p>
+    <ul>
+        <li>Composition</li>
+        <li>Reusability</li>
+        <li>Testability</li>
+    </ul>
+
+    <hr>
+
+    <h2>52. Why does this list scroll jump?</h2>
+    <pre><code>items.unshift(newItem);</code></pre>
+
+    <p>📌 Keys shift → DOM reuse breaks</p>
+
+    <hr>
+
+    <h2>53. Why does this break controlled input?</h2>
+    <pre><code>&lt;input value={value || ""} /&gt;</code></pre>
+
+    <p>📌 <code>0</code>, <code>false</code> become empty</p>
+
+    <p>✅ Fix:</p>
+    <pre><code>value ?? ""</code></pre>
+
+    <hr>
+
+    <h2>54. What is render-as-you-fetch?</h2>
+    <p>📌 Data fetching starts <strong>before render</strong><br>
+        📌 Used with Suspense + cache</p>
+
+    <hr>
+
+    <h2>55. Why does this leak memory?</h2>
+    <pre><code>useEffect(() =&gt; {
+  document.addEventListener("click", fn);
+}, []);</code></pre>
+
+    <p>❌ Missing cleanup</p>
+
+    <hr>
+
+    <h2>56. Why shouldn't you store JSX in state?</h2>
+    <pre><code>setState(&lt;Component /&gt;);</code></pre>
+
+    <p>📌 JSX is derived data → compute during render</p>
+
+    <hr>
+
+    <h2>57. What is the "state colocation" principle?</h2>
+    <p>📌 Keep state <strong>as close as possible</strong> to where it's used<br>
+        Avoid global state by default.</p>
+
+    <hr>
+
+    <h2>58. Why is <code>forwardRef</code> needed?</h2>
+    <pre><code>const Input = forwardRef((props, ref) =&gt; (
+  &lt;input ref={ref} /&gt;
+));</code></pre>
+
+    <p>📌 Refs don't pass like props.</p>
+
+    <hr>
+
+    <h2>59. Why does this break accessibility?</h2>
+    <pre><code>&lt;div onClick={submit} /&gt;</code></pre>
+
+    <p>📌 Missing keyboard support</p>
+
+    <p>✅ Use <code>&lt;button&gt;</code></p>
+
+    <hr>
+
+    <h2>60. Ultimate React interview killer question</h2>
+    <p>👉 <strong>"When would you NOT use React?"</strong></p>
+
+    <p>Correct answer:</p>
+    <ul>
+        <li>Static content</li>
+        <li>Simple forms</li>
+        <li>No interactivity</li>
+        <li>Performance-critical DOM work</li>
+    </ul>
+
+    <hr>
+    <h2>61. Why does this component remount instead of re-render?</h2>
+    <pre><code>&lt;Component key={Math.random()} /&gt;</code></pre>
+
+    <p>📌 Changing <code>key</code> forces <strong>full remount</strong></p>
+
+    <ul>
+        <li>State lost</li>
+        <li>Effects re-run</li>
+    </ul>
+
+    <hr>
+
+    <h2>62. Why is this <code>useEffect</code> dependency wrong?</h2>
+    <pre><code>useEffect(() =&gt; {
+  fetchData(user.id);
+}, [user]);</code></pre>
+
+    <p>📌 Object reference changes → effect reruns</p>
+
+    <p>✅ Better:</p>
+    <pre><code>[user.id]</code></pre>
+
+    <hr>
+
+    <h2>63. Why does this cause unnecessary re-renders?</h2>
+    <pre><code>const value = { count, setCount };
+
+&lt;Context.Provider value={value}&gt;</code></pre>
+
+    <p>📌 New object every render</p>
+
+    <p>✅ Fix:</p>
+    <pre><code>const value = useMemo(() =&gt; ({ count, setCount }), [count]);</code></pre>
+
+    <hr>
+
+    <h2>64. Why does <code>setState</code> inside render crash?</h2>
+    <pre><code>if (count === 0) {
+  setCount(1);
+}</code></pre>
+
+    <p>📌 Render must be <strong>pure</strong><br>
+        ❌ Infinite loop</p>
+
+    <hr>
+
+    <h2>65. Why does this break memoization?</h2>
+    <pre><code>const Child = React.memo(({ fn }) =&gt; {});
+
+&lt;Child fn={() =&gt; doSomething()} /&gt;</code></pre>
+
+    <p>📌 Inline function = new reference</p>
+
+    <hr>
+
+    <h2>66. What happens if you call hooks conditionally?</h2>
+    <pre><code>if (x) {
+  useEffect(() =&gt; {});
+}</code></pre>
+
+    <p>❌ Hook order breaks → runtime error</p>
+
+    <hr>
+
+    <h2>67. Why does this effect never run?</h2>
+    <pre><code>useEffect(() =&gt; {
+  console.log("run");
+}, []);</code></pre>
+
+    <p>📌 Component never mounts (conditional render false)</p>
+
+    <hr>
+
+    <h2>68. Why does this ref callback fire twice?</h2>
+    <pre><code>const ref = node =&gt; console.log(node);</code></pre>
+
+    <p>📌 React calls:</p>
+    <ul>
+        <li><code>ref(null)</code></li>
+        <li><code>ref(node)</code></li>
+    </ul>
+
+    <hr>
+
+    <h2>69. Why is <code>useImperativeHandle</code> used?</h2>
+    <pre><code>useImperativeHandle(ref, () =&gt; ({
+  focus() {}
+}));</code></pre>
+
+    <p>📌 Expose <strong>controlled instance methods</strong><br>
+        📌 Avoids leaking internals</p>
+
+    <hr>
+
+    <h2>70. Why is this input laggy?</h2>
+    <pre><code>onChange={e =&gt; setValue(e.target.value)}</code></pre>
+
+    <p>📌 Expensive render on each keystroke</p>
+
+    <p>✅ Fix:</p>
+    <ul>
+        <li>Debounce</li>
+        <li><code>useDeferredValue</code></li>
+        <li><code>useTransition</code></li>
+    </ul>
+
+    <hr>
+
+    <h2>71. Why does this break batching?</h2>
+    <pre><code>await fetch();
+setA(1);
+setB(2);</code></pre>
+
+    <p>📌 <code>await</code> breaks sync batching (pre-React 18)</p>
+
+    <hr>
+
+    <h2>72. Why does <code>useEffect</code> see outdated props?</h2>
+
+    <p>📌 Effects run <strong>after commit</strong><br>
+        📌 Values captured during render</p>
+
+    <p>Use refs for latest value.</p>
+
+    <hr>
+
+    <h2>73. Why is this state update ignored?</h2>
+    <pre><code>setCount(count);</code></pre>
+
+    <p>📌 Same value → React bails out</p>
+
+    <hr>
+
+    <h2>74. Why does this list flicker?</h2>
+    <pre><code>items.map(item =&gt; &lt;Row key={item.index} /&gt;)</code></pre>
+
+    <p>📌 Index keys + reorder = DOM reuse bugs</p>
+
+    <hr>
+
+    <h2>75. What is the difference between <code>memo</code> and <code>PureComponent</code>?</h2>
+
+    <p>📌 <code>PureComponent</code></p>
+    <ul>
+        <li>Class-based</li>
+        <li>Shallow compare props + state</li>
+    </ul>
+
+    <p>📌 <code>React.memo</code></p>
+    <ul>
+        <li>Function components</li>
+        <li>Props only</li>
+    </ul>
+
+    <hr>
+
+    <h2>76. Why does this cause hydration warning?</h2>
+    <pre><code>&lt;div&gt;{Math.random()}&lt;/div&gt;</code></pre>
+
+    <p>📌 Server ≠ client output</p>
+
+    <hr>
+
+    <h2>77. Why does this effect run on every render?</h2>
+    <pre><code>useEffect(() =&gt; {}, [{}]);</code></pre>
+
+    <p>📌 Object literal always new</p>
+
+    <hr>
+
+    <h2>78. Why shouldn't you store derived data?</h2>
+    <pre><code>const [total, setTotal] = useState(price * qty);</code></pre>
+
+    <p>📌 Source of truth duplication</p>
+
+    <hr>
+
+    <h2>79. Why does this break React DevTools?</h2>
+    <pre><code>export default memo(forwardRef(Component));</code></pre>
+
+    <p>📌 Name lost → harder debugging</p>
+
+    <p>✅ Set <code>displayName</code></p>
+
+    <hr>
+
+    <h2>80. Why does this event handler cause stale state?</h2>
+    <pre><code>const handle = () =&gt; setCount(count + 1);</code></pre>
+
+    <p>📌 Closure captures old <code>count</code></p>
+
+    <hr>
+
+    <h2>81. Why does this crash in production only?</h2>
+    <pre><code>useLayoutEffect(() =&gt; {}, []);</code></pre>
+
+    <p>📌 SSR warning → layout effect runs on server</p>
+
+    <hr>
+
+    <h2>82. Why is <code>useEffect</code> not guaranteed to run?</h2>
+
+    <p>📌 Component may unmount before effect runs</p>
+
+    <hr>
+
+    <h2>83. Why does this break Suspense?</h2>
+    <pre><code>try {
+  fetchData();
+} catch {}</code></pre>
+
+    <p>📌 Suspense relies on <strong>thrown promises</strong></p>
+
+    <hr>
+
+    <h2>84. Why is this component slow?</h2>
+    <pre><code>const filtered = list.filter(expensive);</code></pre>
+
+    <p>📌 Runs every render</p>
+
+    <p>✅ Use <code>useMemo</code></p>
+
+    <hr>
+
+    <h2>85. Why is this an anti-pattern?</h2>
+    <pre><code>const [isMounted, setMounted] = useState(false);</code></pre>
+
+    <p>📌 React already tracks lifecycle</p>
+
+    <hr>
+
+    <h2>86. Why does this cause layout shift?</h2>
+    <pre><code>{isLoaded &amp;&amp; &lt;Image /&gt;}</code></pre>
+
+    <p>📌 Missing placeholder height</p>
+
+    <hr>
+
+    <h2>87. Why is <code>dangerouslySetInnerHTML</code> dangerous?</h2>
+    <pre><code>&lt;div dangerouslySetInnerHTML={{ __html: html }} /&gt;</code></pre>
+
+    <p>📌 XSS risk<br>
+        📌 Only trust sanitized input</p>
+
+    <hr>
+
+    <h2>88. Why does this break reconciliation?</h2>
+    <pre><code>items.map(item =&gt; &lt;Component {...item} /&gt;)</code></pre>
+
+    <p>📌 Missing <code>key</code></p>
+
+    <hr>
+
+    <h2>89. Why does this state reset?</h2>
+    <pre><code>{show &amp;&amp; &lt;Form /&gt;}</code></pre>
+
+    <p>📌 Unmount → remount → state lost</p>
+
+    <hr>
+
+    <h2>90. Why is this event pooled?</h2>
+    <pre><code>onClick={e =&gt; setTimeout(() =&gt; console.log(e.target))}</code></pre>
+
+    <p>📌 Synthetic events reused (pre-React 17)</p>
+
+    <hr>
+
+    <h2>91. Why does <code>setState</code> inside effect cause loop?</h2>
+    <pre><code>useEffect(() =&gt; {
+  setData(data);
+}, [data]);</code></pre>
+
+    <p>📌 Dependency triggers itself</p>
+
+    <hr>
+
+    <h2>92. Why does this break accessibility?</h2>
+    <pre><code>&lt;span onClick={submit}&gt;Submit&lt;/span&gt;</code></pre>
+
+    <p>📌 Not keyboard accessible</p>
+
+    <hr>
+
+    <h2>93. Why is this bad for performance?</h2>
+    <pre><code>Context.Provider value={state}</code></pre>
+
+    <p>📌 All consumers re-render on any change</p>
+
+    <hr>
+
+    <h2>94. Why does this crash silently?</h2>
+    <pre><code>throw new Error();</code></pre>
+
+    <p>📌 No error boundary</p>
+
+    <hr>
+
+    <h2>95. Why should error boundaries be class components?</h2>
+
+    <p>📌 Hooks can't catch render errors</p>
+
+    <hr>
+
+    <h2>96. Why is this render blocking?</h2>
+    <pre><code>while(true){}</code></pre>
+
+    <p>📌 Render must be synchronous &amp; fast</p>
+
+    <hr>
+
+    <h2>97. Why is <code>useId</code> needed?</h2>
+
+    <p>📌 Prevents SSR/client mismatch for IDs</p>
+
+    <hr>
+
+    <h2>98. Why does this break memo?</h2>
+    <pre><code>const fn = () =&gt; {};
+useMemo(() =&gt; fn, []);</code></pre>
+
+    <p>📌 Memoizing unstable values is useless</p>
+
+    <hr>
+
+    <h2>99. Why is <code>defaultProps</code> deprecated for functions?</h2>
+
+    <p>📌 Use default parameters instead</p>
+
+    <hr>
+
+    <h2>100. Final React interview killer question</h2>
+
+    <p>👉 <strong>"Explain React rendering in one sentence."</strong></p>
+
+    <p>Correct:</p>
+
+    <blockquote>
+        React re-runs your component function to compute UI, then efficiently updates the DOM based on differences.
+    </blockquote>
+
+
+</body>
+
+</html>

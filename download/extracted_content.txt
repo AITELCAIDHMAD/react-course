@@ -1,0 +1,87 @@
+
+                                                        <p>Below is a <strong>senior-level, real-world
+                                                                React tricky interview question list</strong>, <strong>with code
+                                                                examples</strong>, covering <strong>hooks, rendering, performance, state,
+                                                                closures, reconciliation, concurrency, and common
+                                                                traps</strong>.<br>
+                                                            These are exactly the kinds of questions used to filter
+                                                            <strong>mid → senior →
+                                                                staff</strong> engineers.</p>
+                                                        <hr>
+                                                        <h2>1. Why is <code>useEffect(async () =&gt; {})</code> not
+                                                            recommended?</h2>
+                                                        <p>❌ <strong>Wrong</strong></p>
+                                                        <pre><code>useEffect(async () =&gt; {
+  const data = await fetchData();
+  setData(data);
+}, []);
+</code></div></div></pre>
+                                                        <p>✅ <strong>Correct</strong></p>
+                                                        <pre><code>useEffect(() =&gt; {
+  let mounted = true;
+
+  async function load() {
+    const data = await fetchData();
+    if (mounted) setData(data);
+  }
+
+  load();
+  return () =&gt; { mounted = false; };
+}, []);
+</code></div></div></pre>
+                                                        <p>📌 <code>useEffect</code> expects a <strong>cleanup
+                                                                function</strong>, not a Promise.</p>
+                                                        <hr>
+                                                        <h2>2. What is a stale closure?
+                                                        </h2>
+                                                        <pre><code>function Counter() {
+  const [count, setCount] = useState(0);
+
+  useEffect(() =&gt; {
+    setInterval(() =&gt; {
+      console.log(count); // always 0 ❌
+    }, 1000);
+  }, []);
+}
+</code></div></div></pre>
+                                                        <p>✅ <strong>Fix</strong></p>
+                                                        <pre><code>useEffect(() =&gt; {
+  setInterval(() =&gt; {
+    setCount(c =&gt; c + 1);
+  }, 1000);
+}, []);
+</code></div></div></pre>
+                                                        <p>📌 Closures capture <strong>initial
+                                                                state</strong>, not updated state.</p>
+                                                        <hr>
+                                                        <h2>3. Why shouldn’t you use
+                                                            array index as a key?</h2>
+                                                        <pre><code>items.map((item, index) =&gt; (
+  &lt;Item key={index} /&gt;
+));
+</code></div></div></pre>
+                                                        <p>❌ Causes:</p>
+                                                        <ul>
+                                                            <li>
+                                                                <p>Incorrect DOM reuse
+                                                                </p>
+                                                            </li>
+                                                            <li>
+                                                                <p>Broken animations
+                                                                </p>
+                                                            </li>
+                                                            <li>
+                                                                <p>State jumping
+                                                                    between items</p>
+                                                            </li>
+                                                        </ul>
+                                                        <p>✅ <strong>Correct</strong></p>
+                                                        <pre><code>items.map(item =&gt; (
+  &lt;Item key={item.id} /&gt;
+));
+</code></div></div></pre>
+                                                        <hr>
+                                                        <h2>4. When does <code>useMemo</code> NOT
+                                                            help?</h2>
+                                                        <pre><code>const value = useMemo(() =&gt; compute(), []);
+</code></div></div></pre
