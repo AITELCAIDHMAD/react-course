@@ -265,22 +265,30 @@
 
 
 
+    <!-- Privacy-friendly analytics by Plausible -->
+    <script async src="https://plausible.io/js/pa-Ni-xW8X2zGoeU4lj0lsGw.js"></script>
+    <script>
+        window.plausible = window.plausible || function () { (plausible.q = plausible.q || []).push(arguments) }, plausible.init = plausible.init || function (i) { plausible.o = i || {} };
+        plausible.init()
+    </script>
+
+
 
     <script>
-        // Check authorization before loading content
-        (function () {
-            // Check if URL has isAuthorized=true parameter
-            const urlParams = new URLSearchParams(window.location.search);
-            if (urlParams.get('isAuthorized') === 'true') {
-                localStorage.setItem('isAuthorized', 'true');
-            }
+            // Check authorization before loading content
+            (function () {
+                // Check if URL has isAuthorized=true parameter
+                const urlParams = new URLSearchParams(window.location.search);
+                if (urlParams.get('isAuthorized') === 'true') {
+                    localStorage.setItem('isAuthorized', 'true');
+                }
 
-            // Check if user is authorized
-            const isAuthorized = localStorage.getItem('isAuthorized');
-            if (isAuthorized !== 'true') {
-                window.location.href = 'unauthorized.html';
-            }
-        })();
+                // Check if user is authorized
+                const isAuthorized = localStorage.getItem('isAuthorized');
+                if (isAuthorized !== 'true') {
+                    window.location.href = 'unauthorized.html';
+                }
+            })();
     </script>
 
 </head>
