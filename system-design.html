@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Design Mastery - Complete Course | Ace Your Tech Interviews</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="Master system design concepts and ace your technical interviews. Complete A-Z guide covering scalability, load balancing, databases, caching, and real-world examples like Twitter, Netflix, and Uber.">
+    <meta name="keywords"
+        content="system design, system design course, system design interview, technical interview preparation, software architecture, scalability, distributed systems, FAANG interview, system design patterns, load balancing, database design, caching strategies, microservices, API design, system design fundamentals, interview preparation, coding interview, software engineering interview, tech interview prep, system design examples, design Twitter, design Instagram, design YouTube, design Uber, CAP theorem, database sharding, message queues, CDN, system design mastery">
+    <meta name="author" content="System Design Mastery">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="English">
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="System Design Mastery - Complete Course | Ace Your Tech Interviews">
+    <meta property="og:description"
+        content="Master system design concepts and ace your technical interviews with this comprehensive guide. Learn scalability, distributed systems, and real-world examples.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://jspro.online">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="System Design Mastery - Complete Course">
+    <meta name="twitter:description"
+        content="Master system design concepts and ace your technical interviews. Complete A-Z guide with real-world examples.">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://jspro.online">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-gradient-to-br from-gray-50 to-gray-100">
+    <!-- Header -->
+    <header class="bg-white/80 backdrop-blur-lg border-b border-gray-200/50 sticky top-0 z-50">
+        <nav class="px-4 sm:px-6 py-4 sm:py-5 flex justify-between items-center max-w-7xl mx-auto">
+            <div class="flex items-center gap-2 sm:gap-3">
+                <i class="fas fa-cube text-2xl sm:text-3xl gradient-text"></i>
+                <div class="text-lg sm:text-2xl font-bold gradient-text">System Design Mastery</div>
+            </div>
+
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="px-4 sm:px-6 py-12 sm:py-16 md:py-24 text-center max-w-7xl mx-auto">
+        <div
+            class="inline-block mb-3 sm:mb-4 px-3 sm:px-4 py-1.5 sm:py-2 bg-purple-100 text-purple-700 rounded-full text-xs sm:text-sm font-semibold">
+            <i class="fas fa-fire"></i> Master System Design in 2026
+        </div>
+        <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-gray-900 mb-4 sm:mb-6 leading-tight">
+            Master System Design<br><span class="gradient-text">From A to Z </span>
+        </h1>
+        <p
+            class="text-base sm:text-lg md:text-xl text-gray-600  sm:mb-8 md:mb-10 max-w-3xl mx-auto leading-relaxed px-2">
+            Master system design concepts and ace your technical interviews with this comprehensive guide.
+        </p>
+
+
+        <div>
+            <img src="image1.png" width="30%" height="30%" alt="System Design Mastery"
+                class="rounded-2xl sm:rounded-3xl mx-auto w-full max-w-sm h-auto">
+        </div>
+        <div class="flex flex-col gap-3 sm:gap-4 items-stretch sm:items-center mb-8 sm:mb-12 px-2">
+            <button onclick="openModal()"
+                class="bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white px-8 sm:px-10 py-3.5 sm:py-4 rounded-full text-base sm:text-lg font-bold shadow-2xl flex items-center justify-center gap-2 transition-all duration-300">
+                <i class="fas fa-shopping-cart"></i>
+                Buy Now - $99
+            </button>
+
+        </div>
+        <p class="text-xs sm:text-sm text-gray-500 flex flex-col sm:flex-row items-center justify-center gap-2 px-4">
+            <i class="fas fa-shield-alt text-green-500"></i>
+            <span class="text-center">One-time payment. Lifetime access. 30-day money-back guarantee.</span>
+        </p>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-12 sm:py-16 md:py-24">
+        <div class="px-4 sm:px-6 max-w-7xl mx-auto">
+            <div class="text-center mb-10 sm:mb-12 md:mb-16">
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-gray-900 mb-3 sm:mb-4">
+                    What You'll Learn
+                </h2>
+                <p class="text-base sm:text-lg md:text-xl text-gray-600 px-4">Everything you need to become a system
+                    design expert</p>
+            </div>
+            <div class="grid gap-6 sm:gap-8 md:grid-cols-2 lg:grid-cols-3">
+                <div
+                    class="bg-white p-6 sm:p-8 md:p-10 rounded-2xl sm:rounded-3xl shadow-xl card-hover border border-gray-100">
+                    <div
+                        class="w-14 h-14 sm:w-16 sm:h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl sm:rounded-2xl flex items-center justify-center text-2xl sm:text-3xl mb-4 sm:mb-6">
+                        <i class="fas fa-book text-white"></i>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Complete Fundamentals</h3>
+                    <p class="text-sm sm:text-base text-gray-600 leading-relaxed">
+                        Start from the basics: scalability, load balancing, caching, databases, and more.
+                    </p>
+                </div>
+                <div
+                    class="bg-white p-6 sm:p-8 md:p-10 rounded-2xl sm:rounded-3xl shadow-xl card-hover border border-gray-100">
+                    <div
+                        class="w-14 h-14 sm:w-16 sm:h-16 bg-gradient-to-br from-purple-500 to-pink-600 rounded-xl sm:rounded-2xl flex items-center justify-center text-2xl sm:text-3xl mb-4 sm:mb-6">
+                        <i class="fas fa-building text-white"></i>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Real-World Systems</h3>
+                    <p class="text-sm sm:text-base text-gray-600 leading-relaxed">
+                        Design popular systems like Twitter, Netflix, Uber, and understand their architecture.
+                    </p>
+                </div>
+                <div
+                    class="bg-white p-6 sm:p-8 md:p-10 rounded-2xl sm:rounded-3xl shadow-xl card-hover border border-gray-100">
+                    <div
+                        class="w-14 h-14 sm:w-16 sm:h-16 bg-gradient-to-br from-pink-500 to-red-600 rounded-xl sm:rounded-2xl flex items-center justify-center text-2xl sm:text-3xl mb-4 sm:mb-6">
+                        <i class="fas fa-briefcase text-white"></i>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Interview Ready</h3>
+                    <p class="text-sm sm:text-base text-gray-600 leading-relaxed">
+                        Practice with real interview questions and learn the framework to tackle any problem.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Overview -->
+    <section class="px-4 sm:px-6 py-12 sm:py-16 md:py-24 max-w-7xl mx-auto">
+        <div class="text-center mb-10 sm:mb-12 md:mb-16">
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-gray-900 mb-3 sm:mb-4">
+                Course Contents
+            </h2>
+            <p class="text-base sm:text-lg md:text-xl text-gray-600 px-4">6 comprehensive chapters covering everything
+            </p>
+        </div>
+        <div class="max-w-4xl mx-auto space-y-4 sm:space-y-5">
+            <div
+                class="bg-white border-l-4 border-purple-500 rounded-xl sm:rounded-2xl p-5 sm:p-6 md:p-8 shadow-lg hover:shadow-xl transition">
+                <div class="flex items-start gap-3 sm:gap-4">
+                    <div
+                        class="w-9 h-9 sm:w-10 sm:h-10 bg-purple-100 text-purple-600 rounded-lg sm:rounded-xl flex items-center justify-center font-bold flex-shrink-0 text-sm sm:text-base">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-bold text-gray-900 mb-1 sm:mb-2">Fundamentals</h3>
+                        <p class="text-sm sm:text-base text-gray-600">Scalability, availability, consistency, CAP
+                            theorem, and core concepts
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div
+                class="bg-white border-l-4 border-blue-500 rounded-xl sm:rounded-2xl p-5 sm:p-6 md:p-8 shadow-lg hover:shadow-xl transition">
+                <div class="flex items-start gap-3 sm:gap-4">
+                    <div
+                        class="w-9 h-9 sm:w-10 sm:h-10 bg-blue-100 text-blue-600 rounded-lg sm:rounded-xl flex items-center justify-center font-bold flex-shrink-0 text-sm sm:text-base">
+                        <i class="fas fa-cubes"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-bold text-gray-900 mb-1 sm:mb-2">Building Blocks</h3>
+                        <p class="text-sm sm:text-base text-gray-600">Load balancers, caches, CDNs, databases, message
+                            queues, and APIs</p>
+                    </div>
+                </div>
+            </div>
+            <div
+                class="bg-white border-l-4 border-green-500 rounded-xl sm:rounded-2xl p-5 sm:p-6 md:p-8 shadow-lg hover:shadow-xl transition">
+                <div class="flex items-start gap-3 sm:gap-4">
+                    <div
+                        class="w-9 h-9 sm:w-10 sm:h-10 bg-green-100 text-green-600 rounded-lg sm:rounded-xl flex items-center justify-center font-bold flex-shrink-0 text-sm sm:text-base">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-bold text-gray-900 mb-1 sm:mb-2">Data Storage</h3>
+                        <p class="text-sm sm:text-base text-gray-600">SQL vs NoSQL, sharding, replication, and data
+                            modeling strategies</p>
+                    </div>
+                </div>
+            </div>
+            <div
+                class="bg-white border-l-4 border-yellow-500 rounded-xl sm:rounded-2xl p-5 sm:p-6 md:p-8 shadow-lg hover:shadow-xl transition">
+                <div class="flex items-start gap-3 sm:gap-4">
+                    <div
+                        class="w-9 h-9 sm:w-10 sm:h-10 bg-yellow-100 text-yellow-600 rounded-lg sm:rounded-xl flex items-center justify-center font-bold flex-shrink-0 text-sm sm:text-base">
+                        <i class="fas fa-puzzle-piece"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-bold text-gray-900 mb-1 sm:mb-2">System Design Patterns</h3>
+                        <p class="text-sm sm:text-base text-gray-600">Common patterns and best practices for scalable
+                            architectures</p>
+                    </div>
+                </div>
+            </div>
+            <div
+                class="bg-white border-l-4 border-pink-500 rounded-xl sm:rounded-2xl p-5 sm:p-6 md:p-8 shadow-lg hover:shadow-xl transition">
+                <div class="flex items-start gap-3 sm:gap-4">
+                    <div
+                        class="w-9 h-9 sm:w-10 sm:h-10 bg-pink-100 text-pink-600 rounded-lg sm:rounded-xl flex items-center justify-center font-bold flex-shrink-0 text-sm sm:text-base">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-bold text-gray-900 mb-1 sm:mb-2">Real-World Examples</h3>
+                        <p class="text-sm sm:text-base text-gray-600">Design Twitter, Instagram, YouTube, Uber, and more
+                            step-by-step</p>
+                    </div>
+                </div>
+            </div>
+            <div
+                class="bg-white border-l-4 border-red-500 rounded-xl sm:rounded-2xl p-5 sm:p-6 md:p-8 shadow-lg hover:shadow-xl transition">
+                <div class="flex items-start gap-3 sm:gap-4">
+                    <div
+                        class="w-9 h-9 sm:w-10 sm:h-10 bg-red-100 text-red-600 rounded-lg sm:rounded-xl flex items-center justify-center font-bold flex-shrink-0 text-sm sm:text-base">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-bold text-gray-900 mb-1 sm:mb-2">Interview Preparation</h3>
+                        <p class="text-sm sm:text-base text-gray-600">Framework, common questions, and tips to excel in
+                            interviews</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-12 sm:py-16 md:py-24 bg-gradient-to-br from-purple-50 to-blue-50">
+        <div class="px-4 sm:px-6 max-w-7xl mx-auto">
+            <div class="text-center mb-10 sm:mb-12 md:mb-16">
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-gray-900 mb-3 sm:mb-4">
+                    What Students Say
+                </h2>
+                <p class="text-base sm:text-lg md:text-xl text-gray-600 px-4">Join thousands of successful engineers</p>
+            </div>
+            <div class="grid gap-6 sm:gap-8 md:grid-cols-2 lg:grid-cols-3">
+                <div class="bg-white p-6 sm:p-8 md:p-10 rounded-2xl sm:rounded-3xl shadow-xl card-hover">
+                    <div class="flex gap-1 mb-3 sm:mb-4">
+                        <i class="fas fa-star text-yellow-400 text-sm sm:text-base"></i>
+                        <i class="fas fa-star text-yellow-400 text-sm sm:text-base"></i>
+                        <i class="fas fa-star text-yellow-400 text-sm sm:text-base"></i>
+                        <i class="fas fa-star text-yellow-400 text-sm sm:text-base"></i>
+                        <i class="fas fa-star text-yellow-400 text-sm sm:text-base"></i>
+                    </div>
+                    <p class="text-sm sm:text-base text-gray-700 mb-4 sm:mb-6 leading-relaxed italic">
+                        "This book helped me land my dream job at a FAANG company. The explanations are clear and
+                        practical."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://i.pravatar.cc/40?img=8" alt="Sarah Chen"
+                            class="w-10 h-10 sm:w-12 sm:h-12 rounded-full flex-shrink-0">
+                        <div>
+                            <p class="font-bold text-gray-900 text-sm sm:text-base">John Nick</p>
+                            <p class="text-xs sm:text-sm text-gray-500"><i
+                                    class="fas fa-building text-xs mr-1"></i>Software
+                                Engineer</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 sm:p-8 md:p-10 rounded-2xl sm:rounded-3xl shadow-xl card-hover">
+                    <div class="flex gap-1 mb-3 sm:mb-4">
+                        <i class="fas fa-star text-yellow-400 text-sm sm:text-base"></i>
+                        <i class="fas fa-star text-yellow-400 text-sm sm:text-base"></i>
+                        <i class="fas fa-star text-yellow-400 text-sm sm:text-base"></i>
+                        <i class="fas fa-star text-yellow-400 text-sm sm:text-base"></i>
+                        <i class="fas fa-star text-yellow-400 text-sm sm:text-base"></i>
+                    </div>
+                    <p class="text-sm sm:text-base text-gray-700 mb-4 sm:mb-6 leading-relaxed italic">
+                        "Best investment I made for my career. Went from confused to confident in system design
+                        interviews."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://i.pravatar.cc/40?img=12" alt="Michael Rodriguez"
+                            class="w-10 h-10 sm:w-12 sm:h-12 rounded-full flex-shrink-0">
+                        <div>
+                            <p class="font-bold text-gray-900 text-sm sm:text-base">Michael Rodriguez</p>
+                            <p class="text-xs sm:text-sm text-gray-500"><i
+                                    class="fas fa-building text-xs mr-1"></i>Senior Engineer
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 sm:p-8 md:p-10 rounded-2xl sm:rounded-3xl shadow-xl card-hover">
+                    <div class="flex gap-1 mb-3 sm:mb-4">
+                        <i class="fas fa-star text-yellow-400 text-sm sm:text-base"></i>
+                        <i class="fas fa-star text-yellow-400 text-sm sm:text-base"></i>
+                        <i class="fas fa-star text-yellow-400 text-sm sm:text-base"></i>
+                        <i class="fas fa-star text-yellow-400 text-sm sm:text-base"></i>
+                        <i class="fas fa-star text-yellow-400 text-sm sm:text-base"></i>
+                    </div>
+                    <p class="text-sm sm:text-base text-gray-700 mb-4 sm:mb-6 leading-relaxed italic">
+                        "Comprehensive yet easy to follow. The real-world examples made everything click for me."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://i.pravatar.cc/40?img=32" alt="Priya Patel"
+                            class="w-10 h-10 sm:w-12 sm:h-12 rounded-full flex-shrink-0">
+                        <div>
+                            <p class="font-bold text-gray-900 text-sm sm:text-base">Priya Patel</p>
+                            <p class="text-xs sm:text-sm text-gray-500"><i class="fas fa-building text-xs mr-1"></i>Tech
+                                Lead </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 sm:p-8 md:p-10 rounded-2xl sm:rounded-3xl shadow-xl card-hover">
+                    <div class="flex gap-1 mb-3 sm:mb-4">
+                        <i class="fas fa-star text-yellow-400 text-sm sm:text-base"></i>
+                        <i class="fas fa-star text-yellow-400 text-sm sm:text-base"></i>
+                        <i class="fas fa-star text-yellow-400 text-sm sm:text-base"></i>
+                        <i class="fas fa-star text-yellow-400 text-sm sm:text-base"></i>
+                        <i class="fas fa-star text-yellow-400 text-sm sm:text-base"></i>
+                    </div>
+                    <p class="text-sm sm:text-base text-gray-700 mb-4 sm:mb-6 leading-relaxed italic">
+                        "This course helped me land my dream job at Google. The interview preparation section alone is
+                        worth the price."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://i.pravatar.cc/40?img=13" alt="David Chen"
+                            class="w-10 h-10 sm:w-12 sm:h-12 rounded-full flex-shrink-0">
+                        <div>
+                            <p class="font-bold text-gray-900 text-sm sm:text-base">David Chen</p>
+                            <p class="text-xs sm:text-sm text-gray-500"><i
+                                    class="fas fa-building text-xs mr-1"></i>Software Engineer</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 sm:p-8 md:p-10 rounded-2xl sm:rounded-3xl shadow-xl card-hover">
+                    <div class="flex gap-1 mb-3 sm:mb-4">
+                        <i class="fas fa-star text-yellow-400 text-sm sm:text-base"></i>
+                        <i class="fas fa-star text-yellow-400 text-sm sm:text-base"></i>
+                        <i class="fas fa-star text-yellow-400 text-sm sm:text-base"></i>
+                        <i class="fas fa-star text-yellow-400 text-sm sm:text-base"></i>
+                        <i class="fas fa-star text-yellow-400 text-sm sm:text-base"></i>
+                    </div>
+                    <p class="text-sm sm:text-base text-gray-700 mb-4 sm:mb-6 leading-relaxed italic">
+                        "Finally, a resource that explains complex concepts in simple terms. The diagrams and examples
+                        are top-notch."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://i.pravatar.cc/40?img=41" alt="Emily Thompson"
+                            class="w-10 h-10 sm:w-12 sm:h-12 rounded-full flex-shrink-0">
+                        <div>
+                            <p class="font-bold text-gray-900 text-sm sm:text-base">Emily Thompson</p>
+                            <p class="text-xs sm:text-sm text-gray-500"><i
+                                    class="fas fa-building text-xs mr-1"></i>Principal Engineer </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 sm:p-8 md:p-10 rounded-2xl sm:rounded-3xl shadow-xl card-hover">
+                    <div class="flex gap-1 mb-3 sm:mb-4">
+                        <i class="fas fa-star text-yellow-400 text-sm sm:text-base"></i>
+                        <i class="fas fa-star text-yellow-400 text-sm sm:text-base"></i>
+                        <i class="fas fa-star text-yellow-400 text-sm sm:text-base"></i>
+                        <i class="fas fa-star text-yellow-400 text-sm sm:text-base"></i>
+                        <i class="fas fa-star text-yellow-400 text-sm sm:text-base"></i>
+                    </div>
+                    <p class="text-sm sm:text-base text-gray-700 mb-4 sm:mb-6 leading-relaxed italic">
+                        "I've read many system design books, but this is by far the most practical. Aced my Microsoft
+                        interview thanks to this!"
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://i.pravatar.cc/40?img=56" alt="James Wilson"
+                            class="w-10 h-10 sm:w-12 sm:h-12 rounded-full flex-shrink-0">
+                        <div>
+                            <p class="font-bold text-gray-900 text-sm sm:text-base">James Wilson</p>
+                            <p class="text-xs sm:text-sm text-gray-500"><i
+                                    class="fas fa-building text-xs mr-1"></i>Staff Engineer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="buy" class="px-4 sm:px-6 py-12 sm:py-16 md:py-24 text-center max-w-7xl mx-auto">
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-gray-900 mb-4 sm:mb-6">
+            Start Your Journey Today
+        </h2>
+        <p
+            class="text-base sm:text-lg md:text-xl text-gray-600 mb-8 sm:mb-10 md:mb-12 max-w-3xl mx-auto leading-relaxed px-2">
+            Get instant access to the complete system design course for just $99.
+            One-time payment, lifetime access, and all future updates included.
+        </p>
+        <div
+            class="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-10 max-w-lg mx-auto mb-6 sm:mb-8 shadow-2xl border-2 border-purple-200">
+            <div
+                class="inline-block mb-3 sm:mb-4 px-3 sm:px-4 py-1.5 sm:py-2 bg-green-100 text-green-700 rounded-full text-xs sm:text-sm font-semibold">
+                <i class="fas fa-gift"></i> Limited Time Offer
+            </div>
+            <div class="text-5xl sm:text-6xl font-black gradient-text mb-2">$99</div>
+            <p class="text-gray-500 mb-6 sm:mb-8 line-through text-base sm:text-lg">Regular price: $199</p>
+            <ul class="text-left space-y-3 sm:space-y-4 mb-6 sm:mb-8">
+                <li class="flex items-center text-gray-700 text-sm sm:text-base">
+                    <i class="fas fa-check-circle text-green-500 text-lg sm:text-xl mr-3 flex-shrink-0"></i>
+                    <span class="font-medium">Complete A-Z system design guide</span>
+                </li>
+                <li class="flex items-center text-gray-700 text-sm sm:text-base">
+                    <i class="fas fa-check-circle text-green-500 text-lg sm:text-xl mr-3 flex-shrink-0"></i>
+                    <span class="font-medium">Real-world examples & case studies</span>
+                </li>
+                <li class="flex items-center text-gray-700 text-sm sm:text-base">
+                    <i class="fas fa-check-circle text-green-500 text-lg sm:text-xl mr-3 flex-shrink-0"></i>
+                    <span class="font-medium">Interview preparation framework</span>
+                </li>
+                <li class="flex items-center text-gray-700 text-sm sm:text-base">
+                    <i class="fas fa-check-circle text-green-500 text-lg sm:text-xl mr-3 flex-shrink-0"></i>
+                    <span class="font-medium">Lifetime access & free updates</span>
+                </li>
+            </ul>
+            <button onclick="openModal()"
+                class="w-full bg-orange-500 hover:bg-orange-600 text-white px-6 sm:px-8 py-4 sm:py-5 rounded-full text-base sm:text-lg font-bold shadow-2xl flex items-center justify-center gap-2">
+                <i class="fas fa-bolt"></i>
+                Buy Now - Instant Access
+            </button>
+            <p class="text-xs sm:text-sm text-gray-500 mt-4 sm:mt-6 flex items-center justify-center gap-2">
+                <i class="fas fa-shield-alt text-green-500"></i>
+                30-day money-back guarantee
+            </p>
+        </div>
+    </section>
+
+    <!-- Modal -->
+    <div id="contactModal" class="modal">
+        <div
+            class="modal-content bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-10 max-w-md mx-4 sm:mx-auto shadow-2xl">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl sm:text-3xl font-bold text-gray-900">Order Now</h3>
+                <button onclick="closeModal()" class="text-gray-400 hover:text-gray-600 text-2xl">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form action="https://api.web3forms.com/submit" method="POST" class="space-y-4">
+                <input type="hidden" name="access_key" value="4b9ce456-b789-4e97-92ea-45387666480a">
+
+                <div>
+                    <label for="email" class="block text-sm font-semibold text-gray-700 mb-2">Email Address</label>
+                    <input type="email" id="email" name="email" required autocomplete="email"
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent outline-none transition">
+                </div>
+
+                <button type="submit"
+                    class="w-full bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white px-6 py-4 rounded-lg text-lg font-bold shadow-lg transition-all duration-300 flex items-center justify-center gap-2">
+                    <i class="fas fa-paper-plane"></i>
+                    Order Now
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8 sm:py-10 md:py-12">
+        <div class="px-4 sm:px-6 max-w-7xl mx-auto">
+            <div class="text-center">
+                <div class="flex items-center justify-center gap-2 sm:gap-3 mb-3 sm:mb-4">
+                    <i class="fas fa-cube text-xl sm:text-2xl gradient-text"></i>
+                    <div class="text-xl sm:text-2xl font-bold gradient-text">System Design Mastery</div>
+                </div>
+                <p class="text-gray-400 mb-4 sm:mb-6 text-sm sm:text-base">
+                    Master system design and ace your interviews
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4 sm:gap-6 mb-6 sm:mb-8 text-sm sm:text-base">
+                    <a href="privacy.html" class="text-gray-400 hover:text-white transition">
+                        <i class="fas fa-lock mr-1"></i>Privacy Policy
+                    </a>
+                    <a href="terms.html" class="text-gray-400 hover:text-white transition">
+                        <i class="fas fa-file-contract mr-1"></i>Terms of Service
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fas fa-envelope mr-1"></i>Contact
+                    </a>
+                </div>
+                <p class="text-gray-500 text-xs sm:text-sm">
+                    <i class="far fa-copyright mr-1"></i>2026 System Design Mastery. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function openModal() {
+            document.getElementById('contactModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('contactModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('contactModal').addEventListener('click', function (e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Close modal on escape key
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+
+</html>
