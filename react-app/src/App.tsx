@@ -1,5 +1,6 @@
 import { MenuOutlined } from '@ant-design/icons'
 import { useEffect, useState } from 'react'
+import { useParams } from 'react-router-dom'
 import './App.css'
 import { saveUserData } from './modals/fetchServer'
 import LoginModal, { type UserData } from './modals/login-modal'
@@ -11,8 +12,13 @@ import { MENU } from './pages/menu'
 
 
 function App() {
+  const { concept } = useParams<{ concept?: string }>()
   const [sidebarOpen, setSidebarOpen] = useState(false)
-  const [current, setCurrent] = useState('fundamentals')
+  const [current, setCurrent] = useState(() => {
+    // Initialize from URL or default
+    const path = window.location.pathname.slice(1) // Remove leading slash
+    return path || concept || 'fundamentals'
+  })
   const [expandedCategories, setExpandedCategories] = useState<Record<string, boolean>>({})
   const [searchQuery, setSearchQuery] = useState('')
   const [htmlContent, setHtmlContent] = useState<string>('')
@@ -28,9 +34,20 @@ function App() {
     return !!localStorage.getItem('userEmail')
   })
 
+  // Update current when concept param changes or URL changes
+  useEffect(() => {
+    const path = window.location.pathname.slice(1) // Remove leading slash
+    const newConcept = concept || path || 'fundamentals'
+    if (newConcept !== current) {
+      setCurrent(newConcept)
+    }
+  }, [concept])
+
   const handleMenuClick = (key: string) => {
     setCurrent(key)
     setSidebarOpen(false)
+    // Update URL without page reload
+    window.history.pushState({}, '', `/${key}`)
     setViewedPagesCount(prev => {
       const newCount = prev + 1
       localStorage.setItem('viewedPagesCount', newCount.toString())
@@ -92,7 +109,7 @@ function App() {
       // User is not logged in and has viewed 3 pages
       setLoginModalOpen(true)
     }
-  }, [viewedPagesCount])
+  }, [viewedPagesCount, isLoggedIn])
 
   useEffect(() => {
     const loadHtmlContent = async () => {
@@ -115,6 +132,9 @@ function App() {
 
     loadHtmlContent()
   }, [current])
+
+
+
 
   const toggleCategory = (categoryKey: string) => {
     setExpandedCategories(prev => ({
