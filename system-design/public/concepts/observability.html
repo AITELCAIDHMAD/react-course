@@ -1,0 +1,409 @@
+<body class="bg-gray-50 text-gray-800 p-8 max-w-5xl mx-auto">
+
+    <h1 class="text-4xl font-bold text-gray-900 mb-8">Observability</h1>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">1. Logging</h2>
+
+        <p class="mb-4">
+            Logging records discrete events that happen in an application. Logs provide detailed information 
+            about what happened, when, and why - essential for debugging and auditing.
+        </p>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Log Levels</h3>
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+ERROR   - Application errors, failures
+WARN    - Warning conditions, potential issues
+INFO    - General informational messages
+DEBUG   - Detailed information for debugging
+TRACE   - Very detailed, fine-grained information
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Structured Logging</h3>
+        <p class="mb-2">Log in JSON format for easy parsing and searching</p>
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// Bad: Unstructured
+console.log('User 123 purchased item 456 for $99.99');
+
+// Good: Structured JSON
+logger.info('Purchase completed', {
+    userId: 123,
+    itemId: 456,
+    amount: 99.99,
+    timestamp: new Date().toISOString(),
+    correlationId: 'req-abc-123'
+});
+
+// Output:
+{
+    "level": "info",
+    "message": "Purchase completed",
+    "userId": 123,
+    "itemId": 456,
+    "amount": 99.99,
+    "timestamp": "2026-03-14T10:30:00Z",
+    "correlationId": "req-abc-123"
+}
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">What to Log</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4">
+            <li><b>Requests/Responses:</b> API calls, HTTP status codes</li>
+            <li><b>Errors:</b> Stack traces, error messages</li>
+            <li><b>Business Events:</b> User actions, transactions</li>
+            <li><b>Performance:</b> Slow queries, timeouts</li>
+            <li><b>Security:</b> Authentication failures, suspicious activity</li>
+        </ul>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Log Aggregation</h3>
+        <p class="mb-2">Centralize logs from all services for easy searching</p>
+        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+Service 1 ──┐
+Service 2 ──┼──→ [Log Aggregator] ──→ [Storage] ──→ [Search/UI]
+Service 3 ──┘     (Fluentd, Logstash)  (Elasticsearch) (Kibana)
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Popular Logging Tools</h3>
+        <ul class="list-disc ml-6 space-y-2">
+            <li><b>ELK Stack:</b> Elasticsearch, Logstash, Kibana</li>
+            <li><b>Datadog:</b> Unified logs, metrics, traces</li>
+            <li><b>Splunk:</b> Enterprise log management</li>
+            <li><b>CloudWatch Logs:</b> AWS log management</li>
+            <li><b>Loki:</b> Grafana's log aggregation</li>
+        </ul>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">2. Metrics</h2>
+
+        <p class="mb-4">
+            Metrics are numerical measurements collected over time. They provide quantitative data about 
+            system health, performance, and behavior.
+        </p>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Types of Metrics</h3>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">Counters</h4>
+            <p>Values that only increase (e.g., total requests, errors)</p>
+            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+http_requests_total{method="GET", status="200"} 15234
+http_requests_total{method="POST", status="201"} 3421
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">Gauges</h4>
+            <p>Values that can go up or down (e.g., CPU usage, memory, active connections)</p>
+            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+cpu_usage_percent 67.5
+memory_used_bytes 4294967296
+active_connections 142
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">Histograms</h4>
+            <p>Distribution of values (e.g., request duration)</p>
+            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+http_request_duration_seconds_bucket{le="0.1"} 8234
+http_request_duration_seconds_bucket{le="0.5"} 15234
+http_request_duration_seconds_bucket{le="1.0"} 16234
+            </div>
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">The Four Golden Signals</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4">
+            <li><b>Latency:</b> Time to process requests</li>
+            <li><b>Traffic:</b> Requests per second</li>
+            <li><b>Errors:</b> Rate of failed requests</li>
+            <li><b>Saturation:</b> Resource utilization (CPU, memory, disk)</li>
+        </ul>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">RED Method (for services)</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4">
+            <li><b>Rate:</b> Requests per second</li>
+            <li><b>Errors:</b> Error rate</li>
+            <li><b>Duration:</b> Request latency</li>
+        </ul>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">USE Method (for resources)</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4">
+            <li><b>Utilization:</b> % of resource used</li>
+            <li><b>Saturation:</b> Queue length, backlog</li>
+            <li><b>Errors:</b> Error count</li>
+        </ul>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Implementing Metrics</h3>
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// Prometheus client example
+const promClient = require('prom-client');
+
+// Counter
+const httpRequests = new promClient.Counter({
+    name: 'http_requests_total',
+    help: 'Total HTTP requests',
+    labelNames: ['method', 'status']
+});
+
+// Gauge
+const activeConnections = new promClient.Gauge({
+    name: 'active_connections',
+    help: 'Number of active connections'
+});
+
+// Histogram
+const httpDuration = new promClient.Histogram({
+    name: 'http_request_duration_seconds',
+    help: 'HTTP request duration',
+    buckets: [0.1, 0.5, 1, 2, 5]
+});
+
+// Usage
+app.use((req, res, next) => {
+    const start = Date.now();
+    
+    res.on('finish', () => {
+        const duration = (Date.now() - start) / 1000;
+        httpRequests.inc({ method: req.method, status: res.statusCode });
+        httpDuration.observe(duration);
+    });
+    
+    next();
+});
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Metrics Tools</h3>
+        <ul class="list-disc ml-6 space-y-2">
+            <li><b>Prometheus:</b> Open source, pull-based metrics</li>
+            <li><b>Grafana:</b> Visualization and dashboards</li>
+            <li><b>Datadog:</b> Full-stack monitoring</li>
+            <li><b>New Relic:</b> Application performance monitoring</li>
+            <li><b>CloudWatch:</b> AWS metrics</li>
+        </ul>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">3. Distributed Tracing</h2>
+
+        <p class="mb-4">
+            Distributed tracing tracks requests as they flow through multiple services, showing the path 
+            and timing of each operation. Essential for debugging microservices.
+        </p>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">How Tracing Works</h3>
+        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+User Request (Trace ID: abc123)
+    ↓
+API Gateway (Span 1) - 50ms
+    ↓
+User Service (Span 2) - 20ms
+    ↓
+Order Service (Span 3) - 100ms
+    ↓
+Payment Service (Span 4) - 150ms
+    ↓
+Total: 320ms
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Key Concepts</h3>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">Trace</h4>
+            <p>Complete journey of a request through the system</p>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">Span</h4>
+            <p>Single operation within a trace (e.g., database query, API call)</p>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">Context Propagation</h4>
+            <p>Pass trace ID and span ID between services</p>
+            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+// Service A calls Service B
+const response = await fetch('http://service-b/api', {
+    headers: {
+        'X-Trace-Id': traceId,
+        'X-Span-Id': spanId,
+        'X-Parent-Span-Id': parentSpanId
+    }
+});
+            </div>
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">OpenTelemetry Example</h3>
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+const { trace } = require('@opentelemetry/api');
+const tracer = trace.getTracer('my-service');
+
+async function processOrder(orderId) {
+    // Create a span
+    const span = tracer.startSpan('processOrder', {
+        attributes: {
+            'order.id': orderId
+        }
+    });
+    
+    try {
+        // Call payment service
+        const paymentSpan = tracer.startSpan('payment', {
+            parent: span
+        });
+        await paymentService.charge(orderId);
+        paymentSpan.end();
+        
+        // Call shipping service
+        const shippingSpan = tracer.startSpan('shipping', {
+            parent: span
+        });
+        await shippingService.ship(orderId);
+        shippingSpan.end();
+        
+        span.setStatus({ code: SpanStatusCode.OK });
+    } catch (error) {
+        span.recordException(error);
+        span.setStatus({ code: SpanStatusCode.ERROR });
+        throw error;
+    } finally {
+        span.end();
+    }
+}
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Benefits</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4">
+            <li>Identify performance bottlenecks</li>
+            <li>Understand request flow across services</li>
+            <li>Debug failures in distributed systems</li>
+            <li>Find slow database queries or API calls</li>
+            <li>Visualize service dependencies</li>
+        </ul>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Tracing Tools</h3>
+        <ul class="list-disc ml-6 space-y-2">
+            <li><b>Jaeger:</b> Open source, CNCF project</li>
+            <li><b>Zipkin:</b> Twitter's distributed tracing</li>
+            <li><b>AWS X-Ray:</b> AWS distributed tracing</li>
+            <li><b>Datadog APM:</b> Full application tracing</li>
+            <li><b>OpenTelemetry:</b> Vendor-neutral standard</li>
+        </ul>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">4. Monitoring</h2>
+
+        <p class="mb-4">
+            Monitoring combines logs, metrics, and traces to provide visibility into system health. 
+            It enables proactive issue detection and alerting.
+        </p>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Monitoring Strategy</h3>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">1. Dashboards</h4>
+            <p>Visual representation of key metrics</p>
+            <ul class="list-disc ml-6 space-y-1 text-sm">
+                <li>Real-time system health</li>
+                <li>Business KPIs</li>
+                <li>Service-level objectives (SLOs)</li>
+            </ul>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">2. Alerting</h4>
+            <p>Notify when things go wrong</p>
+            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+// Alert rules
+- Alert: HighErrorRate
+  Condition: error_rate > 5% for 5 minutes
+  Severity: Critical
+  Action: Page on-call engineer
+
+- Alert: HighLatency
+  Condition: p95_latency > 1000ms for 10 minutes
+  Severity: Warning
+  Action: Send Slack notification
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">3. Health Checks</h4>
+            <p>Endpoint to verify service health</p>
+            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+app.get('/health', async (req, res) => {
+    const checks = {
+        database: await checkDatabase(),
+        redis: await checkRedis(),
+        externalAPI: await checkExternalAPI()
+    };
+    
+    const healthy = Object.values(checks).every(c => c.healthy);
+    
+    res.status(healthy ? 200 : 503).json({
+        status: healthy ? 'healthy' : 'unhealthy',
+        checks
+    });
+});
+            </div>
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">SLIs, SLOs, SLAs</h3>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">SLI (Service Level Indicator)</h4>
+            <p>Quantitative measure of service level</p>
+            <p class="text-sm">Example: 99.5% of requests complete in &lt;500ms</p>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">SLO (Service Level Objective)</h4>
+            <p>Target for SLI</p>
+            <p class="text-sm">Example: Maintain 99.9% uptime</p>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">SLA (Service Level Agreement)</h4>
+            <p>Contract with consequences for not meeting SLO</p>
+            <p class="text-sm">Example: 99.9% uptime or customer gets refund</p>
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Monitoring Best Practices</h3>
+        <ul class="list-disc ml-6 space-y-2">
+            <li>Monitor user-facing metrics (not just infrastructure)</li>
+            <li>Set up alerts with clear actions</li>
+            <li>Avoid alert fatigue (too many alerts)</li>
+            <li>Use error budgets to balance speed and reliability</li>
+            <li>Practice incident response with runbooks</li>
+            <li>Implement gradual rollouts with monitoring</li>
+        </ul>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">The Three Pillars of Observability</h2>
+
+        <div class="bg-gray-50 p-4 rounded-md">
+            <p class="mb-4"><b>Logs:</b> What happened? (discrete events)</p>
+            <p class="mb-4"><b>Metrics:</b> How much? (numerical data over time)</p>
+            <p><b>Traces:</b> Where did it go? (request flow)</p>
+            <p class="mt-4"><b>Together:</b> Complete visibility into system behavior</p>
+        </div>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Key Interview Takeaways</h2>
+
+        <ul class="list-disc ml-6 space-y-2">
+            <li>Observability = Logs + Metrics + Traces</li>
+            <li>Logs provide detailed event information for debugging</li>
+            <li>Metrics give quantitative measurements of system health</li>
+            <li>Distributed tracing shows request flow across microservices</li>
+            <li>Monitor the Four Golden Signals: latency, traffic, errors, saturation</li>
+            <li>Use structured logging (JSON) for easy parsing</li>
+            <li>Set up SLIs and SLOs to measure reliability</li>
+            <li>Alert on symptoms (user impact) not causes</li>
+        </ul>
+    </div>
+
+</body>

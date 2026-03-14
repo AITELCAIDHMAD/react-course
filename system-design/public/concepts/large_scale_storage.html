@@ -1,0 +1,349 @@
+<body class="bg-gray-50 text-gray-800 p-8 max-w-5xl mx-auto">
+
+    <h1 class="text-4xl font-bold text-gray-900 mb-8">Large-Scale Storage Systems</h1>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">1. LSM Trees (Log-Structured Merge Trees)</h2>
+
+        <p class="mb-4">
+            LSM trees optimize write-heavy workloads by buffering writes in memory and periodically merging 
+            to disk. Used by Cassandra, RocksDB, LevelDB, and HBase.
+        </p>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">How LSM Trees Work</h3>
+        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+Write Path:
+1. Write to WAL (Write-Ahead Log) for durability
+2. Write to MemTable (in-memory sorted tree)
+3. When MemTable full → flush to SSTable on disk
+4. Background: Merge SSTables (compaction)
+
+Read Path:
+1. Check MemTable
+2. Check SSTables (newest to oldest)
+3. Merge results
+        </div>
+
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// LSM Tree structure
+Memory:
+  WAL: [Write1, Write2, Write3...]
+  MemTable: Sorted tree (Red-Black Tree / Skip List)
+
+Disk:
+  Level 0: SSTable-1, SSTable-2, SSTable-3 (overlapping)
+  Level 1: SSTable-4, SSTable-5 (non-overlapping)
+  Level 2: SSTable-6, SSTable-7 (non-overlapping)
+  ...
+
+// Write operation (fast)
+await wal.append(entry);
+memtable.insert(key, value);
+
+// Read operation
+const value = memtable.get(key) || 
+              await searchSSTables(key);
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Compaction</h3>
+        <p class="mb-2">Merging SSTables to reduce read amplification</p>
+        <ul class="list-disc ml-6 space-y-2 mb-4">
+            <li><b>Size-Tiered:</b> Merge similarly-sized SSTables</li>
+            <li><b>Leveled:</b> Merge into non-overlapping levels</li>
+            <li>Remove deleted/old versions</li>
+            <li>Reduces number of files to check on read</li>
+        </ul>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Benefits</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4">
+            <li>Extremely fast writes (sequential, memory)</li>
+            <li>Efficient for write-heavy workloads</li>
+            <li>No need for in-place updates</li>
+            <li>Good compression ratios</li>
+        </ul>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Trade-offs</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4">
+            <li>Read amplification (check multiple SSTables)</li>
+            <li>Write amplification during compaction</li>
+            <li>Space amplification (multiple versions)</li>
+            <li>Background compaction uses CPU/IO</li>
+        </ul>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Optimizations</h3>
+        <ul class="list-disc ml-6 space-y-2">
+            <li><b>Bloom Filters:</b> Skip SSTables without key</li>
+            <li><b>Index Blocks:</b> Binary search within SSTable</li>
+            <li><b>Block Cache:</b> Cache frequently accessed blocks</li>
+            <li><b>Compression:</b> Reduce disk space</li>
+        </ul>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">2. B-Trees</h2>
+
+        <p class="mb-4">
+            B-Trees are balanced tree structures optimized for disk storage. Used by most relational databases 
+            (PostgreSQL, MySQL) and some NoSQL databases.
+        </p>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">B-Tree Structure</h3>
+        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+Internal Node: [10 | 20 | 30]
+              /    |    |    \
+         [1-9]  [11-19] [21-29] [31-40]
+
+// Each node contains multiple keys
+// Balanced: All leaves at same depth
+// Order n: Up to n-1 keys per node
+        </div>
+
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// B-Tree operations
+Search:
+1. Start at root
+2. Binary search within node
+3. Follow pointer to child
+4. Repeat until leaf found
+// Time: O(log n)
+
+Insert:
+1. Find leaf node for key
+2. Insert in sorted order
+3. If node full → split node
+4. Propagate split upward if needed
+
+Delete:
+1. Find and remove key
+2. Rebalance if node underfull
+3. Merge with sibling or borrow key
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">B+ Trees (Variant)</h3>
+        <p class="mb-2">Most common variant used in databases</p>
+        <ul class="list-disc ml-6 space-y-2 mb-4">
+            <li>All data in leaf nodes</li>
+            <li>Internal nodes only store keys</li>
+            <li>Leaves linked for range scans</li>
+            <li>Better for range queries</li>
+        </ul>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Benefits</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4">
+            <li>Fast reads (O(log n))</li>
+            <li>Efficient range queries</li>
+            <li>Predictable performance</li>
+            <li>In-place updates</li>
+        </ul>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Trade-offs</h3>
+        <ul class="list-disc ml-6 space-y-2">
+            <li>Slower writes (random IO, rebalancing)</li>
+            <li>Write amplification from rebalancing</li>
+            <li>Fragmentation over time</li>
+            <li>Requires write locks</li>
+        </ul>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">3. Columnar Storage</h2>
+
+        <p class="mb-4">
+            Columnar storage stores data by columns instead of rows. Optimized for analytical workloads 
+            with selective column access. Used by data warehouses and analytics databases.
+        </p>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Row vs Column Storage</h3>
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// Row-Oriented (traditional databases)
+Row 1: [id:1, name:"Alice", age:30, city:"NYC"]
+Row 2: [id:2, name:"Bob", age:25, city:"LA"]
+Row 3: [id:3, name:"Carol", age:35, city:"NYC"]
+
+// Column-Oriented (analytical databases)
+id:   [1, 2, 3]
+name: ["Alice", "Bob", "Carol"]
+age:  [30, 25, 35]
+city: ["NYC", "LA", "NYC"]
+
+// Query: SELECT age FROM users WHERE city = 'NYC'
+// Row: Must read entire rows (all columns)
+// Column: Only read age and city columns!
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Benefits</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4">
+            <li><b>I/O Efficiency:</b> Read only needed columns</li>
+            <li><b>Compression:</b> Similar values compress well</li>
+            <li><b>Vectorization:</b> Process multiple values at once</li>
+            <li><b>Aggregations:</b> Fast SUM, AVG, COUNT</li>
+        </ul>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Compression Techniques</h3>
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// Run-Length Encoding
+city: ["NYC", "NYC", "NYC", "LA", "LA"]
+→ [("NYC", 3), ("LA", 2)]
+
+// Dictionary Encoding
+city: ["NYC", "LA", "NYC"]
+Dictionary: {0: "NYC", 1: "LA"}
+Encoded: [0, 1, 0]
+
+// Bit Packing
+ages: [30, 25, 35, 28]
+→ Store in 6 bits instead of 32 bits
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">When to Use</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4">
+            <li><b>OLAP:</b> Analytical queries (reports, dashboards)</li>
+            <li><b>Data Warehouses:</b> Historical analysis</li>
+            <li><b>Read-heavy:</b> Infrequent writes, many reads</li>
+        </ul>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">When NOT to Use</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4">
+            <li><b>OLTP:</b> Transactional workloads</li>
+            <li><b>Row Updates:</b> Updating single rows is slow</li>
+            <li><b>SELECT *:</b> Reading all columns</li>
+        </ul>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Columnar Databases</h3>
+        <ul class="list-disc ml-6 space-y-2">
+            <li><b>ClickHouse:</b> Fast OLAP database</li>
+            <li><b>Apache Parquet:</b> File format for analytics</li>
+            <li><b>Google BigQuery:</b> Serverless data warehouse</li>
+            <li><b>Amazon Redshift:</b> Cloud data warehouse</li>
+            <li><b>Apache Druid:</b> Real-time analytics</li>
+        </ul>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">4. Data Compaction</h2>
+
+        <p class="mb-4">
+            Compaction merges and reorganizes data to reclaim space, improve query performance, 
+            and remove deleted/old data. Critical for LSM-tree databases.
+        </p>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Why Compaction?</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4">
+            <li>Reduce number of files (faster reads)</li>
+            <li>Remove tombstones (deleted records)</li>
+            <li>Remove old versions</li>
+            <li>Improve compression</li>
+            <li>Reclaim disk space</li>
+        </ul>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Compaction Strategies</h3>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">Size-Tiered Compaction (STCS)</h4>
+            <p class="mb-2">Merge files of similar size</p>
+            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+Files: 10MB, 10MB, 10MB, 10MB
+→ Merge into one 40MB file
+
+// Good for write-heavy workloads
+// More space amplification
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">Leveled Compaction (LCS)</h4>
+            <p class="mb-2">Organize into non-overlapping levels</p>
+            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+Level 0: 10MB (overlapping)
+Level 1: 100MB (non-overlapping)
+Level 2: 1GB (non-overlapping)
+
+// Merge L0 into L1, L1 into L2, etc.
+// Better space efficiency
+// More I/O during compaction
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">Time-Window Compaction (TWCS)</h4>
+            <p class="mb-2">Group by time windows, good for time-series</p>
+            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+Window 1: Data from Jan 1-7
+Window 2: Data from Jan 8-14
+Window 3: Data from Jan 15-21
+
+// Delete entire windows when expired
+// No compaction across windows
+            </div>
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Compaction Trade-offs</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4">
+            <li><b>Write Amplification:</b> Data written multiple times</li>
+            <li><b>Read Amplification:</b> Multiple files to check</li>
+            <li><b>Space Amplification:</b> Extra space for duplicates</li>
+            <li><b>CPU/IO:</b> Background compaction uses resources</li>
+        </ul>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Tuning Compaction</h3>
+        <ul class="list-disc ml-6 space-y-2">
+            <li>Choose strategy based on workload</li>
+            <li>Throttle compaction during peak hours</li>
+            <li>Monitor compaction lag</li>
+            <li>Allocate sufficient CPU/IO</li>
+            <li>Use SSDs for better performance</li>
+        </ul>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Storage System Comparison</h2>
+
+        <div class="bg-gray-50 p-4 rounded-md">
+            <table class="w-full text-sm">
+                <thead>
+                    <tr class="border-b-2 border-gray-300">
+                        <th class="text-left py-2 px-2">Structure</th>
+                        <th class="text-left py-2 px-2">Writes</th>
+                        <th class="text-left py-2 px-2">Reads</th>
+                        <th class="text-left py-2 px-2">Use Case</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="border-b border-gray-200">
+                        <td class="py-2 px-2"><b>LSM Tree</b></td>
+                        <td class="py-2 px-2">Fast</td>
+                        <td class="py-2 px-2">Moderate</td>
+                        <td class="py-2 px-2">Write-heavy</td>
+                    </tr>
+                    <tr class="border-b border-gray-200">
+                        <td class="py-2 px-2"><b>B-Tree</b></td>
+                        <td class="py-2 px-2">Moderate</td>
+                        <td class="py-2 px-2">Fast</td>
+                        <td class="py-2 px-2">General OLTP</td>
+                    </tr>
+                    <tr>
+                        <td class="py-2 px-2"><b>Columnar</b></td>
+                        <td class="py-2 px-2">Slow</td>
+                        <td class="py-2 px-2">Very Fast</td>
+                        <td class="py-2 px-2">Analytics</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Key Interview Takeaways</h2>
+
+        <ul class="list-disc ml-6 space-y-2">
+            <li>LSM trees optimize writes with memory buffering and background merging</li>
+            <li>B-Trees provide balanced read/write performance with in-place updates</li>
+            <li>Columnar storage dramatically improves analytics queries</li>
+            <li>Compaction is necessary to maintain performance in LSM trees</li>
+            <li>Choose storage structure based on workload (OLTP vs OLAP)</li>
+            <li>Write-heavy → LSM, Read-heavy → B-Tree, Analytics → Columnar</li>
+            <li>All structures have trade-offs between read, write, and space amplification</li>
+        </ul>
+    </div>
+
+</body>

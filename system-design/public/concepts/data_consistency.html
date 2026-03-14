@@ -1,0 +1,393 @@
+<body class="bg-gray-50 text-gray-800 p-8 max-w-5xl mx-auto">
+
+    <h1 class="text-4xl font-bold text-gray-900 mb-8">Data Consistency in Distributed Systems</h1>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">1. Quorum Reads/Writes</h2>
+
+        <p class="mb-4">
+            Quorum-based replication ensures consistency by requiring a minimum number of replicas to 
+            acknowledge operations. It balances consistency and availability.
+        </p>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Basic Concept</h3>
+        <div class="bg-blue-50 p-4 rounded-md mb-4">
+            <p class="mb-2"><b>N:</b> Total number of replicas</p>
+            <p class="mb-2"><b>W:</b> Write quorum (replicas that must acknowledge write)</p>
+            <p class="mb-2"><b>R:</b> Read quorum (replicas to read from)</p>
+            <p class="mt-4"><b>Rule:</b> If W + R > N, reads will see latest write</p>
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">How It Works</h3>
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// Example: N=3, W=2, R=2 (W + R = 4 > N = 3)
+
+Write Operation:
+1. Client writes value X
+2. Send to all 3 replicas
+3. Wait for 2 replicas to acknowledge (W=2)
+4. Return success
+
+Read Operation:
+1. Client requests value
+2. Read from 2 replicas (R=2)
+3. Return most recent value (based on timestamp/version)
+
+// Since W + R > N, at least one replica in read 
+// will have the latest write
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Common Configurations</h3>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">Strong Consistency: W + R > N</h4>
+            <p class="mb-2">Example: N=3, W=2, R=2</p>
+            <ul class="list-disc ml-6 space-y-1 text-sm">
+                <li>Guaranteed to read latest write</li>
+                <li>Can tolerate 1 node failure</li>
+            </ul>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">Eventual Consistency: W + R ≤ N</h4>
+            <p class="mb-2">Example: N=3, W=1, R=1</p>
+            <ul class="list-disc ml-6 space-y-1 text-sm">
+                <li>Fastest operations</li>
+                <li>May read stale data</li>
+            </ul>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">High Availability Writes: W=1</h4>
+            <p class="mb-2">Example: N=3, W=1, R=3</p>
+            <ul class="list-disc ml-6 space-y-1 text-sm">
+                <li>Fast writes</li>
+                <li>Slower reads (must read all)</li>
+            </ul>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">High Availability Reads: R=1</h4>
+            <p class="mb-2">Example: N=3, W=3, R=1</p>
+            <ul class="list-disc ml-6 space-y-1 text-sm">
+                <li>Fast reads</li>
+                <li>Slower writes (must write to all)</li>
+            </ul>
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Databases Using Quorum</h3>
+        <ul class="list-disc ml-6 space-y-2">
+            <li><b>Cassandra:</b> Tunable consistency (CL=QUORUM)</li>
+            <li><b>DynamoDB:</b> Configurable read/write consistency</li>
+            <li><b>Riak:</b> Tunable N, R, W values</li>
+        </ul>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">2. Conflict Resolution</h2>
+
+        <p class="mb-4">
+            When multiple replicas accept writes independently, conflicts occur. Conflict resolution strategies 
+            determine which version to keep.
+        </p>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Conflict Resolution Strategies</h3>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">1. Last Write Wins (LWW)</h4>
+            <p class="mb-2">Keep the write with the latest timestamp</p>
+            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+Replica 1: Write "Alice" at T=100
+Replica 2: Write "Bob" at T=150
+
+Resolution: "Bob" wins (latest timestamp)
+
+// Problems:
+- Clock skew between servers
+- Lost updates if clocks differ
+            </div>
+            <ul class="list-disc ml-6 space-y-1 text-sm">
+                <li><b>Pros:</b> Simple, automatic</li>
+                <li><b>Cons:</b> Data loss, clock dependency</li>
+            </ul>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">2. Version Vectors</h4>
+            <p class="mb-2">Track causality to detect concurrent writes</p>
+            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// Each replica tracks version per replica
+Replica A: [A:1, B:0, C:0] → "Alice"
+Replica B: [A:1, B:1, C:0] → "Bob"
+
+// Can determine:
+- If one vector > another: causal relationship
+- If neither > other: concurrent writes (conflict!)
+
+Version vectors: [A:1, B:1, C:0] indicates both writes happened
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">3. Application-Level Merge</h4>
+            <p class="mb-2">Let application decide how to merge</p>
+            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// Shopping cart example
+Cart 1: ["item1", "item2"]
+Cart 2: ["item1", "item3"]
+
+// Merge: Union of both
+Cart merged: ["item1", "item2", "item3"]
+
+// Application logic decides merge strategy
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">4. Multi-Value (Siblings)</h4>
+            <p class="mb-2">Keep all conflicting versions, let client resolve</p>
+            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+// Riak example
+GET /user/123
+{
+    "siblings": [
+        {"name": "Alice", "version": "v1"},
+        {"name": "Bob", "version": "v2"}
+    ]
+}
+
+// Client must resolve and write back
+            </div>
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Choosing a Strategy</h3>
+        <ul class="list-disc ml-6 space-y-2">
+            <li><b>LWW:</b> Simple data, conflicts rare (user preferences)</li>
+            <li><b>Version Vectors:</b> Need to detect conflicts reliably</li>
+            <li><b>Application Merge:</b> Domain-specific logic needed (shopping cart)</li>
+            <li><b>Multi-Value:</b> Critical data, manual resolution acceptable</li>
+        </ul>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">3. CRDTs (Conflict-Free Replicated Data Types)</h2>
+
+        <p class="mb-4">
+            CRDTs are data structures designed to automatically resolve conflicts without coordination. 
+            They guarantee eventual consistency and are ideal for collaborative applications.
+        </p>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">How CRDTs Work</h3>
+        <p class="mb-4">
+            CRDTs use mathematical properties to ensure that concurrent updates can be merged automatically 
+            in any order, always producing the same result.
+        </p>
+
+        <div class="bg-blue-50 p-4 rounded-md mb-4">
+            <p class="mb-2"><b>Key Property:</b> Commutative (order doesn't matter)</p>
+            <p>A + B = B + A</p>
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Common CRDT Types</h3>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">1. G-Counter (Grow-only Counter)</h4>
+            <p class="mb-2">Counter that only increments</p>
+            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+// Each replica has own counter
+Replica A: { A: 5, B: 0, C: 0 }
+Replica B: { A: 0, B: 3, C: 0 }
+Replica C: { A: 0, B: 0, C: 2 }
+
+// Total = sum of all counters = 10
+
+// Merge is simple: take max of each key
+Merged: { A: 5, B: 3, C: 2 } = 10
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">2. PN-Counter (Positive-Negative Counter)</h4>
+            <p class="mb-2">Counter that can increment and decrement</p>
+            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+// Two G-Counters: positive and negative
+Positive: { A: 10, B: 5 }
+Negative: { A: 3, B: 1 }
+
+Value = sum(positive) - sum(negative) = 15 - 4 = 11
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">3. G-Set (Grow-only Set)</h4>
+            <p class="mb-2">Set that only allows additions</p>
+            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+Set A: {1, 2, 3}
+Set B: {2, 3, 4}
+
+// Merge: Union
+Merged: {1, 2, 3, 4}
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">4. OR-Set (Observed-Remove Set)</h4>
+            <p class="mb-2">Set that allows additions and removals</p>
+            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+// Each element has unique ID
+Add "apple": {apple:id1}
+Add "apple": {apple:id2}  (another replica)
+Remove "apple:id1"
+
+Result: {apple:id2} remains
+// Only removes specific observed instances
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">5. LWW-Register</h4>
+            <p class="mb-2">Register using Last-Write-Wins with timestamps</p>
+            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+Write("Alice", timestamp=100)
+Write("Bob", timestamp=150)
+
+Value: "Bob" (latest timestamp)
+            </div>
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Real-World CRDT Use Cases</h3>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">Collaborative Editing</h4>
+            <p>Google Docs, Figma - multiple users editing simultaneously</p>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">Distributed Databases</h4>
+            <p>Riak, Redis (CRDT support), CosmosDB</p>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">Offline-First Apps</h4>
+            <p>Mobile apps that sync when online</p>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">Gaming</h4>
+            <p>Multiplayer games with eventual consistency</p>
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">CRDT Example: Counter</h3>
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+class GCounter {
+    constructor(replicaId) {
+        this.replicaId = replicaId;
+        this.counters = {};
+    }
+    
+    increment() {
+        this.counters[this.replicaId] = 
+            (this.counters[this.replicaId] || 0) + 1;
+    }
+    
+    value() {
+        return Object.values(this.counters)
+            .reduce((sum, val) => sum + val, 0);
+    }
+    
+    merge(other) {
+        for (const [replica, count] of Object.entries(other.counters)) {
+            this.counters[replica] = Math.max(
+                this.counters[replica] || 0,
+                count
+            );
+        }
+    }
+}
+
+// Usage
+const counter1 = new GCounter('replica1');
+const counter2 = new GCounter('replica2');
+
+counter1.increment(); // replica1: 1
+counter2.increment(); // replica2: 1
+counter2.increment(); // replica2: 2
+
+counter1.merge(counter2); // Merge state
+console.log(counter1.value()); // 3
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Benefits & Trade-offs</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4">
+            <li><b>Pros:</b> Automatic conflict resolution, highly available, partition tolerant</li>
+            <li><b>Cons:</b> Limited operations, memory overhead, complexity</li>
+        </ul>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">CRDT Libraries</h3>
+        <ul class="list-disc ml-6 space-y-2">
+            <li><b>Yjs:</b> JavaScript CRDT library for collaboration</li>
+            <li><b>Automerge:</b> JSON-like data structure with CRDT</li>
+            <li><b>Redis CRDTs:</b> Built-in CRDT support</li>
+            <li><b>Riak Data Types:</b> Native CRDT support</li>
+        </ul>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Comparison of Consistency Approaches</h2>
+
+        <div class="bg-gray-50 p-4 rounded-md">
+            <table class="w-full text-sm">
+                <thead>
+                    <tr class="border-b-2 border-gray-300">
+                        <th class="text-left py-2 px-2">Approach</th>
+                        <th class="text-left py-2 px-2">Coordination</th>
+                        <th class="text-left py-2 px-2">Conflicts</th>
+                        <th class="text-left py-2 px-2">Use Case</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="border-b border-gray-200">
+                        <td class="py-2 px-2"><b>Quorum</b></td>
+                        <td class="py-2 px-2">Synchronous</td>
+                        <td class="py-2 px-2">Avoided</td>
+                        <td class="py-2 px-2">General purpose</td>
+                    </tr>
+                    <tr class="border-b border-gray-200">
+                        <td class="py-2 px-2"><b>LWW</b></td>
+                        <td class="py-2 px-2">None</td>
+                        <td class="py-2 px-2">Auto (timestamp)</td>
+                        <td class="py-2 px-2">Simple data</td>
+                    </tr>
+                    <tr class="border-b border-gray-200">
+                        <td class="py-2 px-2"><b>Vector Clocks</b></td>
+                        <td class="py-2 px-2">None</td>
+                        <td class="py-2 px-2">Detected</td>
+                        <td class="py-2 px-2">Distributed systems</td>
+                    </tr>
+                    <tr>
+                        <td class="py-2 px-2"><b>CRDTs</b></td>
+                        <td class="py-2 px-2">None</td>
+                        <td class="py-2 px-2">Auto (merge)</td>
+                        <td class="py-2 px-2">Collaboration</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Key Interview Takeaways</h2>
+
+        <ul class="list-disc ml-6 space-y-2">
+            <li>Quorum ensures consistency when W + R > N</li>
+            <li>Tune W and R to balance consistency, availability, and latency</li>
+            <li>Conflicts occur when multiple replicas accept concurrent writes</li>
+            <li>Last-Write-Wins is simple but can lose data</li>
+            <li>Version vectors detect concurrent writes for manual resolution</li>
+            <li>CRDTs automatically resolve conflicts without coordination</li>
+            <li>CRDTs ideal for collaborative editing and offline-first apps</li>
+            <li>Choose consistency approach based on use case requirements</li>
+        </ul>
+    </div>
+
+</body>

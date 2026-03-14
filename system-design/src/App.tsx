@@ -1,5 +1,5 @@
 import { MenuOutlined } from '@ant-design/icons'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
 import LoginModal from './modals/login-modal'
 import PricingModal from './modals/pricing-modal'
@@ -10,9 +10,10 @@ import { MENU } from './pages/menu'
 
 function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false)
-  const [current, setCurrent] = useState('beginner')
+  const [current, setCurrent] = useState('fundamentals')
   const [expandedCategories, setExpandedCategories] = useState<Record<string, boolean>>({})
   const [searchQuery, setSearchQuery] = useState('')
+  const [htmlContent, setHtmlContent] = useState<string>('')
 
   const [loginModalOpen, setLoginModalOpen] = useState(false)
   const [pricingModalOpen, setPricingModalOpen] = useState(false)
@@ -22,6 +23,28 @@ function App() {
     setSidebarOpen(false)
   }
 
+  useEffect(() => {
+    const loadHtmlContent = async () => {
+      try {
+        // Convert the current category to a filename (e.g., "fundamentals" -> "fundamentals")
+        const filename = current.toLowerCase().replace(/\s+/g, '_')
+        const response = await fetch(`/concepts/${filename}.html`)
+
+        if (response.ok) {
+          const html = await response.text()
+          setHtmlContent(html)
+        } else {
+          setHtmlContent('')
+        }
+      } catch (error) {
+        console.error('Error loading HTML content:', error)
+        setHtmlContent('')
+      }
+    }
+
+    loadHtmlContent()
+  }, [current])
+
   const toggleCategory = (categoryKey: string) => {
     setExpandedCategories(prev => ({
       ...prev,
@@ -29,7 +52,52 @@ function App() {
     }))
   }
 
+  // Get all categories in order
+  const getAllCategories = () => {
+    const categories: string[] = []
+    Object.values(MENU).forEach(levelData => {
+      Object.keys(levelData).forEach(categoryKey => {
+        categories.push(categoryKey)
+      })
+    })
+    return categories
+  }
+
+  const getNavigationInfo = () => {
+    const allCategories = getAllCategories()
+    const currentIndex = allCategories.indexOf(current)
+
+    return {
+      hasPrevious: currentIndex > 0,
+      hasNext: currentIndex < allCategories.length - 1,
+      previous: currentIndex > 0 ? allCategories[currentIndex - 1] : null,
+      next: currentIndex < allCategories.length - 1 ? allCategories[currentIndex + 1] : null
+    }
+  }
+
+  const handlePrevious = () => {
+    const { previous } = getNavigationInfo()
+    if (previous) {
+      handleMenuClick(previous)
+    }
+  }
+
+  const handleNext = () => {
+    const { next } = getNavigationInfo()
+    if (next) {
+      handleMenuClick(next)
+    }
+  }
+
   const renderContent = () => {
+    if (htmlContent) {
+      return (
+        <div
+          className="max-w-7xl mx-auto px-4 py-8"
+          dangerouslySetInnerHTML={{ __html: htmlContent }}
+        />
+      )
+    }
     return <ContentPage content={`Content for ${current}`} />
   }
 
@@ -45,12 +113,9 @@ function App() {
       const filteredLevel: Record<string, string[]> = {}
 
       Object.entries(levelData).forEach(([categoryKey, topics]) => {
-        const filteredTopics = (topics as string[]).filter(topic =>
-          topic.toLowerCase().includes(query)
-        )
-
-        if (filteredTopics.length > 0) {
-          filteredLevel[categoryKey] = filteredTopics
+        // Check if category name matches
+        if (categoryKey.toLowerCase().includes(query)) {
+          filteredLevel[categoryKey] = topics as string[]
         }
       })
 
@@ -86,24 +151,15 @@ function App() {
           <div className="ml-2 mt-2 space-y-2">
             {Object.entries(levelData).map(([categoryKey, topics]) => (
               <div key={categoryKey} className="mb-3">
-                <div className="px-4 py-1 text-sm font-medium text-gray-600 capitalize">
+                <button
+                  onClick={() => handleMenuClick(categoryKey)}
+                  className={`w-full text-left px-4 py-2 text-sm rounded-lg transition-colors capitalize ${current === categoryKey
+                    ? 'bg-blue-50 text-blue-600 font-medium'
+                    : 'text-gray-700 hover:bg-gray-100'
+                    }`}
+                >
                   {categoryKey.replace(/_/g, ' ')}
-                </div>
-                <ul className="space-y-1">
-                  {(topics as string[]).map((topic) => (
-                    <li key={topic}>
-                      <button
-                        onClick={() => handleMenuClick(topic)}
-                        className={`w-full text-left px-4 py-2 text-sm rounded-lg transition-colors ${current === topic
-                          ? 'bg-blue-50 text-blue-600'
-                          : 'text-gray-700 hover:bg-gray-100'
-                          }`}
-                      >
-                        {topic}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
+                </button>
               </div>
             ))}
           </div>
@@ -133,6 +189,54 @@ function App() {
       </div>
     </div>
   )
+
+  const renderNavigationButtons = () => {
+    const { hasPrevious, hasNext, previous, next } = getNavigationInfo()
+
+    return (
+      <div className="flex items-center justify-between px-4 py-6 border-t border-gray-200 bg-white">
+        <button
+          onClick={handlePrevious}
+          disabled={!hasPrevious}
+          className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-colors ${hasPrevious
+              ? 'text-blue-600 hover:bg-blue-50'
+              : 'text-gray-400 cursor-not-allowed'
+            }`}
+        >
+          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+          </svg>
+          <span className="font-medium">
+            {hasPrevious && previous ? (
+              <span className="capitalize">{previous.replace(/_/g, ' ')}</span>
+            ) : (
+              'Previous'
+            )}
+          </span>
+        </button>
+
+        <button
+          onClick={handleNext}
+          disabled={!hasNext}
+          className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-colors ${hasNext
+              ? 'text-blue-600 hover:bg-blue-50'
+              : 'text-gray-400 cursor-not-allowed'
+            }`}
+        >
+          <span className="font-medium">
+            {hasNext && next ? (
+              <span className="capitalize">{next.replace(/_/g, ' ')}</span>
+            ) : (
+              'Next'
+            )}
+          </span>
+          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    )
+  }
 
   return (
     <div className="flex h-screen bg-gray-50">
@@ -202,6 +306,7 @@ function App() {
         {/* Scrollable Content */}
         <main className="flex-1 overflow-y-auto">
           {renderContent()}
+          {renderNavigationButtons()}
           <LoginModal
             open={loginModalOpen}
             onClose={() => setLoginModalOpen(false)}

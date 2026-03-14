@@ -1,0 +1,279 @@
+<body class="bg-gray-50 text-gray-800 p-8 max-w-5xl mx-auto">
+
+    <h1 class="text-4xl font-bold text-gray-900 mb-8">Design: Google Search</h1>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Problem Statement</h2>
+
+        <p class="mb-4">
+            Design a web search engine like Google Search that crawls billions of web pages, 
+            indexes them, and returns relevant results in milliseconds.
+        </p>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Requirements</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4">
+            <li>Crawl and index billions of web pages</li>
+            <li>Return relevant results in < 200ms</li>
+            <li>Handle billions of queries per day</li>
+            <li>Rank results by relevance</li>
+            <li>Support autocomplete and spell correction</li>
+            <li>Fresh results (re-crawl frequently)</li>
+        </ul>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Scale</h3>
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+Web pages: 50 billion+
+Queries per day: 8.5 billion
+Queries per second: 100,000
+Storage: 100+ PB
+        </div>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">High-Level Architecture</h2>
+
+        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+1. Crawling → 2. Indexing → 3. Query Processing → 4. Ranking
+     ↓              ↓                ↓                ↓
+Web Crawlers    Indexer      Query Servers      Ranking Algo
+     ↓              ↓                ↓                ↓
+URL Queue    Inverted Index    Cache          PageRank Scores
+        </div>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">1. Web Crawling</h2>
+
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// Crawler algorithm
+const urlQueue = new PriorityQueue();
+const visited = new Set();
+
+// Seed with popular sites
+urlQueue.add('https://example.com', priority=10);
+
+while (!urlQueue.isEmpty()) {
+    const url = urlQueue.pop();
+    
+    if (visited.has(url)) continue;
+    visited.add(url);
+    
+    // Fetch page
+    const html = await fetch(url);
+    const document = parse(html);
+    
+    // Extract and store content
+    await indexer.add({
+        url,
+        title: document.title,
+        content: document.text,
+        links: document.links
+    });
+    
+    // Add new URLs to queue
+    for (const link of document.links) {
+        if (!visited.has(link)) {
+            const priority = calculatePriority(link);
+            urlQueue.add(link, priority);
+        }
+    }
+    
+    // Respect robots.txt and rate limits
+    await sleep(getRateLimit(url.domain));
+}
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Crawling Strategies</h3>
+        <ul class="list-disc ml-6 space-y-2">
+            <li><b>BFS Crawling:</b> Breadth-first from seed URLs</li>
+            <li><b>Priority Crawling:</b> Prioritize important pages (high PageRank)</li>
+            <li><b>Politeness:</b> Respect robots.txt, rate limit per domain</li>
+            <li><b>Freshness:</b> Re-crawl news sites frequently, static pages less often</li>
+            <li><b>Distributed:</b> Thousands of crawlers in parallel</li>
+        </ul>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">2. Indexing</h2>
+
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// Build inverted index
+Document 1: "The quick brown fox"
+Document 2: "The lazy dog"
+Document 3: "Quick brown dog"
+
+// Inverted Index:
+{
+    "the": [1, 2],
+    "quick": [1, 3],
+    "brown": [1, 3],
+    "fox": [1],
+    "lazy": [2],
+    "dog": [2, 3]
+}
+
+// Search "quick brown" → [1, 3]
+// Intersect posting lists
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Index Structure</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4">
+            <li><b>Forward Index:</b> Document → Words</li>
+            <li><b>Inverted Index:</b> Word → Documents (used for search)</li>
+            <li><b>Distributed:</b> Sharded across thousands of servers</li>
+            <li><b>Compressed:</b> Delta encoding, variable byte encoding</li>
+        </ul>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Text Processing</h3>
+        <ul class="list-disc ml-6 space-y-2">
+            <li>Tokenization (split into words)</li>
+            <li>Stemming ("running" → "run")</li>
+            <li>Stop word removal ("the", "a", "is")</li>
+            <li>Synonym expansion</li>
+        </ul>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">3. Query Processing</h2>
+
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// User searches "quick brown fox"
+
+1. Query Analysis:
+   - Tokenize: ["quick", "brown", "fox"]
+   - Spell check: Suggest "quick" if typo
+   - Synonyms: Include "fast", "speedy"
+
+2. Index Lookup:
+   - Find documents with "quick" → [1, 3, 5, ...]
+   - Find documents with "brown" → [1, 3, 7, ...]
+   - Find documents with "fox" → [1, 9, 11, ...]
+   - Intersect: [1] (documents with all terms)
+
+3. Ranking:
+   - Score each document by relevance
+   - Sort by score
+   - Return top 10 results
+
+4. Return:
+   {
+       results: [
+           { url, title, snippet, score },
+           ...
+       ],
+       total: 1_234_567,
+       time: 0.15 seconds
+   }
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Optimizations</h3>
+        <ul class="list-disc ml-6 space-y-2">
+            <li><b>Caching:</b> Cache popular queries</li>
+            <li><b>Early termination:</b> Stop after finding top K results</li>
+            <li><b>Skip pointers:</b> Jump through posting lists faster</li>
+            <li><b>Query rewriting:</b> Expand with synonyms, fix typos</li>
+        </ul>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">4. Ranking (PageRank)</h2>
+
+        <p class="mb-4">
+            PageRank algorithm ranks pages by importance based on links. 
+            Pages with more high-quality inbound links rank higher.
+        </p>
+
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// PageRank formula
+PR(A) = (1-d) + d * (PR(T1)/C(T1) + ... + PR(Tn)/C(Tn))
+
+Where:
+- PR(A) = PageRank of page A
+- d = damping factor (0.85)
+- T1...Tn = pages that link to A
+- C(Ti) = number of outbound links from Ti
+
+// Example:
+Page A: 100 inbound links → High PageRank
+Page B: 2 inbound links → Low PageRank
+
+// Computed offline, stored per page
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Modern Ranking Factors</h3>
+        <ul class="list-disc ml-6 space-y-2">
+            <li><b>PageRank:</b> Link-based authority</li>
+            <li><b>Relevance:</b> TF-IDF, BM25 scoring</li>
+            <li><b>Freshness:</b> Recent content ranked higher</li>
+            <li><b>User signals:</b> Click-through rate, dwell time</li>
+            <li><b>Domain authority:</b> Trusted sites (.edu, .gov)</li>
+            <li><b>Mobile-friendliness:</b> Responsive design</li>
+            <li><b>Page speed:</b> Fast-loading pages</li>
+            <li><b>HTTPS:</b> Secure sites preferred</li>
+        </ul>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Advanced Features</h2>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">1. Autocomplete</h3>
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// Trie data structure
+User types: "face"
+Suggest: ["facebook", "face cream", "face mask", "facetime"]
+
+// Based on popularity and user history
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">2. Spell Correction</h3>
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// Edit distance (Levenshtein)
+Query: "facbook" 
+Suggest: "facebook" (1 edit away)
+
+// Use query logs to find common corrections
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">3. Featured Snippets</h3>
+        <p class="mb-4">Extract direct answers from top results to display in search results.</p>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">4. Personalization</h3>
+        <p class="mb-4">Customize results based on location, search history, preferences.</p>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">System Design</h2>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Storage</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4">
+            <li><b>Crawled Pages:</b> GFS/Colossus (distributed file system)</li>
+            <li><b>Index:</b> Distributed across thousands of servers</li>
+            <li><b>PageRank:</b> Pre-computed, stored in key-value store</li>
+            <li><b>Cache:</b> Memcached/BigTable for popular queries</li>
+        </ul>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Serving</h3>
+        <ul class="list-disc ml-6 space-y-2">
+            <li><b>Query Servers:</b> Thousands of servers handle queries</li>
+            <li><b>Load Balancing:</b> Route to nearest datacenter</li>
+            <li><b>Replication:</b> Multiple copies of index</li>
+            <li><b>Caching:</b> CDN for static assets, query cache</li>
+        </ul>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Key Interview Takeaways</h2>
+
+        <ul class="list-disc ml-6 space-y-2">
+            <li>Crawling: Distributed crawlers with politeness policies</li>
+            <li>Indexing: Inverted index for fast keyword lookup</li>
+            <li>Ranking: PageRank + modern ML models for relevance</li>
+            <li>Query processing: Tokenization, spell correction, synonym expansion</li>
+            <li>Caching: Essential for popular queries (80/20 rule)</li>
+            <li>Sharding: Distribute index across many servers</li>
+            <li>Freshness: Re-crawl important pages frequently</li>
+            <li>Sub-200ms response time with global distribution</li>
+        </ul>
+    </div>
+
+</body>

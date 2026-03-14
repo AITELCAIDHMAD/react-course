@@ -1,0 +1,294 @@
+<body class="bg-gray-50 text-gray-800 p-8 max-w-5xl mx-auto">
+
+    <h1 class="text-4xl font-bold text-gray-900 mb-8">Design: News Feed (Facebook)</h1>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Problem Statement</h2>
+
+        <p class="mb-4">
+            Design a news feed system like Facebook's that shows personalized posts from friends, pages, 
+            and groups. The system must handle billions of users and posts while providing real-time updates.
+        </p>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Requirements</h3>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">Functional Requirements</h4>
+            <ul class="list-disc ml-6 space-y-1">
+                <li>Users can create posts (text, images, videos)</li>
+                <li>Users see feed of posts from friends/followed pages</li>
+                <li>Posts ranked by relevance (not just chronological)</li>
+                <li>Users can like, comment, share posts</li>
+                <li>Real-time feed updates</li>
+            </ul>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">Non-Functional Requirements</h4>
+            <ul class="list-disc ml-6 space-y-1">
+                <li>3 billion users</li>
+                <li>Feed loads in < 1 second</li>
+                <li>High availability (99.99%)</li>
+                <li>Eventually consistent</li>
+                <li>Scalable to handle viral content</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Capacity Estimation</h2>
+
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// Users and Activity
+Total users: 3 billion
+DAU (Daily Active Users): 2 billion
+Average friends: 300
+Posts per user per day: 2
+
+// Traffic
+Post creation: 2B users * 2 posts = 4B posts/day = 46K posts/sec
+Feed requests: 2B users * 10 views/day = 20B requests/day = 231K req/sec
+
+// Storage (5 years)
+Posts per day: 4 billion
+Post size: 1KB (text + metadata)
+Media: 50% have images (500KB avg)
+
+Text storage: 4B * 1KB * 365 * 5 = 7.3 PB
+Media storage: 2B * 500KB * 365 * 5 = 1,825 PB
+
+// Bandwidth
+Peak traffic: 500K requests/sec
+Response size: 20 posts * 1KB = 20KB
+Bandwidth: 500K * 20KB = 10 GB/sec
+        </div>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">High-Level Design</h2>
+
+        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+                    [Load Balancer]
+                          |
+        +-----------------+-----------------+
+        |                 |                 |
+   [Web Servers]    [API Servers]    [Feed Service]
+        |                 |                 |
+        +--------+--------+--------+--------+
+                 |                 |
+           [Post Service]    [Timeline Service]
+                 |                 |
+        +--------+--------+--------+--------+
+        |        |        |        |        |
+    [User DB] [Post DB] [Graph DB] [Cache] [Message Queue]
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Key Components</h3>
+        <ul class="list-disc ml-6 space-y-2">
+            <li><b>Post Service:</b> Create, store, retrieve posts</li>
+            <li><b>Timeline Service:</b> Generate personalized feeds</li>
+            <li><b>Graph Service:</b> Manage friend relationships</li>
+            <li><b>Ranking Service:</b> Score and rank posts</li>
+            <li><b>Notification Service:</b> Real-time updates</li>
+        </ul>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Detailed Design</h2>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">1. Post Creation Flow</h3>
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// User creates post
+POST /api/posts
+{
+    userId: 123,
+    content: "Hello world!",
+    mediaUrls: ["image1.jpg"],
+    privacy: "friends"
+}
+
+// Flow:
+1. Validate user and content
+2. Upload media to CDN
+3. Store post in database
+4. Add to message queue for fanout
+5. Return success to user
+
+// Fanout (async):
+1. Get user's friends from Graph DB
+2. For each friend, add post to their timeline
+3. Update friend's feed cache
+4. Send real-time notification (if online)
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">2. Feed Generation</h3>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">Fanout Approaches</h4>
+            
+            <p class="mb-2"><b>Fanout on Write (Push):</b></p>
+            <ul class="list-disc ml-6 space-y-1 text-sm mb-3">
+                <li>When post created, immediately push to all followers' timelines</li>
+                <li>Pros: Fast reads (pre-computed)</li>
+                <li>Cons: Slow writes for users with many followers (celebrities)</li>
+            </ul>
+
+            <p class="mb-2"><b>Fanout on Read (Pull):</b></p>
+            <ul class="list-disc ml-6 space-y-1 text-sm mb-3">
+                <li>When user opens feed, fetch posts from all friends</li>
+                <li>Pros: Fast writes</li>
+                <li>Cons: Slow reads (must aggregate from many sources)</li>
+            </ul>
+
+            <p class="mb-2"><b>Hybrid Approach (Facebook's solution):</b></p>
+            <ul class="list-disc ml-6 space-y-1 text-sm">
+                <li>Fanout on write for normal users (< 1M followers)</li>
+                <li>Fanout on read for celebrities (> 1M followers)</li>
+                <li>Best of both worlds</li>
+            </ul>
+        </div>
+
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// Feed generation
+GET /api/feed?userId=123
+
+// Flow:
+1. Check cache for user's feed
+2. If cache hit: Return cached feed
+3. If cache miss:
+   a. Get user's friends
+   b. For each friend:
+      - If normal user: Get from pre-computed timeline
+      - If celebrity: Query their recent posts
+   c. Merge and rank posts
+   d. Cache result (TTL: 5 minutes)
+   e. Return to user
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">3. Ranking Algorithm</h3>
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// Ranking factors
+score = 
+    w1 * recency +           // Newer posts ranked higher
+    w2 * engagement +        // Likes, comments, shares
+    w3 * relationship +      // Close friends > acquaintances
+    w4 * content_type +      // Photo > text
+    w5 * user_affinity +     // How often user interacts with friend
+    w6 * post_quality        // Spam detection, clickbait
+
+// Machine learning model predicts engagement probability
+// Return top N posts sorted by score
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">4. Real-Time Updates</h3>
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+// WebSocket connection for real-time updates
+const socket = new WebSocket('wss://feed.facebook.com');
+
+socket.on('new_post', (post) => {
+    // New post from friend
+    prependToFeed(post);
+    showNotification('New post available');
+});
+
+socket.on('post_update', (update) => {
+    // Like/comment count changed
+    updatePostInFeed(update.postId, update.counts);
+});
+
+// Server-side: Pub/Sub for notifications
+eventBus.subscribe('post_created', (post) => {
+    const friends = await getOnlineFriends(post.userId);
+    for (const friend of friends) {
+        websocket.send(friend.socketId, {
+            type: 'new_post',
+            post: post
+        });
+    }
+});
+        </div>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Database Design</h2>
+
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// Users Table (MySQL)
+CREATE TABLE users (
+    user_id BIGINT PRIMARY KEY,
+    username VARCHAR(50),
+    email VARCHAR(100),
+    created_at TIMESTAMP
+);
+
+// Posts Table (Cassandra for scalability)
+CREATE TABLE posts (
+    post_id UUID PRIMARY KEY,
+    user_id BIGINT,
+    content TEXT,
+    media_urls LIST<TEXT>,
+    created_at TIMESTAMP,
+    like_count INT,
+    comment_count INT
+);
+
+// Friendships (Graph Database - Neo4j)
+(:User {id: 123})-[:FRIEND]->(:User {id: 456})
+(:User {id: 123})-[:FOLLOWS]->(:Page {id: 789})
+
+// Timelines (Redis - cached)
+timeline:user:123 = [post_id_1, post_id_2, post_id_3, ...]
+ttl: 300 seconds
+
+// Engagement (Cassandra)
+CREATE TABLE post_likes (
+    post_id UUID,
+    user_id BIGINT,
+    created_at TIMESTAMP,
+    PRIMARY KEY (post_id, user_id)
+);
+        </div>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Optimizations</h2>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">1. Caching Strategy</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4">
+            <li><b>Feed Cache:</b> Cache entire feed (5 min TTL)</li>
+            <li><b>Post Cache:</b> Cache individual posts (1 hour TTL)</li>
+            <li><b>User Cache:</b> Cache user profiles (1 hour TTL)</li>
+            <li><b>CDN:</b> Cache media files globally</li>
+        </ul>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">2. Sharding</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4">
+            <li>Shard posts by user_id</li>
+            <li>Shard timelines by user_id</li>
+            <li>Each shard handles subset of users</li>
+        </ul>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">3. Load Balancing</h3>
+        <ul class="list-disc ml-6 space-y-2">
+            <li>Geographic load balancing (route to nearest datacenter)</li>
+            <li>Service-level load balancing</li>
+            <li>Consistent hashing for cache distribution</li>
+        </ul>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Key Interview Takeaways</h2>
+
+        <ul class="list-disc ml-6 space-y-2">
+            <li>Use hybrid fanout: push for normal users, pull for celebrities</li>
+            <li>Cache aggressively at multiple levels (feed, posts, profiles)</li>
+            <li>Ranking algorithm balances recency, engagement, and relationships</li>
+            <li>WebSockets for real-time updates to online users</li>
+            <li>Cassandra for posts (write-heavy), Redis for timelines (read-heavy)</li>
+            <li>Graph database for friend relationships</li>
+            <li>CDN for media delivery</li>
+            <li>Async processing with message queues for fanout</li>
+        </ul>
+    </div>
+
+</body>

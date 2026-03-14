@@ -1,0 +1,325 @@
+<body class="bg-gray-50 text-gray-800 p-8 max-w-5xl mx-auto">
+
+    <h1 class="text-4xl font-bold text-gray-900 mb-8">Advanced Data Management</h1>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">1. Distributed Transactions</h2>
+
+        <p class="mb-4">
+            Distributed transactions coordinate operations across multiple databases or services to ensure 
+            atomicity (all operations succeed or all fail). This is challenging in distributed systems.
+        </p>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">The Challenge</h3>
+        <div class="bg-blue-50 p-4 rounded-md mb-4">
+            <p class="mb-2"><b>Scenario:</b> Transfer $100 from Account A to Account B</p>
+            <p class="mb-2">Database 1: Debit Account A (-$100)</p>
+            <p>Database 2: Credit Account B (+$100)</p>
+            <p class="mt-2"><b>Problem:</b> What if Database 1 succeeds but Database 2 fails?</p>
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">ACID in Distributed Systems</h3>
+        <p class="mb-4">
+            Achieving ACID properties across multiple databases is complex and often impacts availability and performance.
+        </p>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">2. Two-Phase Commit (2PC)</h2>
+
+        <p class="mb-4">
+            2PC is a protocol that ensures all participants in a distributed transaction either commit or abort together.
+        </p>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">How It Works</h3>
+        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+Phase 1: Prepare
+Coordinator → All Participants: "Can you commit?"
+Participants → Coordinator: "Yes" or "No"
+
+Phase 2: Commit/Abort
+If all said "Yes":
+    Coordinator → All: "Commit"
+If any said "No":
+    Coordinator → All: "Abort"
+        </div>
+
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// Two-Phase Commit example
+class TwoPhaseCommit {
+    async executeTransaction(operations) {
+        const participants = operations.map(op => op.database);
+        
+        // Phase 1: Prepare
+        const votes = await Promise.all(
+            participants.map(p => p.prepare())
+        );
+        
+        // If all voted yes, commit; otherwise abort
+        if (votes.every(v => v === 'YES')) {
+            // Phase 2: Commit
+            await Promise.all(
+                participants.map(p => p.commit())
+            );
+            return 'COMMITTED';
+        } else {
+            // Phase 2: Abort
+            await Promise.all(
+                participants.map(p => p.abort())
+            );
+            return 'ABORTED';
+        }
+    }
+}
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Problems with 2PC</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4">
+            <li><b>Blocking:</b> Participants wait for coordinator decision</li>
+            <li><b>Single point of failure:</b> Coordinator crash blocks all</li>
+            <li><b>Performance:</b> Multiple round trips, slow</li>
+            <li><b>Not partition-tolerant:</b> Violates CAP theorem</li>
+        </ul>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">When to Use</h3>
+        <ul class="list-disc ml-6 space-y-2">
+            <li>Within same datacenter</li>
+            <li>When consistency is critical</li>
+            <li>Low latency network</li>
+            <li>Avoid for cross-region transactions</li>
+        </ul>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">3. Saga Pattern</h2>
+
+        <p class="mb-4">
+            Saga is a sequence of local transactions where each transaction updates a single service. 
+            If one fails, compensating transactions undo previous changes.
+        </p>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Saga vs 2PC</h3>
+        <div class="bg-gray-50 p-4 rounded-md mb-4">
+            <p class="mb-2"><b>2PC:</b> Lock all resources, then commit/abort all at once</p>
+            <p><b>Saga:</b> Execute transactions sequentially, undo on failure</p>
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Choreography-Based Saga</h3>
+        <p class="mb-2">Services publish events, others listen and react</p>
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// Order saga with choreography
+// 1. Order Service creates order
+await orderDB.createOrder(orderData);
+await eventBus.publish('OrderCreated', order);
+
+// 2. Payment Service listens
+eventBus.on('OrderCreated', async (order) => {
+    try {
+        await processPayment(order);
+        await eventBus.publish('PaymentSuccess', order);
+    } catch (error) {
+        await eventBus.publish('PaymentFailed', order);
+    }
+});
+
+// 3. Inventory Service listens
+eventBus.on('PaymentSuccess', async (order) => {
+    try {
+        await reserveInventory(order);
+        await eventBus.publish('InventoryReserved', order);
+    } catch (error) {
+        await eventBus.publish('InventoryFailed', order);
+    }
+});
+
+// 4. Compensating transaction
+eventBus.on('InventoryFailed', async (order) => {
+    // Rollback payment
+    await refundPayment(order);
+    await eventBus.publish('PaymentRefunded', order);
+});
+
+eventBus.on('PaymentRefunded', async (order) => {
+    // Cancel order
+    await orderDB.updateStatus(order.id, 'cancelled');
+});
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Orchestration-Based Saga</h3>
+        <p class="mb-2">Central coordinator manages the saga</p>
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+class OrderSagaOrchestrator {
+    async execute(orderData) {
+        try {
+            // Step 1: Create order
+            const order = await orderService.create(orderData);
+            
+            // Step 2: Process payment
+            await paymentService.charge(order);
+            
+            // Step 3: Reserve inventory
+            await inventoryService.reserve(order);
+            
+            // Step 4: Create shipment
+            await shippingService.ship(order);
+            
+            return { success: true, order };
+            
+        } catch (error) {
+            // Compensate for failures
+            await this.compensate(order, error);
+            throw error;
+        }
+    }
+    
+    async compensate(order, error) {
+        // Rollback in reverse order
+        await shippingService.cancel(order);
+        await inventoryService.release(order);
+        await paymentService.refund(order);
+        await orderService.cancel(order);
+    }
+}
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Benefits</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4">
+            <li>No distributed locks</li>
+            <li>Better availability</li>
+            <li>Works across datacenters</li>
+            <li>Each service can scale independently</li>
+        </ul>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Challenges</h3>
+        <ul class="list-disc ml-6 space-y-2">
+            <li>Complex to implement and debug</li>
+            <li>Eventual consistency</li>
+            <li>Must handle partial failures</li>
+            <li>Compensating transactions must be idempotent</li>
+        </ul>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">4. Multi-Region Databases</h2>
+
+        <p class="mb-4">
+            Multi-region databases replicate data across geographic regions to provide low latency 
+            and high availability for global users.
+        </p>
+
+        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+        US-East           EU-West          Asia-Pacific
+     +---------+       +---------+        +---------+
+     |Database |←---→  |Database |←---→   |Database |
+     |Replica  |       |Replica  |        |Replica  |
+     +---------+       +---------+        +---------+
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Replication Strategies</h3>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">1. Leader-Follower (Single Region Writes)</h4>
+            <p class="mb-2">One region accepts writes, others replicate asynchronously</p>
+            <ul class="list-disc ml-6 space-y-1 text-sm">
+                <li><b>Pros:</b> Consistency, simple</li>
+                <li><b>Cons:</b> Write latency for remote users</li>
+            </ul>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">2. Multi-Leader (Multi-Region Writes)</h4>
+            <p class="mb-2">Each region accepts writes, replicate to others</p>
+            <ul class="list-disc ml-6 space-y-1 text-sm">
+                <li><b>Pros:</b> Low write latency globally</li>
+                <li><b>Cons:</b> Conflict resolution needed</li>
+            </ul>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">3. Conflict-Free Replicated Data Types (CRDTs)</h4>
+            <p class="mb-2">Data structures that automatically resolve conflicts</p>
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Consistency Choices</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4">
+            <li><b>Strong consistency:</b> Synchronous replication (slow, expensive)</li>
+            <li><b>Eventual consistency:</b> Asynchronous replication (fast, complex)</li>
+            <li><b>Tunable consistency:</b> Choose per operation (Cassandra, DynamoDB)</li>
+        </ul>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Multi-Region Database Solutions</h3>
+        <ul class="list-disc ml-6 space-y-2">
+            <li><b>CockroachDB:</b> Distributed SQL, strong consistency</li>
+            <li><b>DynamoDB Global Tables:</b> Multi-region, eventual consistency</li>
+            <li><b>Cosmos DB:</b> Azure's globally distributed database</li>
+            <li><b>Spanner:</b> Google's globally distributed database</li>
+            <li><b>Aurora Global Database:</b> AWS's multi-region solution</li>
+        </ul>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Comparing Approaches</h2>
+
+        <div class="bg-gray-50 p-4 rounded-md">
+            <table class="w-full text-sm">
+                <thead>
+                    <tr class="border-b-2 border-gray-300">
+                        <th class="text-left py-2 px-2">Approach</th>
+                        <th class="text-left py-2 px-2">Consistency</th>
+                        <th class="text-left py-2 px-2">Performance</th>
+                        <th class="text-left py-2 px-2">Complexity</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="border-b border-gray-200">
+                        <td class="py-2 px-2"><b>2PC</b></td>
+                        <td class="py-2 px-2">Strong</td>
+                        <td class="py-2 px-2">Slow</td>
+                        <td class="py-2 px-2">Medium</td>
+                    </tr>
+                    <tr class="border-b border-gray-200">
+                        <td class="py-2 px-2"><b>Saga</b></td>
+                        <td class="py-2 px-2">Eventual</td>
+                        <td class="py-2 px-2">Fast</td>
+                        <td class="py-2 px-2">High</td>
+                    </tr>
+                    <tr>
+                        <td class="py-2 px-2"><b>Multi-Region</b></td>
+                        <td class="py-2 px-2">Tunable</td>
+                        <td class="py-2 px-2">Varies</td>
+                        <td class="py-2 px-2">High</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Best Practices</h2>
+
+        <ul class="list-disc ml-6 space-y-2">
+            <li>Avoid distributed transactions when possible - design around them</li>
+            <li>Use Saga pattern for long-running business processes</li>
+            <li>Make compensating transactions idempotent</li>
+            <li>Use 2PC only within same datacenter</li>
+            <li>Consider event sourcing for audit and rollback capabilities</li>
+            <li>Choose consistency level based on business requirements</li>
+            <li>Multi-region replication for global low latency</li>
+        </ul>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Key Interview Takeaways</h2>
+
+        <ul class="list-disc ml-6 space-y-2">
+            <li>Distributed transactions are hard - ACID properties conflict with CAP theorem</li>
+            <li>2PC provides strong consistency but blocks and has single point of failure</li>
+            <li>Saga pattern offers better availability with eventual consistency</li>
+            <li>Compensating transactions undo work when saga fails</li>
+            <li>Multi-region databases provide global low latency at cost of complexity</li>
+            <li>Choose approach based on consistency needs and geographic distribution</li>
+            <li>Most modern systems prefer Saga over 2PC for scalability</li>
+        </ul>
+    </div>
+
+</body>
