@@ -231,7 +231,7 @@ function App() {
 
         {expandedCategories[levelKey] && (
           <div className="ml-2 mt-2 space-y-2">
-            {Object.entries(levelData).map(([categoryKey, topics]) => (
+            {Object.entries(levelData).map(([categoryKey]) => (
               <div key={categoryKey} className="mb-3">
                 <button
                   onClick={() => handleMenuClick(categoryKey)}
