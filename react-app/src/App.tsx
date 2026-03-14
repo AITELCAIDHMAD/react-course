@@ -94,7 +94,19 @@ function App() {
         isPaid: true,
         paidAt: new Date().toISOString(),
       }
-      saveUserData(userData)
+      saveUserData(userData);
+
+
+      // Track conversion event
+      if (typeof (window as any).gtag === 'function') {
+        (window as any).gtag('event', 'conversion', {
+          'send_to': 'AW-16654625620/3SS9CP2t34gcENTWxYU-',
+          'transaction_id': '',
+          'value': 1,
+          'currency': 'USD',
+          'new_customer': true,
+        });
+      }
     }
 
     // Check if user is logged in
