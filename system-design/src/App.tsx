@@ -18,13 +18,20 @@ function App() {
 
   const [loginModalOpen, setLoginModalOpen] = useState(false)
   const [pricingModalOpen, setPricingModalOpen] = useState(false)
-  const [viewedPagesCount, setViewedPagesCount] = useState(0)
+  const [viewedPagesCount, setViewedPagesCount] = useState(() => {
+    const saved = localStorage.getItem('viewedPagesCount')
+    return saved ? parseInt(saved, 10) : 0
+  })
   const [isLoggedIn, setIsLoggedIn] = useState(false)
 
   const handleMenuClick = (key: string) => {
     setCurrent(key)
     setSidebarOpen(false)
-    setViewedPagesCount(prev => prev + 1)
+    setViewedPagesCount(prev => {
+      const newCount = prev + 1
+      localStorage.setItem('viewedPagesCount', newCount.toString())
+      return newCount
+    })
   }
 
   useEffect(() => {
@@ -56,7 +63,7 @@ function App() {
     if (userEmail && !isPaid) {
       // User is logged in but hasn't paid
       setPricingModalOpen(true)
-    } else if (!userEmail && viewedPagesCount === 3) {
+    } else if (!userEmail && viewedPagesCount >= 3) {
       // User is not logged in and has viewed 3 pages
       setLoginModalOpen(true)
     }
@@ -138,7 +145,6 @@ function App() {
     localStorage.removeItem('userEmail')
     localStorage.removeItem('isPaid')
     setIsLoggedIn(false)
-    setViewedPagesCount(0)
   }
 
   const renderContent = () => {
