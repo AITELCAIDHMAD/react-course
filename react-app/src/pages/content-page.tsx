@@ -54,6 +54,8 @@ export default function ContentPage({ content, onNext, onPrevious, hasNext, hasP
                     </svg>
                 </button>
             </div>
+
+
         </div>
     )
 }

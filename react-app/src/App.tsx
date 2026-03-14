@@ -5,6 +5,7 @@ import { saveUserData } from './modals/fetchServer'
 import LoginModal, { type UserData } from './modals/login-modal'
 import PricingModal from './modals/pricing-modal'
 import ContentPage from './pages/content-page'
+import Footer from './pages/footer'
 import { SystemDesignLogo } from './pages/logo'
 import { MENU } from './pages/menu'
 
@@ -174,10 +175,15 @@ function App() {
   const renderContent = () => {
     if (htmlContent) {
       return (
-        <div
-          className="max-w-7xl mx-auto px-4 py-8"
-          dangerouslySetInnerHTML={{ __html: htmlContent }}
-        />
+        <>
+          <div
+            className="max-w-7xl mx-auto px-4 py-8"
+            dangerouslySetInnerHTML={{ __html: htmlContent }}
+          />
+
+
+
+        </>
       )
     }
     return <ContentPage content={`Content for ${current}`} />
@@ -364,6 +370,7 @@ function App() {
         </nav>
         <div className="p-4 border-t border-gray-200">
           {renderAuthButton()}
+          <Footer />
         </div>
       </aside>
 
