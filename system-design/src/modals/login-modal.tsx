@@ -8,16 +8,19 @@ import { saveUserData } from './fetchServer';
 
 
 export interface UserData {
+    _id?: string
     userName: string
     userEmail: string
     userAvatar?: string
-    borwserId: string
+    browserId: string
     isPaid?: boolean
+    paidAt?: string
 }
 
 interface LoginModalProps {
     open: boolean
     onClose: () => void
+    onSuccess: () => void
 }
 
 
@@ -32,7 +35,7 @@ const getFingerprint = async () => {
 
 
 
-export default function LoginModal({ open, onClose }: LoginModalProps) {
+export default function LoginModal({ open, onClose, onSuccess }: LoginModalProps) {
     const [isLoadingGmail, setIsLoadingGmail] = useState(false)
 
     const handleGoogleSuccess = async (credentialResponse: any) => {
@@ -45,19 +48,21 @@ export default function LoginModal({ open, onClose }: LoginModalProps) {
             userName: decoded.name,
             userEmail: decoded.email,
             userAvatar: decoded.picture,
-            borwserId: await getFingerprint(),
+            browserId: await getFingerprint(),
         }
 
         const savedUserData = await saveUserData(userData)
         console.log('Saved user data:', savedUserData)
 
         localStorage.setItem('userEmail', userData.userEmail)
-        localStorage.setItem('borwserId', userData.borwserId)
+        localStorage.setItem('_id', savedUserData._id || '')
+        localStorage.setItem('browserId', userData.browserId)
         localStorage.setItem('isPaid', userData.isPaid ? 'true' : 'false')
         localStorage.setItem('userName', userData.userName)
 
         setIsLoadingGmail(false)
         onClose()
+        onSuccess()
     }
 
     const handleGoogleError = () => {

@@ -22,7 +22,10 @@ function App() {
     const saved = localStorage.getItem('viewedPagesCount')
     return saved ? parseInt(saved, 10) : 0
   })
-  const [isLoggedIn, setIsLoggedIn] = useState(false)
+  const [isLoggedIn, setIsLoggedIn] = useState(() => {
+    // Initialize from localStorage
+    return !!localStorage.getItem('userEmail')
+  })
 
   const handleMenuClick = (key: string) => {
     setCurrent(key)
@@ -34,6 +37,17 @@ function App() {
     })
   }
 
+  const handleLoginSuccess = () => {
+    setLoginModalOpen(false)
+    setIsLoggedIn(true)
+
+    // Check if user needs to pay
+    const isPaid = localStorage.getItem('isPaid') === 'true'
+    if (!isPaid) {
+      setPricingModalOpen(true)
+    }
+  }
+
   useEffect(() => {
     // Check URL parameters for payment validation
     const urlParams = new URLSearchParams(window.location.search)
@@ -41,16 +55,26 @@ function App() {
     const validParam = urlParams.get('valid')
 
     if (isPaidParam === 'true' && validParam === 'true') {
+
+      if (isLoggedIn === false) {
+        setPricingModalOpen(false)
+        setLoginModalOpen(true)
+        return
+      }
+
+
       localStorage.setItem('isPaid', 'true')
       // Clean up URL by removing query parameters
       window.history.replaceState({}, document.title, window.location.pathname)
 
       const userData: UserData = {
+        _id: localStorage.getItem('_id') || '',
         userName: localStorage.getItem('userName') || '',
         userEmail: localStorage.getItem('userEmail') || '',
-        borwserId: localStorage.getItem('borwserId') || '',
+        browserId: localStorage.getItem('browserId') || '',
 
         isPaid: true,
+        paidAt: new Date().toISOString(),
       }
       saveUserData(userData)
     }
@@ -402,6 +426,7 @@ function App() {
           <LoginModal
             open={loginModalOpen}
             onClose={() => setLoginModalOpen(false)}
+            onSuccess={handleLoginSuccess}
           />
           <PricingModal
             open={pricingModalOpen}
