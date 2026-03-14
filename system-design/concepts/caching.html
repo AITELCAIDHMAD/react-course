@@ -1,0 +1,269 @@
+<body class="bg-gray-50 text-gray-800 p-8 max-w-5xl mx-auto">
+
+    <h1 class="text-4xl font-bold text-gray-900 mb-8">Caching in System Design</h1>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">1. In-Memory Caching</h2>
+
+        <p class="mb-4">
+            In-memory caching stores frequently accessed data in RAM for ultra-fast retrieval. 
+            This eliminates expensive database queries and reduces latency significantly.
+        </p>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Why Use Caching?</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4">
+            <li>Reduces database load</li>
+            <li>Improves response times (microseconds vs milliseconds)</li>
+            <li>Handles traffic spikes better</li>
+            <li>Reduces costs by decreasing database queries</li>
+        </ul>
+
+        <div class="bg-blue-50 p-4 rounded-md mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">Performance Comparison</h4>
+            <p class="mb-1">Database query: 10-100ms</p>
+            <p class="mb-1">In-memory cache: 0.1-1ms</p>
+            <p><b>Speed improvement: 10-1000x faster</b></p>
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Popular In-Memory Caches</h3>
+        <ul class="list-disc ml-6 space-y-2">
+            <li><b>Redis</b> - Feature-rich, supports data structures</li>
+            <li><b>Memcached</b> - Simple, fast key-value store</li>
+            <li><b>Hazelcast</b> - Distributed caching</li>
+            <li><b>Application-level cache</b> - In-process memory (e.g., Node.js Map)</li>
+        </ul>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">2. Cache-Aside Pattern</h2>
+
+        <p class="mb-4">
+            Also known as <b>lazy loading</b>, the application manages the cache. 
+            Data is loaded into cache only when requested.
+        </p>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">How It Works</h3>
+        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+1. Application checks cache for data
+2. If found (cache hit) → return data
+3. If not found (cache miss):
+   - Query database
+   - Store result in cache
+   - Return data to client
+        </div>
+
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+async function getUser(userId) {
+    // Check cache first
+    let user = await cache.get(`user:${userId}`);
+    
+    if (user) {
+        return user; // Cache hit
+    }
+    
+    // Cache miss - query database
+    user = await db.query('SELECT * FROM users WHERE id = ?', [userId]);
+    
+    // Store in cache for future requests
+    await cache.set(`user:${userId}`, user, { ttl: 3600 });
+    
+    return user;
+}
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Pros & Cons</h3>
+        <ul class="list-disc ml-6 space-y-2">
+            <li><b>Pros:</b> Simple, only caches what's needed, cache failures don't break app</li>
+            <li><b>Cons:</b> Cache misses add latency, potential for stale data</li>
+        </ul>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">3. Read-Through Cache</h2>
+
+        <p class="mb-4">
+            The cache sits between application and database. The cache library automatically loads data 
+            from the database on cache misses.
+        </p>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">How It Works</h3>
+        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+1. Application requests data from cache
+2. Cache checks if data exists
+3. If miss, cache automatically fetches from database
+4. Cache stores and returns data
+        </div>
+
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// Application code is simpler
+async function getUser(userId) {
+    // Cache handles database queries internally
+    return await cache.get(`user:${userId}`);
+}
+
+// Cache configuration
+const cache = new ReadThroughCache({
+    loader: async (key) => {
+        return await db.query('SELECT * FROM users WHERE id = ?', [key]);
+    },
+    ttl: 3600
+});
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Difference from Cache-Aside</h3>
+        <ul class="list-disc ml-6 space-y-2">
+            <li><b>Cache-Aside:</b> Application manages cache loading</li>
+            <li><b>Read-Through:</b> Cache manages database queries</li>
+            <li>Read-through simplifies application code</li>
+            <li>Both have similar performance characteristics</li>
+        </ul>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">4. Write-Through Cache</h2>
+
+        <p class="mb-4">
+            Data is written to cache and database simultaneously. This ensures cache is always consistent 
+            with the database but adds latency to write operations.
+        </p>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">How It Works</h3>
+        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+1. Application writes data
+2. Cache updates its entry
+3. Cache synchronously writes to database
+4. Success response after both complete
+        </div>
+
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+async function updateUser(userId, data) {
+    // Write to cache and database together
+    await cache.set(`user:${userId}`, data, {
+        writeThrough: true  // Ensures DB write happens
+    });
+    
+    return data;
+}
+
+// Behind the scenes:
+// 1. Cache stores data
+// 2. Cache writes to database
+// 3. Both succeed before returning
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Pros & Cons</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4">
+            <li><b>Pros:</b> Cache always consistent, no stale data, reliable</li>
+            <li><b>Cons:</b> Higher write latency, more complexity</li>
+        </ul>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Write-Behind Cache (Alternative)</h3>
+        <p class="mb-2">Writes to cache immediately, database write happens asynchronously</p>
+        <ul class="list-disc ml-6 space-y-2">
+            <li>Faster writes (no database wait)</li>
+            <li>Risk of data loss if cache fails</li>
+            <li>Good for write-heavy workloads</li>
+        </ul>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Caching Strategies Comparison</h2>
+
+        <div class="bg-gray-50 p-4 rounded-md">
+            <table class="w-full text-sm">
+                <thead>
+                    <tr class="border-b-2 border-gray-300">
+                        <th class="text-left py-2 px-2">Strategy</th>
+                        <th class="text-left py-2 px-2">Consistency</th>
+                        <th class="text-left py-2 px-2">Latency</th>
+                        <th class="text-left py-2 px-2">Complexity</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="border-b border-gray-200">
+                        <td class="py-2 px-2"><b>Cache-Aside</b></td>
+                        <td class="py-2 px-2">Eventual</td>
+                        <td class="py-2 px-2">Low read</td>
+                        <td class="py-2 px-2">Medium</td>
+                    </tr>
+                    <tr class="border-b border-gray-200">
+                        <td class="py-2 px-2"><b>Read-Through</b></td>
+                        <td class="py-2 px-2">Eventual</td>
+                        <td class="py-2 px-2">Low read</td>
+                        <td class="py-2 px-2">Low</td>
+                    </tr>
+                    <tr class="border-b border-gray-200">
+                        <td class="py-2 px-2"><b>Write-Through</b></td>
+                        <td class="py-2 px-2">Strong</td>
+                        <td class="py-2 px-2">High write</td>
+                        <td class="py-2 px-2">High</td>
+                    </tr>
+                    <tr>
+                        <td class="py-2 px-2"><b>Write-Behind</b></td>
+                        <td class="py-2 px-2">Eventual</td>
+                        <td class="py-2 px-2">Low write</td>
+                        <td class="py-2 px-2">High</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Common Caching Patterns</h2>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">1. Cache Popular Items</h3>
+        <p class="mb-4">Cache frequently accessed data (hot data) to maximize hit rate</p>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">2. TTL (Time To Live)</h3>
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// Expire cache after 1 hour
+cache.set('user:123', userData, { ttl: 3600 });
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">3. Cache Warming</h3>
+        <p class="mb-4">Pre-populate cache with expected data before traffic arrives</p>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">4. Multi-Level Caching</h3>
+        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre">
+L1: Browser Cache (fastest, smallest)
+L2: CDN Cache
+L3: Application Cache (Redis)
+L4: Database Query Cache
+L5: Database
+        </div>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Cache Invalidation Challenges</h2>
+
+        <p class="mb-4 italic">
+            "There are only two hard things in Computer Science: cache invalidation and naming things." 
+            - Phil Karlton
+        </p>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Common Strategies</h3>
+        <ul class="list-disc ml-6 space-y-2">
+            <li><b>TTL-based:</b> Cache expires after time period</li>
+            <li><b>Event-based:</b> Invalidate on data updates</li>
+            <li><b>Manual:</b> Explicit cache deletion</li>
+            <li><b>Version-based:</b> Include version in cache key</li>
+        </ul>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Key Interview Takeaways</h2>
+
+        <ul class="list-disc ml-6 space-y-2">
+            <li>Caching dramatically improves performance and reduces load</li>
+            <li>Cache-aside is most common pattern - simple and flexible</li>
+            <li>Read-through simplifies application code</li>
+            <li>Write-through ensures consistency but adds latency</li>
+            <li>Choose strategy based on consistency requirements</li>
+            <li>Always set TTL to prevent stale data</li>
+            <li>Monitor cache hit rate to measure effectiveness</li>
+            <li>Cache invalidation is one of the hardest problems</li>
+        </ul>
+    </div>
+
+</body>

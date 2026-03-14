@@ -1,0 +1,428 @@
+<body class="bg-gray-50 text-gray-800 p-8 max-w-5xl mx-auto">
+
+    <h1 class="text-4xl font-bold text-gray-900 mb-8">Design: E-commerce Platform (Amazon)</h1>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Problem Statement</h2>
+
+        <p class="mb-4">
+            Design a large-scale e-commerce platform like Amazon that handles product catalog, 
+            inventory, orders, payments, and recommendations for millions of concurrent users.
+        </p>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Requirements</h3>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">Functional Requirements</h4>
+            <ul class="list-disc ml-6 space-y-1">
+                <li>Product search and browsing</li>
+                <li>Shopping cart management</li>
+                <li>Order placement and checkout</li>
+                <li>Payment processing</li>
+                <li>Inventory management</li>
+                <li>Product recommendations</li>
+                <li>Order tracking and history</li>
+                <li>Reviews and ratings</li>
+            </ul>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">Non-Functional Requirements</h4>
+            <ul class="list-disc ml-6 space-y-1">
+                <li>Support 500 million users</li>
+                <li>Handle 100K orders per minute</li>
+                <li>99.99% availability</li>
+                <li>Sub-second search results</li>
+                <li>Accurate inventory (no overselling)</li>
+                <li>Secure payment processing</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Capacity Estimation</h2>
+
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+// Users and Traffic
+Total users: 500M
+DAU: 100M active users
+Concurrent users: 1M
+
+// Orders
+Orders per day: 10M
+Orders per second (avg): 115
+Orders per second (peak): 1000
+
+// Products
+Total products: 500M SKUs
+Product searches per day: 500M
+Search QPS: 5,800
+
+// Storage
+Product data: 500M * 10KB = 5 TB
+Order data (5 years): 10M/day * 365 * 5 * 1KB = 18 TB
+Images/media: 500M * 500KB = 250 TB
+
+// Bandwidth
+Peak traffic: 1M concurrent users
+Page size: 1MB (with images)
+Bandwidth: 1M * 1MB = 1 TB/sec (with CDN caching)
+        </div>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">High-Level Architecture</h2>
+
+        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+                [CDN] [Load Balancer]
+                         |
+        +----------------+----------------+
+        |                |                |
+   [Web Servers]   [API Gateway]   [Search Service]
+        |                |                |
+        +--------+-------+-------+--------+
+                 |               |
+        [Microservices Layer]   |
+        - Product Service       |
+        - Cart Service          |
+        - Order Service         |
+        - Payment Service       |
+        - Inventory Service     |
+        - User Service          |
+        - Recommendation        |
+                 |               |
+        +--------+-------+-------+
+        |        |       |       |
+    [SQL DBs] [NoSQL] [Cache] [Message Queue]
+        </div>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Core Services</h2>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">1. Product Catalog Service</h3>
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// Product schema
+{
+    productId: "PROD123",
+    name: "Laptop",
+    description: "High-performance laptop...",
+    category: "Electronics",
+    price: 999.99,
+    images: ["url1", "url2"],
+    specifications: {...},
+    sellerId: "SELLER456",
+    ratings: 4.5,
+    reviewCount: 1234
+}
+
+// Search with Elasticsearch
+GET /products/_search
+{
+    "query": {
+        "multi_match": {
+            "query": "laptop",
+            "fields": ["name", "description", "category"]
+        }
+    },
+    "filter": {
+        "range": {
+            "price": { "lte": 1000 }
+        }
+    }
+}
+
+// Cache popular products in Redis
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">2. Shopping Cart Service</h3>
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// Store cart in Redis (fast, ephemeral)
+cart:user:123 = {
+    items: [
+        { productId: "PROD123", quantity: 2, price: 999.99 },
+        { productId: "PROD456", quantity: 1, price: 49.99 }
+    ],
+    total: 2049.97,
+    updatedAt: timestamp
+}
+
+// TTL: 30 days (auto-expire inactive carts)
+
+// Add to cart
+POST /api/cart/add
+{
+    userId: 123,
+    productId: "PROD123",
+    quantity: 1
+}
+
+// Async: Save to DB for persistence
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">3. Order Service</h3>
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// Order placement flow
+POST /api/orders/place
+
+1. Validate cart items (prices, availability)
+2. Reserve inventory
+3. Process payment
+4. Create order record
+5. Send confirmation email
+6. Trigger fulfillment workflow
+
+// Order schema
+{
+    orderId: "ORD789",
+    userId: 123,
+    items: [...],
+    total: 2049.97,
+    status: "pending", // pending, confirmed, shipped, delivered
+    paymentId: "PAY123",
+    shippingAddress: {...},
+    createdAt: timestamp
+}
+
+// Use Saga pattern for distributed transaction
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">4. Inventory Service</h3>
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// Prevent overselling with pessimistic locking
+BEGIN TRANSACTION;
+
+SELECT quantity FROM inventory 
+WHERE product_id = 'PROD123' 
+FOR UPDATE; // Lock row
+
+UPDATE inventory 
+SET quantity = quantity - 2 
+WHERE product_id = 'PROD123' 
+AND quantity >= 2;
+
+IF affected_rows == 0:
+    ROLLBACK; // Not enough inventory
+ELSE:
+    COMMIT;
+
+// Alternative: Optimistic locking with version
+UPDATE inventory 
+SET quantity = quantity - 2, version = version + 1
+WHERE product_id = 'PROD123' 
+AND quantity >= 2
+AND version = @current_version;
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">5. Payment Service</h3>
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// Payment processing
+async function processPayment(orderId, amount, paymentMethod) {
+    try {
+        // Call payment gateway (Stripe, PayPal)
+        const result = await paymentGateway.charge({
+            amount,
+            currency: 'USD',
+            source: paymentMethod,
+            metadata: { orderId }
+        });
+        
+        // Store payment record
+        await db.payments.create({
+            paymentId: result.id,
+            orderId,
+            amount,
+            status: 'success',
+            gateway: 'stripe'
+        });
+        
+        return { success: true, paymentId: result.id };
+        
+    } catch (error) {
+        // Handle payment failure
+        await db.payments.create({
+            orderId,
+            amount,
+            status: 'failed',
+            error: error.message
+        });
+        
+        throw new PaymentError('Payment failed');
+    }
+}
+
+// Use idempotency keys to prevent double charging
+        </div>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Database Design</h2>
+
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// Users (PostgreSQL)
+CREATE TABLE users (
+    user_id BIGINT PRIMARY KEY,
+    email VARCHAR(255) UNIQUE,
+    name VARCHAR(100),
+    created_at TIMESTAMP
+);
+
+// Products (PostgreSQL + Elasticsearch)
+CREATE TABLE products (
+    product_id VARCHAR(50) PRIMARY KEY,
+    name VARCHAR(255),
+    description TEXT,
+    price DECIMAL(10, 2),
+    category_id INT,
+    seller_id BIGINT
+);
+
+// Orders (PostgreSQL with sharding by user_id)
+CREATE TABLE orders (
+    order_id VARCHAR(50) PRIMARY KEY,
+    user_id BIGINT,
+    total DECIMAL(10, 2),
+    status VARCHAR(20),
+    created_at TIMESTAMP,
+    INDEX idx_user_id (user_id),
+    INDEX idx_created_at (created_at)
+);
+
+// Inventory (PostgreSQL with row-level locking)
+CREATE TABLE inventory (
+    product_id VARCHAR(50) PRIMARY KEY,
+    quantity INT NOT NULL,
+    warehouse_id INT,
+    version INT DEFAULT 0
+);
+
+// Shopping Carts (Redis)
+Key: cart:user:{userId}
+Value: JSON of cart items
+TTL: 30 days
+
+// Sessions (Redis)
+Key: session:{sessionId}
+Value: User session data
+TTL: 1 hour
+        </div>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Advanced Features</h2>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">1. Product Recommendations</h3>
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// Recommendation strategies
+1. Collaborative Filtering:
+   - "Users who bought X also bought Y"
+   - Pre-compute with Spark jobs
+
+2. Content-Based:
+   - Similar products (same category, price range)
+   
+3. Personalized:
+   - Based on browsing/purchase history
+   - ML model predicts user preferences
+
+4. Real-time:
+   - Current session behavior
+   - Cart contents
+
+// Serve from cache (pre-computed recommendations)
+recommendations:product:123 = [prod456, prod789, ...]
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">2. Search Optimization</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4">
+            <li><b>Elasticsearch:</b> Full-text search with relevance scoring</li>
+            <li><b>Faceted search:</b> Filter by category, price, rating</li>
+            <li><b>Autocomplete:</b> Suggest products as user types</li>
+            <li><b>Spell correction:</b> Handle typos</li>
+            <li><b>Personalized results:</b> Boost based on user history</li>
+        </ul>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">3. Flash Sales / Prime Day</h3>
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// Handle massive traffic spikes
+1. Queue System:
+   - Put users in virtual waiting room
+   - Throttle requests to backend
+   
+2. Inventory Pre-allocation:
+   - Reserve inventory in batches
+   - Prevent overselling
+   
+3. CDN Caching:
+   - Cache product pages
+   - Serve static content from edge
+   
+4. Autoscaling:
+   - Scale servers horizontally
+   - Pre-warm instances before event
+
+5. Read Replicas:
+   - Route reads to replicas
+   - Reduce primary DB load
+        </div>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Scalability & Performance</h2>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Caching Strategy</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4">
+            <li><b>CDN:</b> Static assets, product images (CloudFront)</li>
+            <li><b>Redis:</b> Shopping carts, sessions, product cache</li>
+            <li><b>Application cache:</b> Hot products, category data</li>
+            <li><b>Database query cache:</b> Popular searches</li>
+        </ul>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Database Sharding</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4">
+            <li>Shard users by user_id</li>
+            <li>Shard orders by user_id (co-locate with users)</li>
+            <li>Shard products by category or product_id</li>
+            <li>Each shard has read replicas</li>
+        </ul>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Async Processing</h3>
+        <ul class="list-disc ml-6 space-y-2">
+            <li>Order confirmation emails (SQS/Kafka)</li>
+            <li>Recommendation generation (batch jobs)</li>
+            <li>Inventory sync across warehouses</li>
+            <li>Analytics and reporting</li>
+        </ul>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Fault Tolerance</h2>
+
+        <ul class="list-disc ml-6 space-y-2">
+            <li><b>Multi-region deployment:</b> Failover to backup region</li>
+            <li><b>Circuit breakers:</b> Prevent cascade failures</li>
+            <li><b>Graceful degradation:</b> Show cached data if search is down</li>
+            <li><b>Idempotency:</b> Prevent duplicate orders/payments</li>
+            <li><b>Saga pattern:</b> Handle distributed transactions</li>
+            <li><b>Dead letter queues:</b> Retry failed operations</li>
+        </ul>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Key Interview Takeaways</h2>
+
+        <ul class="list-disc ml-6 space-y-2">
+            <li>Microservices architecture for independent scaling</li>
+            <li>Elasticsearch for fast product search with filtering</li>
+            <li>Redis for shopping carts and sessions (fast, ephemeral)</li>
+            <li>Pessimistic locking or optimistic locking for inventory</li>
+            <li>Saga pattern for distributed order transactions</li>
+            <li>Aggressive caching at all levels (CDN, Redis, application)</li>
+            <li>Database sharding by user_id for orders and users</li>
+            <li>Queue systems and rate limiting for flash sales</li>
+            <li>Async processing with message queues for non-critical operations</li>
+            <li>Idempotency keys to prevent duplicate payments</li>
+        </ul>
+    </div>
+
+</body>

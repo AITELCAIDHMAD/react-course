@@ -1,0 +1,343 @@
+<body class="bg-gray-50 text-gray-800 p-8 max-w-5xl mx-auto">
+
+    <h1 class="text-4xl font-bold text-gray-900 mb-8">Distributed Systems Deep Dive</h1>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">1. Consensus Algorithms</h2>
+
+        <p class="mb-4">
+            Consensus algorithms allow distributed systems to agree on a single value despite failures. 
+            They're fundamental to building reliable distributed systems like databases and distributed locks.
+        </p>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">The Consensus Problem</h3>
+        <div class="bg-blue-50 p-4 rounded-md mb-4">
+            <p class="mb-2"><b>Challenge:</b> Multiple nodes must agree on a value</p>
+            <p class="mb-2"><b>Requirements:</b></p>
+            <ul class="list-disc ml-6 space-y-1">
+                <li><b>Agreement:</b> All nodes decide on same value</li>
+                <li><b>Validity:</b> Decided value was proposed by some node</li>
+                <li><b>Termination:</b> All nodes eventually decide</li>
+                <li><b>Fault Tolerance:</b> Works despite node failures</li>
+            </ul>
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Use Cases</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4">
+            <li><b>Leader Election:</b> Choose which node is the leader</li>
+            <li><b>Distributed Locks:</b> Coordinate access to shared resources</li>
+            <li><b>Configuration Management:</b> Agree on cluster configuration</li>
+            <li><b>State Machine Replication:</b> Keep replicas in sync</li>
+        </ul>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">CAP Theorem Impact</h3>
+        <p class="mb-4">
+            Consensus algorithms prioritize Consistency and Partition Tolerance (CP). 
+            During network partitions, they sacrifice Availability.
+        </p>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">2. Raft Consensus Algorithm</h2>
+
+        <p class="mb-4">
+            Raft is a consensus algorithm designed to be understandable. It's used by etcd, Consul, and CockroachDB.
+        </p>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Raft Roles</h3>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">Leader</h4>
+            <p>Handles all client requests, replicates log to followers</p>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">Follower</h4>
+            <p>Passive nodes that respond to leader requests</p>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">Candidate</h4>
+            <p>Node campaigning to become leader</p>
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Raft Process</h3>
+        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+1. Leader Election:
+   - Follower timeout → become Candidate
+   - Request votes from other nodes
+   - Majority votes → become Leader
+
+2. Log Replication:
+   - Client sends command to Leader
+   - Leader appends to its log
+   - Leader replicates to Followers
+   - Once majority have entry → committed
+   - Leader applies to state machine
+
+3. Safety:
+   - Only nodes with up-to-date logs can become Leader
+   - Committed entries are durable
+        </div>
+
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// Raft terms (logical clock)
+Term 1: Leader A
+Term 2: Leader A crashes, B elected
+Term 3: Leader B
+
+// Log entries
+[Index, Term, Command]
+[1, 1, "SET x=5"]
+[2, 1, "SET y=10"]
+[3, 2, "SET x=15"]
+
+// Leader sends AppendEntries RPC
+{
+    term: 3,
+    leaderId: "node-b",
+    prevLogIndex: 2,
+    prevLogTerm: 1,
+    entries: [{index: 3, term: 2, cmd: "SET x=15"}],
+    leaderCommit: 2
+}
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Raft Guarantees</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4">
+            <li><b>Election Safety:</b> At most one leader per term</li>
+            <li><b>Leader Append-Only:</b> Leader never overwrites its log</li>
+            <li><b>Log Matching:</b> Same index/term → same command</li>
+            <li><b>Leader Completeness:</b> Committed entries in all future leaders</li>
+            <li><b>State Machine Safety:</b> Same log → same state</li>
+        </ul>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Systems Using Raft</h3>
+        <ul class="list-disc ml-6 space-y-2">
+            <li><b>etcd:</b> Kubernetes' configuration store</li>
+            <li><b>Consul:</b> Service mesh and discovery</li>
+            <li><b>CockroachDB:</b> Distributed SQL database</li>
+            <li><b>TiKV:</b> Distributed key-value store</li>
+        </ul>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">3. Paxos Consensus Algorithm</h2>
+
+        <p class="mb-4">
+            Paxos is the original consensus algorithm, proven correct but notoriously difficult to understand and implement.
+        </p>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Paxos Roles</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4">
+            <li><b>Proposer:</b> Proposes values</li>
+            <li><b>Acceptor:</b> Votes on proposals</li>
+            <li><b>Learner:</b> Learns decided value</li>
+        </ul>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Paxos Phases</h3>
+        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+Phase 1: Prepare
+  - Proposer sends PREPARE(n) to acceptors
+  - Acceptors promise not to accept proposals < n
+  - Return any previously accepted values
+
+Phase 2: Accept
+  - If majority promises received, send ACCEPT(n, value)
+  - Acceptors accept if they haven't promised higher n
+  - Once majority accepts → value chosen
+
+Phase 3: Learn
+  - Learners discover chosen value
+        </div>
+
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// Example Paxos execution
+Proposer A: PREPARE(proposal=1)
+Acceptors:  Promise to accept 1 or higher
+
+Proposer A: ACCEPT(proposal=1, value="X")
+Acceptors:  Accept (1, "X")
+Result:     "X" is chosen
+
+// Conflict scenario
+Proposer A: PREPARE(1)
+Proposer B: PREPARE(2)  ← Higher number
+Acceptors:  Promise to accept 2 or higher (reject A's ACCEPT)
+Proposer B: ACCEPT(2, "Y")
+Result:     "Y" is chosen
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Multi-Paxos</h3>
+        <p class="mb-4">
+            Optimization for multiple consensus instances. Elect a stable leader to skip Phase 1 for subsequent proposals.
+        </p>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Paxos vs Raft</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4">
+            <li><b>Paxos:</b> More flexible, harder to understand/implement</li>
+            <li><b>Raft:</b> Easier to understand, prescriptive design</li>
+            <li>Both achieve same goal: fault-tolerant consensus</li>
+            <li>Raft has become more popular due to understandability</li>
+        </ul>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Systems Using Paxos</h3>
+        <ul class="list-disc ml-6 space-y-2">
+            <li><b>Google Chubby:</b> Distributed lock service</li>
+            <li><b>Apache ZooKeeper:</b> Modified Paxos (ZAB protocol)</li>
+            <li><b>Google Spanner:</b> Globally distributed database</li>
+        </ul>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">4. Leader Election</h2>
+
+        <p class="mb-4">
+            Leader election is the process of choosing one node to coordinate activities in a distributed system.
+        </p>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Why Leader Election?</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4">
+            <li>Coordinate distributed operations</li>
+            <li>Avoid split-brain scenarios</li>
+            <li>Simplify system design (single writer)</li>
+            <li>Ensure data consistency</li>
+        </ul>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Bully Algorithm</h3>
+        <p class="mb-2">Simple algorithm where highest ID wins</p>
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// Nodes: A(1), B(2), C(3), D(4)
+// D is leader
+
+1. D crashes
+2. A detects, sends ELECTION to B, C, D
+3. B and C respond (higher IDs)
+4. C sends ELECTION to D (no response)
+5. C becomes leader, announces COORDINATOR message
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Ring Algorithm</h3>
+        <p class="mb-2">Pass election token around ring</p>
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// Circular arrangement: A → B → C → D → A
+
+1. Node detects leader failure
+2. Send ELECTION message with own ID
+3. Each node adds its ID to message
+4. Message returns to originator
+5. Highest ID becomes leader
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Leader Election in Production</h3>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">Using etcd</h4>
+            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+// etcd leader election
+const client = new etcd3.Etcd3();
+const election = client.election('my-service-leader');
+
+// Try to become leader
+const campaign = await election.campaign('node-1');
+
+// Now this node is the leader
+console.log('I am the leader!');
+
+// If this process crashes or loses connection,
+// another node will be elected
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">Using Redis</h4>
+            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+// Redis leader election with TTL
+const leaderKey = 'leader';
+const nodeId = 'node-1';
+const ttl = 10; // seconds
+
+// Try to become leader
+const result = await redis.set(
+    leaderKey, 
+    nodeId, 
+    'NX',  // Only set if doesn't exist
+    'EX', ttl
+);
+
+if (result === 'OK') {
+    console.log('I am the leader!');
+    // Renew leadership periodically
+    setInterval(() => {
+        redis.expire(leaderKey, ttl);
+    }, ttl * 1000 / 2);
+}
+            </div>
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Split-Brain Prevention</h3>
+        <p class="mb-4">
+            Split-brain occurs when network partition creates multiple leaders. 
+            Use odd number of nodes and require majority (quorum) to prevent.
+        </p>
+
+        <div class="bg-blue-50 p-4 rounded-md mb-4">
+            <p class="mb-2"><b>5 nodes split into 3 and 2:</b></p>
+            <p class="mb-2">Group of 3: Has majority (3/5) → Can elect leader</p>
+            <p>Group of 2: No majority (2/5) → Cannot elect leader</p>
+        </div>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Consensus Algorithm Comparison</h2>
+
+        <div class="bg-gray-50 p-4 rounded-md">
+            <table class="w-full text-sm">
+                <thead>
+                    <tr class="border-b-2 border-gray-300">
+                        <th class="text-left py-2 px-2">Algorithm</th>
+                        <th class="text-left py-2 px-2">Complexity</th>
+                        <th class="text-left py-2 px-2">Performance</th>
+                        <th class="text-left py-2 px-2">Adoption</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="border-b border-gray-200">
+                        <td class="py-2 px-2"><b>Raft</b></td>
+                        <td class="py-2 px-2">Moderate</td>
+                        <td class="py-2 px-2">Good</td>
+                        <td class="py-2 px-2">High</td>
+                    </tr>
+                    <tr class="border-b border-gray-200">
+                        <td class="py-2 px-2"><b>Paxos</b></td>
+                        <td class="py-2 px-2">High</td>
+                        <td class="py-2 px-2">Good</td>
+                        <td class="py-2 px-2">Medium</td>
+                    </tr>
+                    <tr>
+                        <td class="py-2 px-2"><b>ZAB</b></td>
+                        <td class="py-2 px-2">Moderate</td>
+                        <td class="py-2 px-2">Excellent</td>
+                        <td class="py-2 px-2">Medium</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Key Interview Takeaways</h2>
+
+        <ul class="list-disc ml-6 space-y-2">
+            <li>Consensus algorithms enable distributed systems to agree on values despite failures</li>
+            <li>Raft is easier to understand than Paxos, both achieve same goal</li>
+            <li>Raft uses leader election, log replication, and safety guarantees</li>
+            <li>Paxos uses two-phase protocol: prepare and accept</li>
+            <li>Leader election prevents split-brain with quorum-based voting</li>
+            <li>etcd, Consul, ZooKeeper provide production-ready consensus</li>
+            <li>Consensus prioritizes consistency and partition tolerance (CP)</li>
+            <li>Used for distributed locks, configuration, and coordination</li>
+        </ul>
+    </div>
+
+</body>

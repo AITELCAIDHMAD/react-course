@@ -1,0 +1,435 @@
+<body class="bg-gray-50 text-gray-800 p-8 max-w-5xl mx-auto">
+
+    <h1 class="text-4xl font-bold text-gray-900 mb-8">Specialized Systems</h1>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">1. Search Systems</h2>
+
+        <p class="mb-4">
+            Search systems enable fast full-text search across large datasets. They power search features 
+            in applications, e-commerce sites, and log analysis platforms.
+        </p>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Core Components</h3>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">1. Indexing</h4>
+            <p class="mb-2">Build inverted index for fast lookups</p>
+            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+// Document: "The quick brown fox"
+// Inverted Index:
+{
+    "the": [doc1],
+    "quick": [doc1],
+    "brown": [doc1],
+    "fox": [doc1]
+}
+
+// Search "fox" → instantly find doc1
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">2. Text Analysis</h4>
+            <ul class="list-disc ml-6 space-y-1 text-sm mb-2">
+                <li><b>Tokenization:</b> Split into words</li>
+                <li><b>Lowercase:</b> Normalize case</li>
+                <li><b>Stemming:</b> "running" → "run"</li>
+                <li><b>Stop words:</b> Remove "the", "a", "is"</li>
+            </ul>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">3. Ranking</h4>
+            <p class="mb-2">Score results by relevance</p>
+            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+// TF-IDF (Term Frequency-Inverse Document Frequency)
+score = termFrequency * inverseDocumentFrequency
+
+// BM25 (more advanced ranking)
+score = BM25(queryTerms, document)
+
+// Return top N results sorted by score
+            </div>
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Elasticsearch Architecture</h3>
+        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+Cluster
+├── Node 1
+│   ├── Shard 0 (primary)
+│   └── Shard 1 (replica)
+├── Node 2
+│   ├── Shard 1 (primary)
+│   └── Shard 0 (replica)
+└── Node 3
+    └── Shard 2 (primary)
+        </div>
+
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// Index a document
+PUT /products/_doc/1
+{
+    "name": "Laptop",
+    "description": "High-performance laptop",
+    "price": 999,
+    "category": "electronics"
+}
+
+// Search
+GET /products/_search
+{
+    "query": {
+        "match": {
+            "description": "high performance"
+        }
+    }
+}
+
+// Returns ranked results
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Advanced Features</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4">
+            <li><b>Faceted search:</b> Filter by categories, price ranges</li>
+            <li><b>Autocomplete:</b> Suggest queries as user types</li>
+            <li><b>Fuzzy search:</b> Handle typos ("laptap" → "laptop")</li>
+            <li><b>Geo-search:</b> Find nearby locations</li>
+            <li><b>Aggregations:</b> Analytics on search results</li>
+        </ul>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Scaling Search</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4">
+            <li>Shard data across nodes</li>
+            <li>Replicate shards for read scaling</li>
+            <li>Cache popular queries</li>
+            <li>Use read replicas for high query load</li>
+        </ul>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Popular Search Engines</h3>
+        <ul class="list-disc ml-6 space-y-2">
+            <li><b>Elasticsearch:</b> Most popular, full-featured</li>
+            <li><b>Apache Solr:</b> Enterprise search platform</li>
+            <li><b>Algolia:</b> Fast, hosted search</li>
+            <li><b>Typesense:</b> Open source alternative</li>
+        </ul>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">2. Recommendation Systems</h2>
+
+        <p class="mb-4">
+            Recommendation systems predict user preferences and suggest relevant items. Used by Netflix, 
+            Amazon, Spotify, and social media platforms.
+        </p>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Recommendation Approaches</h3>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">1. Collaborative Filtering</h4>
+            <p class="mb-2">Recommend based on similar users' behavior</p>
+            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+// User-User Collaborative Filtering
+User A liked: [Movie1, Movie2, Movie3]
+User B liked: [Movie1, Movie2, Movie4]  ← Similar to A
+
+// Recommend Movie4 to User A
+
+// Item-Item Collaborative Filtering
+Users who bought Product A also bought Product B
+→ Recommend Product B to buyers of Product A
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">2. Content-Based Filtering</h4>
+            <p class="mb-2">Recommend based on item attributes</p>
+            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+User likes: Action movies with Tom Cruise
+→ Recommend: Other action movies with Tom Cruise
+→ Recommend: Action movies with similar actors
+
+// Features: genre, actors, director, year, rating
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">3. Hybrid Approach</h4>
+            <p class="mb-2">Combine collaborative and content-based</p>
+            <ul class="list-disc ml-6 space-y-1 text-sm">
+                <li>Netflix uses hybrid recommendations</li>
+                <li>Weighted combination of multiple signals</li>
+                <li>Best of both approaches</li>
+            </ul>
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Architecture</h3>
+        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+1. Data Collection
+   - User interactions (views, clicks, purchases)
+   - Item metadata (title, category, tags)
+
+2. Model Training (Offline)
+   - Matrix factorization
+   - Deep learning models
+   - Regular retraining (daily/weekly)
+
+3. Real-Time Serving
+   - Pre-computed recommendations (cached)
+   - Online personalization layer
+   - A/B testing different models
+
+4. Feedback Loop
+   - Track user engagement
+   - Retrain models with new data
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Matrix Factorization</h3>
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// User-Item matrix (sparse)
+        Movie1  Movie2  Movie3
+User1     5       ?       4
+User2     ?       4       ?
+User3     3       5       ?
+
+// Decompose into User and Item matrices
+User Matrix × Item Matrix ≈ Ratings
+
+// Predict missing values
+predicted_rating = user_vector · item_vector
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Challenges</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4">
+            <li><b>Cold start:</b> No data for new users/items</li>
+            <li><b>Sparsity:</b> Most users rate few items</li>
+            <li><b>Scalability:</b> Millions of users and items</li>
+            <li><b>Diversity:</b> Avoid echo chambers</li>
+            <li><b>Freshness:</b> Include new content</li>
+        </ul>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Evaluation Metrics</h3>
+        <ul class="list-disc ml-6 space-y-2">
+            <li><b>Precision@K:</b> % of top K recommendations that are relevant</li>
+            <li><b>Recall@K:</b> % of relevant items in top K</li>
+            <li><b>NDCG:</b> Normalized Discounted Cumulative Gain</li>
+            <li><b>A/B Testing:</b> Click-through rate, engagement time</li>
+        </ul>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">3. Ad Serving Systems</h2>
+
+        <p class="mb-4">
+            Ad serving systems select and display ads to users in real-time, optimizing for revenue 
+            while considering advertiser budgets and user experience.
+        </p>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Ad Request Flow</h3>
+        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+1. User visits page
+2. Page requests ads (HTTP request)
+3. Ad server receives request with:
+   - User ID / Cookie
+   - Page URL
+   - Device type
+   - Location
+
+4. Ad Selection:
+   - Fetch eligible ads (targeting criteria)
+   - Score ads (relevance, bid price)
+   - Run auction
+   - Select winning ad
+
+5. Serve ad to user
+6. Track impression
+7. Bill advertiser (if clicked)
+
+// Latency budget: <100ms
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Ad Auction</h3>
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// Second-price auction (Vickrey)
+Advertiser A bids $2.00, CTR 5% → Score: $0.10
+Advertiser B bids $1.50, CTR 8% → Score: $0.12 ← Winner
+Advertiser C bids $1.00, CTR 6% → Score: $0.06
+
+// Winner: B (highest score)
+// Price: A's score / B's CTR = $0.10 / 0.08 = $1.25
+
+// Charge $1.25 (second price) not $1.50 (bid)
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Targeting</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4">
+            <li><b>Demographic:</b> Age, gender, location</li>
+            <li><b>Behavioral:</b> Past purchases, browsing history</li>
+            <li><b>Contextual:</b> Page content, keywords</li>
+            <li><b>Retargeting:</b> Users who visited website</li>
+            <li><b>Lookalike:</b> Similar to existing customers</li>
+        </ul>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Pacing & Budget</h3>
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// Advertiser: $1000 budget for 24 hours
+// Goal: Spend evenly throughout day
+
+hourly_budget = total_budget / 24
+current_spend = getTodaySpend();
+
+if (current_spend >= getHourlyTarget()) {
+    // Slow down - don't show ad
+    skipAd();
+} else {
+    // Show ad to reach target
+    showAd();
+}
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Optimization Goals</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4">
+            <li><b>Revenue:</b> Maximize ad revenue</li>
+            <li><b>User experience:</b> Don't show too many ads</li>
+            <li><b>Advertiser ROI:</b> Show ads to likely converters</li>
+            <li><b>Fairness:</b> Give all advertisers opportunity</li>
+        </ul>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Performance Requirements</h3>
+        <ul class="list-disc ml-6 space-y-2">
+            <li>Ultra-low latency (< 100ms)</li>
+            <li>High throughput (millions of requests/second)</li>
+            <li>Real-time budget tracking</li>
+            <li>Accurate billing</li>
+        </ul>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">4. Real-Time Analytics</h2>
+
+        <p class="mb-4">
+            Real-time analytics process and analyze data streams as they arrive, providing immediate insights 
+            for dashboards, monitoring, and decision-making.
+        </p>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Architecture</h3>
+        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+Data Sources → Stream Ingestion → Stream Processing → Storage → Visualization
+(Events, Logs) (Kafka)          (Flink, Spark)   (ClickHouse) (Grafana)
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Stream Processing</h3>
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// Apache Flink example
+DataStream<Event> events = env.addSource(kafkaSource);
+
+// Real-time aggregation
+DataStream<Stats> stats = events
+    .keyBy(event -> event.userId)
+    .window(TumblingProcessingTimeWindows.of(Time.seconds(60)))
+    .aggregate(new EventAggregator());
+
+// Output to dashboard
+stats.addSink(dashboardSink);
+
+// Results available in ~1 second
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Use Cases</h3>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">1. Live Dashboards</h4>
+            <p>Real-time KPIs, revenue, user activity</p>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">2. Anomaly Detection</h4>
+            <p>Detect fraud, security threats, system issues</p>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">3. Real-Time Recommendations</h4>
+            <p>Update recommendations based on current session</p>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">4. IoT Monitoring</h4>
+            <p>Process sensor data from devices</p>
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Data Stores for Analytics</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4">
+            <li><b>ClickHouse:</b> Fast columnar database</li>
+            <li><b>Apache Druid:</b> Real-time analytics database</li>
+            <li><b>TimescaleDB:</b> Time-series PostgreSQL</li>
+            <li><b>InfluxDB:</b> Time-series database</li>
+        </ul>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Challenges</h3>
+        <ul class="list-disc ml-6 space-y-2">
+            <li>Handle late-arriving data</li>
+            <li>Maintain low latency at scale</li>
+            <li>Exactly-once processing</li>
+            <li>Handling hot keys</li>
+            <li>Cost optimization (high throughput)</li>
+        </ul>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Specialized System Comparison</h2>
+
+        <div class="bg-gray-50 p-4 rounded-md">
+            <table class="w-full text-sm">
+                <thead>
+                    <tr class="border-b-2 border-gray-300">
+                        <th class="text-left py-2 px-2">System</th>
+                        <th class="text-left py-2 px-2">Latency</th>
+                        <th class="text-left py-2 px-2">Scale</th>
+                        <th class="text-left py-2 px-2">Complexity</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="border-b border-gray-200">
+                        <td class="py-2 px-2"><b>Search</b></td>
+                        <td class="py-2 px-2">< 100ms</td>
+                        <td class="py-2 px-2">Billions docs</td>
+                        <td class="py-2 px-2">Medium</td>
+                    </tr>
+                    <tr class="border-b border-gray-200">
+                        <td class="py-2 px-2"><b>Recommendations</b></td>
+                        <td class="py-2 px-2">< 200ms</td>
+                        <td class="py-2 px-2">Millions users</td>
+                        <td class="py-2 px-2">High</td>
+                    </tr>
+                    <tr class="border-b border-gray-200">
+                        <td class="py-2 px-2"><b>Ad Serving</b></td>
+                        <td class="py-2 px-2">< 50ms</td>
+                        <td class="py-2 px-2">Billions/day</td>
+                        <td class="py-2 px-2">Very High</td>
+                    </tr>
+                    <tr>
+                        <td class="py-2 px-2"><b>Analytics</b></td>
+                        <td class="py-2 px-2">< 1s</td>
+                        <td class="py-2 px-2">Petabytes</td>
+                        <td class="py-2 px-2">High</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Key Interview Takeaways</h2>
+
+        <ul class="list-disc ml-6 space-y-2">
+            <li>Search systems use inverted indexes for fast full-text search</li>
+            <li>Recommendation systems combine collaborative and content-based filtering</li>
+            <li>Ad serving requires ultra-low latency and real-time auctions</li>
+            <li>Real-time analytics process streams for immediate insights</li>
+            <li>All specialized systems require horizontal scaling</li>
+            <li>Choose appropriate database for workload (columnar for analytics)</li>
+            <li>Caching is critical for performance in all these systems</li>
+        </ul>
+    </div>
+
+</body>

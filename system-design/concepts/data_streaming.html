@@ -1,0 +1,339 @@
+<body class="bg-gray-50 text-gray-800 p-8 max-w-5xl mx-auto">
+
+    <h1 class="text-4xl font-bold text-gray-900 mb-8">Data Streaming</h1>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">1. Stream Processing</h2>
+
+        <p class="mb-4">
+            Stream processing handles continuous flows of data in real-time, processing events as they arrive 
+            rather than in batches. Essential for real-time analytics and decision-making.
+        </p>
+
+        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+Batch Processing:  [Collect Data] → [Wait] → [Process All]
+Stream Processing: Event1 → Process → Event2 → Process → Event3 → Process
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Key Concepts</h3>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">Event Time vs Processing Time</h4>
+            <ul class="list-disc ml-6 space-y-1 text-sm">
+                <li><b>Event Time:</b> When event actually happened</li>
+                <li><b>Processing Time:</b> When event is processed</li>
+                <li>Important for late-arriving data</li>
+            </ul>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">Windows</h4>
+            <p class="mb-2">Group events into time-based buckets</p>
+            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+// Tumbling Window (non-overlapping)
+[0-5min] [5-10min] [10-15min]
+
+// Sliding Window (overlapping)
+[0-5min]
+  [1-6min]
+    [2-7min]
+
+// Session Window (based on inactivity)
+[Events...gap...] [Events...gap...] [Events...]
+        </div>
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Stream Processing Operations</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4">
+            <li><b>Filter:</b> Remove unwanted events</li>
+            <li><b>Map:</b> Transform each event</li>
+            <li><b>Aggregate:</b> Sum, count, average over windows</li>
+            <li><b>Join:</b> Combine multiple streams</li>
+            <li><b>Windowing:</b> Group events by time</li>
+        </ul>
+
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// Apache Flink example
+DataStream<Event> events = env.addSource(new KafkaSource());
+
+// Filter and transform
+DataStream<ProcessedEvent> processed = events
+    .filter(e -> e.amount > 100)
+    .map(e -> new ProcessedEvent(e));
+
+// Window and aggregate
+DataStream<AggregatedResult> aggregated = processed
+    .keyBy(e -> e.userId)
+    .window(TumblingEventTimeWindows.of(Time.minutes(5)))
+    .sum("amount");
+
+aggregated.addSink(new DatabaseSink());
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Use Cases</h3>
+        <ul class="list-disc ml-6 space-y-2">
+            <li>Fraud detection (analyze transactions in real-time)</li>
+            <li>Real-time analytics dashboards</li>
+            <li>IoT sensor data processing</li>
+            <li>Log analysis and monitoring</li>
+            <li>Real-time recommendations</li>
+        </ul>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">2. Event Streaming</h2>
+
+        <p class="mb-4">
+            Event streaming captures, stores, and processes events in real-time. Events are stored in an 
+            ordered log that can be replayed, making it ideal for event-driven architectures.
+        </p>
+
+        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+Producers → [Event Stream / Log] → Consumers
+             (Kafka Topics)
+                  ↓
+            Persistent Storage
+            (Events never deleted, can replay)
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Apache Kafka Architecture</h3>
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+Topic: user-events
+├── Partition 0: [e1][e2][e3][e4]...
+├── Partition 1: [e5][e6][e7][e8]...
+└── Partition 2: [e9][e10][e11][e12]...
+
+// Each partition is ordered
+// Events distributed by key
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Key Features</h3>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">Publish-Subscribe</h4>
+            <p>Multiple consumers can read same stream independently</p>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">Event Replay</h4>
+            <p>Consumers can reprocess historical events</p>
+            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+// Read from beginning
+consumer.seek(partition, 0);
+
+// Read from specific timestamp
+consumer.seek(partition, timestamp);
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">Consumer Groups</h4>
+            <p>Multiple consumers work together to process stream</p>
+            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+Consumer Group: analytics-team
+├── Consumer 1 → Partition 0, 1
+└── Consumer 2 → Partition 2, 3
+
+// Kafka automatically balances partitions
+            </div>
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Kafka Example</h3>
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// Producer
+const producer = kafka.producer();
+await producer.connect();
+
+await producer.send({
+    topic: 'user-events',
+    messages: [
+        { 
+            key: 'user-123',
+            value: JSON.stringify({
+                type: 'purchase',
+                amount: 99.99,
+                timestamp: Date.now()
+            })
+        }
+    ]
+});
+
+// Consumer
+const consumer = kafka.consumer({ groupId: 'analytics-group' });
+await consumer.connect();
+await consumer.subscribe({ topic: 'user-events' });
+
+await consumer.run({
+    eachMessage: async ({ topic, partition, message }) => {
+        const event = JSON.parse(message.value.toString());
+        await processEvent(event);
+    }
+});
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Event Streaming Platforms</h3>
+        <ul class="list-disc ml-6 space-y-2">
+            <li><b>Apache Kafka:</b> Most popular, high throughput</li>
+            <li><b>AWS Kinesis:</b> Fully managed, AWS integration</li>
+            <li><b>Google Cloud Pub/Sub:</b> GCP's messaging service</li>
+            <li><b>Azure Event Hubs:</b> Azure's event streaming</li>
+            <li><b>Pulsar:</b> Multi-tenancy, geo-replication</li>
+        </ul>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">3. Real-Time Pipelines</h2>
+
+        <p class="mb-4">
+            Real-time data pipelines continuously move and transform data from sources to destinations 
+            with minimal latency. Essential for modern data-driven applications.
+        </p>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Pipeline Architecture</h3>
+        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+Data Sources → [Ingestion] → [Stream Processing] → [Storage] → [Analytics]
+(APIs, DBs)    (Kafka)       (Flink/Spark)      (DB, S3)    (Dashboards)
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Pipeline Stages</h3>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">1. Data Ingestion</h4>
+            <p>Collect data from various sources</p>
+            <ul class="list-disc ml-6 space-y-1 text-sm">
+                <li>Change Data Capture (CDC) from databases</li>
+                <li>API webhooks</li>
+                <li>Log aggregation</li>
+                <li>IoT sensors</li>
+            </ul>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">2. Stream Processing</h4>
+            <p>Transform, enrich, and aggregate data</p>
+            <ul class="list-disc ml-6 space-y-1 text-sm">
+                <li>Data cleaning and validation</li>
+                <li>Enrichment with reference data</li>
+                <li>Aggregations and calculations</li>
+                <li>Pattern detection</li>
+            </ul>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">3. Data Storage</h4>
+            <p>Store processed data for analysis</p>
+            <ul class="list-disc ml-6 space-y-1 text-sm">
+                <li>Time-series databases (InfluxDB, TimescaleDB)</li>
+                <li>Data warehouses (Snowflake, BigQuery)</li>
+                <li>Data lakes (S3, HDFS)</li>
+            </ul>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">4. Analytics & Visualization</h4>
+            <p>Real-time dashboards and alerts</p>
+            <ul class="list-disc ml-6 space-y-1 text-sm">
+                <li>Grafana, Kibana dashboards</li>
+                <li>Alerting systems</li>
+                <li>ML model inference</li>
+            </ul>
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Example: E-commerce Pipeline</h3>
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// Real-time e-commerce analytics pipeline
+
+1. Data Sources:
+   - Website clicks → Kafka topic: click-stream
+   - Database changes → Kafka topic: order-events
+   - Payment gateway → Kafka topic: payment-events
+
+2. Stream Processing (Flink):
+   - Join click-stream with order-events
+   - Calculate conversion rates per hour
+   - Detect fraud patterns
+   - Compute real-time revenue
+
+3. Storage:
+   - Write to TimescaleDB (time-series)
+   - Write to S3 (data lake)
+   - Update Redis (real-time cache)
+
+4. Analytics:
+   - Grafana dashboards (real-time metrics)
+   - PagerDuty alerts (anomalies)
+   - Recommend products (ML inference)
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Pipeline Challenges</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4">
+            <li><b>Late-arriving data:</b> Handle out-of-order events</li>
+            <li><b>Backpressure:</b> Slow consumers causing backlog</li>
+            <li><b>Schema evolution:</b> Data format changes over time</li>
+            <li><b>Monitoring:</b> Track pipeline health and latency</li>
+            <li><b>Exactly-once processing:</b> Avoid duplicates</li>
+        </ul>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Tools & Frameworks</h3>
+        <ul class="list-disc ml-6 space-y-2">
+            <li><b>Apache Flink:</b> Stateful stream processing</li>
+            <li><b>Apache Spark Streaming:</b> Micro-batch processing</li>
+            <li><b>Kafka Streams:</b> Lightweight stream processing</li>
+            <li><b>Apache Beam:</b> Unified batch/stream model</li>
+            <li><b>Debezium:</b> CDC for databases</li>
+        </ul>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Batch vs Stream Processing</h2>
+
+        <div class="bg-gray-50 p-4 rounded-md">
+            <table class="w-full text-sm">
+                <thead>
+                    <tr class="border-b-2 border-gray-300">
+                        <th class="text-left py-2 px-2">Aspect</th>
+                        <th class="text-left py-2 px-2">Batch</th>
+                        <th class="text-left py-2 px-2">Stream</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="border-b border-gray-200">
+                        <td class="py-2 px-2"><b>Latency</b></td>
+                        <td class="py-2 px-2">Minutes to hours</td>
+                        <td class="py-2 px-2">Milliseconds to seconds</td>
+                    </tr>
+                    <tr class="border-b border-gray-200">
+                        <td class="py-2 px-2"><b>Data Size</b></td>
+                        <td class="py-2 px-2">Large datasets</td>
+                        <td class="py-2 px-2">Continuous, unbounded</td>
+                    </tr>
+                    <tr class="border-b border-gray-200">
+                        <td class="py-2 px-2"><b>Use Case</b></td>
+                        <td class="py-2 px-2">Reports, ETL</td>
+                        <td class="py-2 px-2">Real-time analytics</td>
+                    </tr>
+                    <tr>
+                        <td class="py-2 px-2"><b>Complexity</b></td>
+                        <td class="py-2 px-2">Simpler</td>
+                        <td class="py-2 px-2">More complex</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Key Interview Takeaways</h2>
+
+        <ul class="list-disc ml-6 space-y-2">
+            <li>Stream processing handles continuous data in real-time</li>
+            <li>Event streaming stores events in an ordered, replayable log</li>
+            <li>Kafka is most popular for event streaming (high throughput, durable)</li>
+            <li>Windows (tumbling, sliding, session) group events for aggregation</li>
+            <li>Real-time pipelines continuously ingest, process, and store data</li>
+            <li>Use stream processing for fraud detection, real-time analytics, monitoring</li>
+            <li>Handle late-arriving data with event time and watermarks</li>
+        </ul>
+    </div>
+
+</body>

@@ -1,0 +1,299 @@
+<body class="bg-gray-50 text-gray-800 p-8 max-w-5xl mx-auto">
+
+    <h1 class="text-4xl font-bold text-gray-900 mb-8">Advanced Scaling Techniques</h1>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">1. Global Load Balancing</h2>
+
+        <p class="mb-4">
+            Global load balancing distributes traffic across multiple geographic regions, routing users 
+            to the closest or best-performing datacenter.
+        </p>
+
+        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+                    [DNS / Global LB]
+                /         |          \
+               ↓          ↓           ↓
+           US-East     EU-West    Asia-Pacific
+        [DC + Servers] [DC + Servers] [DC + Servers]
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Routing Strategies</h3>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">Geographic Routing</h4>
+            <p>Route users to nearest datacenter based on location</p>
+            <ul class="list-disc ml-6 space-y-1 text-sm">
+                <li>Lowest latency for users</li>
+                <li>Data sovereignty compliance</li>
+            </ul>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">Latency-Based Routing</h4>
+            <p>Route to datacenter with lowest latency (measured, not geographic)</p>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">Weighted Routing</h4>
+            <p>Distribute traffic percentage across regions</p>
+            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+US-East: 50% of traffic
+EU-West: 30% of traffic
+Asia: 20% of traffic
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">Health-Based Routing</h4>
+            <p>Fail over to healthy regions if one goes down</p>
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Implementation</h3>
+        <ul class="list-disc ml-6 space-y-2">
+            <li><b>DNS-based:</b> AWS Route 53, Cloudflare, Google Cloud DNS</li>
+            <li><b>Anycast:</b> Single IP routes to nearest location</li>
+            <li><b>Load Balancer:</b> F5, Citrix, cloud load balancers</li>
+        </ul>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">2. CDN (Content Delivery Network)</h2>
+
+        <p class="mb-4">
+            A CDN is a geographically distributed network of servers that cache content close to users, 
+            reducing latency and bandwidth costs.
+        </p>
+
+        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+User (San Francisco) → CDN Edge (San Francisco) → Origin Server (New York)
+                              ↓
+                        Cached Response
+                        (50ms vs 200ms)
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">How CDN Works</h3>
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+1. User requests https://example.com/image.jpg
+2. DNS resolves to nearest CDN edge server
+3. Edge server checks cache
+4. If cached (HIT): Return immediately
+5. If not cached (MISS):
+   - Fetch from origin server
+   - Cache for future requests
+   - Return to user
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">What to Cache</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4">
+            <li><b>Static assets:</b> Images, CSS, JavaScript, fonts</li>
+            <li><b>Videos:</b> Streaming content</li>
+            <li><b>Documents:</b> PDFs, downloads</li>
+            <li><b>API responses:</b> Public, infrequently changing data</li>
+        </ul>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">CDN Features</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4">
+            <li><b>Edge caching:</b> Store content at edge locations</li>
+            <li><b>DDoS protection:</b> Absorb malicious traffic</li>
+            <li><b>SSL/TLS:</b> Terminate HTTPS at edge</li>
+            <li><b>Compression:</b> Gzip, Brotli compression</li>
+            <li><b>Image optimization:</b> Resize, format conversion</li>
+        </ul>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Popular CDN Providers</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4">
+            <li><b>Cloudflare:</b> Global network, free tier</li>
+            <li><b>AWS CloudFront:</b> Integrated with AWS</li>
+            <li><b>Akamai:</b> Enterprise-grade, largest network</li>
+            <li><b>Fastly:</b> Real-time purging, edge computing</li>
+            <li><b>Google Cloud CDN:</b> Integrated with GCP</li>
+        </ul>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Cache Control Headers</h3>
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+// Cache for 1 year (immutable assets)
+Cache-Control: public, max-age=31536000, immutable
+
+// Don't cache (dynamic content)
+Cache-Control: no-cache, no-store, must-revalidate
+
+// Cache for 5 minutes (semi-dynamic)
+Cache-Control: public, max-age=300
+        </div>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">3. Edge Computing</h2>
+
+        <p class="mb-4">
+            Edge computing brings computation and data storage closer to users by running code at 
+            CDN edge locations, reducing latency dramatically.
+        </p>
+
+        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+Traditional:  User → CDN (static) → Origin Server (processing)
+Edge:         User → Edge Server (static + processing)
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Use Cases</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4">
+            <li><b>Auth at edge:</b> Verify JWT without hitting origin</li>
+            <li><b>A/B testing:</b> Route to variants at edge</li>
+            <li><b>Geo-blocking:</b> Block/allow based on location</li>
+            <li><b>Image optimization:</b> Resize/convert on the fly</li>
+            <li><b>Bot detection:</b> Filter bots before origin</li>
+            <li><b>API composition:</b> Combine multiple APIs at edge</li>
+        </ul>
+
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// Cloudflare Workers example
+addEventListener('fetch', event => {
+    event.respondWith(handleRequest(event.request));
+});
+
+async function handleRequest(request) {
+    // Run at edge, close to user
+    const url = new URL(request.url);
+    
+    // A/B testing at edge
+    const variant = Math.random() < 0.5 ? 'A' : 'B';
+    
+    // Personalization at edge
+    const country = request.cf.country;
+    
+    // Modify response
+    return new Response(
+        `Variant: ${variant}, Country: ${country}`,
+        { headers: { 'Content-Type': 'text/html' } }
+    );
+}
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Edge Computing Platforms</h3>
+        <ul class="list-disc ml-6 space-y-2">
+            <li><b>Cloudflare Workers:</b> V8 isolates, 200+ locations</li>
+            <li><b>AWS Lambda@Edge:</b> Run with CloudFront</li>
+            <li><b>Fastly Compute@Edge:</b> WebAssembly at edge</li>
+            <li><b>Vercel Edge Functions:</b> Serverless at edge</li>
+        </ul>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">4. Geo-Replication</h2>
+
+        <p class="mb-4">
+            Geo-replication maintains copies of data in multiple geographic locations for low latency 
+            reads and disaster recovery.
+        </p>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Replication Patterns</h3>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">Active-Passive</h4>
+            <p class="mb-2">One active region, others standby for failover</p>
+            <ul class="list-disc ml-6 space-y-1 text-sm">
+                <li>Simple to manage</li>
+                <li>Passive regions unused normally</li>
+                <li>RPO/RTO depends on replication lag</li>
+            </ul>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">Active-Active</h4>
+            <p class="mb-2">All regions accept reads and writes</p>
+            <ul class="list-disc ml-6 space-y-1 text-sm">
+                <li>Best user experience globally</li>
+                <li>Complex conflict resolution</li>
+                <li>Higher costs</li>
+            </ul>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">Read Replicas</h4>
+            <p class="mb-2">Writes to primary, reads from replicas</p>
+            <ul class="list-disc ml-6 space-y-1 text-sm">
+                <li>Scales read traffic globally</li>
+                <li>Eventual consistency for reads</li>
+            </ul>
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Data Residency</h3>
+        <p class="mb-4">
+            Legal requirement to store data in specific geographic regions (GDPR, data sovereignty).
+            Geo-replication helps comply with these regulations.
+        </p>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Disaster Recovery Metrics</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4">
+            <li><b>RTO (Recovery Time Objective):</b> How quickly to recover</li>
+            <li><b>RPO (Recovery Point Objective):</b> How much data loss acceptable</li>
+        </ul>
+
+        <div class="bg-blue-50 p-4 rounded-md mb-4">
+            <p class="mb-2"><b>Example:</b></p>
+            <p class="mb-2">RTO = 1 hour (must be back online within 1 hour)</p>
+            <p>RPO = 5 minutes (can lose up to 5 minutes of data)</p>
+        </div>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Combining Scaling Techniques</h2>
+
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+// Real-world global architecture
+
+1. DNS Global Load Balancer
+   → Route to nearest region
+
+2. CDN / Edge Computing
+   → Serve static assets
+   → Run authentication at edge
+   → A/B testing
+
+3. Regional Load Balancers
+   → Distribute within region
+
+4. Application Servers (Autoscaled)
+   → Process requests
+
+5. Geo-Replicated Databases
+   → Low latency reads
+   → Multi-region writes
+
+6. Distributed Cache
+   → Redis clusters per region
+
+Result: Global, scalable, low-latency system
+        </div>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Cost Optimization</h2>
+
+        <ul class="list-disc ml-6 space-y-2">
+            <li>Use CDN to reduce bandwidth costs (offload from origin)</li>
+            <li>Cache aggressively for static content</li>
+            <li>Regional autoscaling based on time zones</li>
+            <li>Reserved instances for baseline capacity</li>
+            <li>Spot instances for bursty workloads</li>
+            <li>Compression to reduce data transfer</li>
+            <li>Monitor and optimize cache hit rates</li>
+        </ul>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Key Interview Takeaways</h2>
+
+        <ul class="list-disc ml-6 space-y-2">
+            <li>Global load balancing routes users to nearest or best-performing region</li>
+            <li>CDN dramatically reduces latency for static assets</li>
+            <li>Edge computing brings processing closer to users</li>
+            <li>Geo-replication provides low latency and disaster recovery</li>
+            <li>Active-active replication best for global apps but complex</li>
+            <li>Combine techniques for optimal global performance</li>
+            <li>Consider costs, latency, and consistency trade-offs</li>
+        </ul>
+    </div>
+
+</body>

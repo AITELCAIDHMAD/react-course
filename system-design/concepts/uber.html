@@ -1,0 +1,449 @@
+<body class="bg-gray-50 text-gray-800 p-8 max-w-5xl mx-auto">
+
+    <h1 class="text-4xl font-bold text-gray-900 mb-8">Design: Ride Matching (Uber)</h1>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Problem Statement</h2>
+
+        <p class="mb-4">
+            Design a ride-sharing platform like Uber that matches riders with drivers in real-time, 
+            tracks rides, handles payments, and calculates dynamic pricing.
+        </p>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Requirements</h3>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">Functional Requirements</h4>
+            <ul class="list-disc ml-6 space-y-1">
+                <li>Riders request rides with pickup and dropoff locations</li>
+                <li>Match riders with nearby available drivers</li>
+                <li>Real-time location tracking during ride</li>
+                <li>ETA calculation and route optimization</li>
+                <li>Dynamic pricing (surge pricing)</li>
+                <li>Payment processing</li>
+                <li>Ratings and reviews</li>
+                <li>Ride history</li>
+            </ul>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">Non-Functional Requirements</h4>
+            <ul class="list-disc ml-6 space-y-1">
+                <li>Support 100M users globally</li>
+                <li>Match rider with driver in < 5 seconds</li>
+                <li>Track 1M concurrent rides</li>
+                <li>99.99% availability</li>
+                <li>Real-time location updates (every 3-5 seconds)</li>
+                <li>Low latency (< 1 second for location updates)</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Capacity Estimation</h2>
+
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+// Users and Drivers
+Total users: 100M
+Total drivers: 5M
+DAU: 20M riders
+Active drivers: 1M (at any time)
+
+// Rides
+Rides per day: 20M
+Rides per second (avg): 230
+Rides per second (peak): 1000
+Concurrent rides: 1M
+
+// Location Updates
+Active drivers: 1M
+Updates per driver: 1 every 5 seconds = 0.2/sec
+Total updates: 1M * 0.2 = 200K location updates/sec
+
+// Storage (5 years)
+Rides per day: 20M
+Ride data: 1KB
+Total: 20M * 365 * 5 * 1KB = 36 TB
+
+Location points: 1M rides * 1 hour * 12 updates/min * 100 bytes = 7.2 TB/day
+        </div>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">High-Level Architecture</h2>
+
+        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+                [Load Balancer]
+                      |
+        +-------------+-------------+
+        |             |             |
+   [API Gateway] [WebSocket]  [Location Service]
+        |             |             |
+        +------+------+------+------+
+               |             |
+        [Core Services]      |
+        - Matching           |
+        - Pricing            |
+        - Payment            |
+        - Trip               |
+        - Notification       |
+               |             |
+        +------+------+------+
+        |      |      |      |
+    [SQL DB] [Redis] [Kafka] [Maps API]
+        </div>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Core Components</h2>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">1. Location Service</h3>
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// Driver sends location updates via WebSocket
+websocket.send({
+    driverId: 12345,
+    latitude: 37.7749,
+    longitude: -122.4194,
+    bearing: 90, // direction
+    timestamp: Date.now()
+});
+
+// Location Service stores in Redis with Geospatial index
+await redis.geoadd(
+    'drivers:available',
+    longitude,
+    latitude,
+    driverId
+);
+
+// Set TTL (if driver doesn't update in 30 sec, mark offline)
+await redis.expire(`driver:${driverId}:location`, 30);
+
+// Query nearby drivers
+const nearbyDrivers = await redis.georadius(
+    'drivers:available',
+    riderLongitude,
+    riderLatitude,
+    5, // 5 km radius
+    'km',
+    'WITHDIST',
+    'ASC' // closest first
+);
+
+// Returns: [
+//   { driverId: 123, distance: 0.5 },
+//   { driverId: 456, distance: 1.2 },
+//   ...
+// ]
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">2. Matching Service</h3>
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// Rider requests ride
+POST /api/rides/request
+{
+    riderId: 789,
+    pickup: { lat: 37.7749, lng: -122.4194 },
+    dropoff: { lat: 37.8044, lng: -122.2711 },
+    rideType: "uberX"
+}
+
+// Matching algorithm
+async function matchDriver(request) {
+    // 1. Find nearby available drivers
+    const drivers = await locationService.getNearbyDrivers(
+        request.pickup,
+        radius: 5 // km
+    );
+    
+    // 2. Filter by ride type and availability
+    const eligible = drivers.filter(d => 
+        d.vehicleType === request.rideType &&
+        d.status === 'available'
+    );
+    
+    // 3. Score drivers
+    const scored = eligible.map(driver => ({
+        driver,
+        score: calculateScore(driver, request)
+    }));
+    
+    // 4. Select best driver
+    const best = scored.sort((a, b) => b.score - a.score)[0];
+    
+    // 5. Send ride request to driver
+    await notifyDriver(best.driver.id, request);
+    
+    // 6. Wait for driver acceptance (timeout: 15 seconds)
+    const accepted = await waitForAcceptance(
+        best.driver.id,
+        timeout: 15000
+    );
+    
+    if (accepted) {
+        return createRide(request, best.driver);
+    } else {
+        // Try next driver
+        return matchDriver(request);
+    }
+}
+
+// Scoring function
+function calculateScore(driver, request) {
+    const distanceScore = 1 / driver.distance; // Closer is better
+    const ratingScore = driver.rating / 5; // Higher rating is better
+    const acceptanceScore = driver.acceptanceRate; // Higher acceptance is better
+    
+    return (
+        distanceScore * 0.5 +
+        ratingScore * 0.3 +
+        acceptanceScore * 0.2
+    );
+}
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">3. Trip Service</h3>
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// Trip lifecycle
+const tripStates = [
+    'requested',    // Rider requests ride
+    'accepted',     // Driver accepts
+    'arriving',     // Driver en route to pickup
+    'in_progress',  // Ride started
+    'completed',    // Ride ended
+    'cancelled'     // Cancelled by rider/driver
+];
+
+// Track trip state
+{
+    tripId: "TRIP123",
+    riderId: 789,
+    driverId: 12345,
+    status: "in_progress",
+    pickup: { lat, lng, address },
+    dropoff: { lat, lng, address },
+    route: [...], // GPS coordinates
+    startTime: timestamp,
+    estimatedArrival: timestamp,
+    fare: {
+        baseFare: 5.00,
+        distance: 10.5, // km
+        duration: 25, // minutes
+        surge: 1.5, // multiplier
+        total: 23.50
+    }
+}
+
+// Real-time updates
+- Driver location every 5 seconds
+- Update ETA dynamically
+- Notify rider when driver is 2 minutes away
+- Notify rider when driver arrives
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">4. Pricing Service (Surge Pricing)</h3>
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// Dynamic pricing based on supply/demand
+function calculateSurge(location, time) {
+    const area = getArea(location); // City divided into hexagons
+    
+    // Count demand (active ride requests)
+    const demand = await redis.zcount(
+        `requests:${area}`,
+        '-inf',
+        '+inf'
+    );
+    
+    // Count supply (available drivers)
+    const supply = await redis.zcount(
+        `drivers:available:${area}`,
+        '-inf',
+        '+inf'
+    );
+    
+    // Calculate surge multiplier
+    const ratio = demand / supply;
+    
+    if (ratio < 1) return 1.0; // No surge
+    if (ratio < 2) return 1.2;
+    if (ratio < 3) return 1.5;
+    if (ratio < 5) return 2.0;
+    return 2.5; // Max surge
+}
+
+// Update surge every minute
+setInterval(async () => {
+    for (const area of allAreas) {
+        const surge = await calculateSurge(area);
+        await redis.set(`surge:${area}`, surge, 'EX', 120);
+    }
+}, 60000);
+
+// Fare calculation
+function calculateFare(distance, duration, surge) {
+    const baseFare = 5.00;
+    const perKm = 1.50;
+    const perMinute = 0.30;
+    
+    const subtotal = baseFare + 
+                     (distance * perKm) + 
+                     (duration * perMinute);
+    
+    return subtotal * surge;
+}
+        </div>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Geospatial Indexing</h2>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Approaches</h3>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">1. Geohashing</h4>
+            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+// Convert lat/lng to geohash
+const geohash = encodeGeoHash(37.7749, -122.4194, precision=6);
+// Result: "9q8yy"
+
+// Nearby locations have similar prefixes
+9q8yy - San Francisco
+9q8yz - San Francisco (nearby)
+9q8yv - San Francisco (nearby)
+9q9p0 - Oakland (different prefix)
+
+// Store in database with geohash index
+CREATE INDEX idx_geohash ON drivers(geohash);
+
+// Query nearby drivers
+SELECT * FROM drivers 
+WHERE geohash LIKE '9q8yy%' 
+AND status = 'available';
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">2. QuadTree</h4>
+            <p class="mb-2">Recursively divide map into 4 quadrants</p>
+            <ul class="list-disc ml-6 space-y-1 text-sm">
+                <li>Efficient for in-memory searches</li>
+                <li>Used for real-time queries</li>
+                <li>Dynamic - adapts to data distribution</li>
+            </ul>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">3. Redis Geospatial (Uber's choice)</h4>
+            <p>Built-in geospatial commands with sorted sets</p>
+        </div>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Database Design</h2>
+
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// Users (PostgreSQL)
+CREATE TABLE users (
+    user_id BIGINT PRIMARY KEY,
+    name VARCHAR(100),
+    phone VARCHAR(20),
+    email VARCHAR(100),
+    type VARCHAR(10), -- 'rider' or 'driver'
+    rating DECIMAL(2,1)
+);
+
+// Drivers (PostgreSQL)
+CREATE TABLE drivers (
+    driver_id BIGINT PRIMARY KEY,
+    user_id BIGINT REFERENCES users,
+    vehicle_type VARCHAR(20),
+    license_plate VARCHAR(20),
+    status VARCHAR(20), -- available, busy, offline
+    current_location POINT -- lat, lng
+);
+
+// Trips (PostgreSQL with partitioning by date)
+CREATE TABLE trips (
+    trip_id VARCHAR(50) PRIMARY KEY,
+    rider_id BIGINT,
+    driver_id BIGINT,
+    status VARCHAR(20),
+    pickup_location POINT,
+    dropoff_location POINT,
+    pickup_time TIMESTAMP,
+    dropoff_time TIMESTAMP,
+    fare DECIMAL(10,2),
+    created_at TIMESTAMP
+) PARTITION BY RANGE (created_at);
+
+// Real-time data (Redis)
+- Driver locations: GEOADD
+- Active trips: Hash
+- Surge pricing: String per area
+- Driver status: String with TTL
+
+// Event stream (Kafka)
+- Trip events (created, started, completed)
+- Location updates
+- Payment events
+        </div>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Optimizations</h2>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">1. Location Updates</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4">
+            <li><b>WebSocket:</b> Persistent connection for real-time updates</li>
+            <li><b>Compression:</b> Compress location data</li>
+            <li><b>Batching:</b> Send multiple updates together</li>
+            <li><b>Adaptive frequency:</b> More frequent updates when moving fast</li>
+        </ul>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">2. Matching Optimization</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4">
+            <li>Start with 1 km radius, expand if no drivers found</li>
+            <li>Pre-compute driver availability zones</li>
+            <li>Use machine learning for better driver selection</li>
+            <li>Parallel requests to multiple drivers (first to accept wins)</li>
+        </ul>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">3. Sharding Strategy</h3>
+        <ul class="list-disc ml-6 space-y-2">
+            <li>Shard trips by geographic region</li>
+            <li>Shard users by user_id</li>
+            <li>Hot regions get dedicated shards</li>
+        </ul>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Fault Tolerance</h2>
+
+        <ul class="list-disc ml-6 space-y-2">
+            <li><b>Multi-region deployment:</b> Active in multiple cities/regions</li>
+            <li><b>Fallback matching:</b> If primary matching fails, use backup algorithm</li>
+            <li><b>Offline maps:</b> Drivers cache maps for offline navigation</li>
+            <li><b>Payment retry:</b> Retry failed payments with exponential backoff</li>
+            <li><b>Location redundancy:</b> Store in Redis + database</li>
+            <li><b>Monitoring:</b> Alert on matching time > 30 seconds</li>
+        </ul>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Key Interview Takeaways</h2>
+
+        <ul class="list-disc ml-6 space-y-2">
+            <li>Redis Geospatial for real-time driver location queries</li>
+            <li>WebSocket for persistent connection and real-time updates</li>
+            <li>Geohashing or QuadTree for efficient spatial searches</li>
+            <li>Dynamic pricing based on supply/demand ratio</li>
+            <li>Match drivers within expanding radius (1km → 5km)</li>
+            <li>PostgreSQL for transactional data, Redis for real-time state</li>
+            <li>Kafka for event streaming (location updates, trip events)</li>
+            <li>Partition trips by date for efficient queries</li>
+            <li>Adaptive location update frequency (faster when moving)</li>
+            <li>Score drivers by distance, rating, and acceptance rate</li>
+        </ul>
+    </div>
+
+</body>
