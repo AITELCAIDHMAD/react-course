@@ -97,7 +97,7 @@ export default function LoginModal({ open, onClose, onSuccess }: LoginModalProps
                 </div>
 
                 <div style={isLoadingGmail ? disabledStyle : {}} className="flex justify-center">
-                    <GoogleOAuthProvider clientId="980382913325-bdrojr94hshe8lj8k319janka5t9p6ml.apps.googleusercontent.com">
+                    <GoogleOAuthProvider clientId="22267248470-3hajsi7qn6h6unmvmaev272s9oj1tt35.apps.googleusercontent.com">
                         {isLoadingGmail ? (
                             <div className="flex items-center gap-[8px] py-[8px]">
                                 <Spin indicator={<LoadingOutlined style={{ fontSize: 24 }} spin />} />
