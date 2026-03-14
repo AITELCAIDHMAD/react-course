@@ -1,7 +1,8 @@
 import { MenuOutlined } from '@ant-design/icons'
 import { useEffect, useState } from 'react'
 import './App.css'
-import LoginModal from './modals/login-modal'
+import { saveUserData } from './modals/fetchServer'
+import LoginModal, { type UserData } from './modals/login-modal'
 import PricingModal from './modals/pricing-modal'
 import ContentPage from './pages/content-page'
 import { SystemDesignLogo } from './pages/logo'
@@ -27,6 +28,26 @@ function App() {
   }
 
   useEffect(() => {
+    // Check URL parameters for payment validation
+    const urlParams = new URLSearchParams(window.location.search)
+    const isPaidParam = urlParams.get('isPaid')
+    const validParam = urlParams.get('valid')
+
+    if (isPaidParam === 'true' && validParam === 'true') {
+      localStorage.setItem('isPaid', 'true')
+      // Clean up URL by removing query parameters
+      window.history.replaceState({}, document.title, window.location.pathname)
+
+      const userData: UserData = {
+        userName: localStorage.getItem('userName') || '',
+        userEmail: localStorage.getItem('userEmail') || '',
+        borwserId: localStorage.getItem('borwserId') || '',
+
+        isPaid: true,
+      }
+      saveUserData(userData)
+    }
+
     // Check if user is logged in
     const userEmail = localStorage.getItem('userEmail')
     const isPaid = localStorage.getItem('isPaid') === 'true'

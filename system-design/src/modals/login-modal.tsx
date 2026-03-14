@@ -1,25 +1,60 @@
-import { LoadingOutlined } from '@ant-design/icons'
-import { GoogleLogin, GoogleOAuthProvider } from '@react-oauth/google'
-import { Modal, Spin } from 'antd'
-import { useState } from 'react'
+import { LoadingOutlined } from '@ant-design/icons';
+import FingerprintJS from '@fingerprintjs/fingerprintjs';
+import { GoogleLogin, GoogleOAuthProvider } from '@react-oauth/google';
+import { Modal, Spin } from 'antd';
+import { jwtDecode } from 'jwt-decode';
+import { useState } from 'react';
+import { saveUserData } from './fetchServer';
+
+
+export interface UserData {
+    userName: string
+    userEmail: string
+    userAvatar?: string
+    borwserId: string
+    isPaid?: boolean
+}
 
 interface LoginModalProps {
     open: boolean
     onClose: () => void
 }
 
+
+const getFingerprint = async () => {
+    const fingerprint = await FingerprintJS.load()
+    const result = await fingerprint.get()
+    const borwserId = result.visitorId
+
+    return borwserId
+}
+
+
+
+
 export default function LoginModal({ open, onClose }: LoginModalProps) {
     const [isLoadingGmail, setIsLoadingGmail] = useState(false)
 
-    const handleGoogleSuccess = (credentialResponse: any) => {
+    const handleGoogleSuccess = async (credentialResponse: any) => {
         setIsLoadingGmail(true)
         // Handle successful Google login
         console.log('Google login success:', credentialResponse)
 
-        // Store user info in localStorage
-        // You'll need to decode the JWT token to get user email
-        // For now, we'll just mark as logged in
-        localStorage.setItem('userEmail', 'user@example.com')
+        const decoded: any = jwtDecode(credentialResponse.credential)
+        const userData: UserData = {
+            userName: decoded.name,
+            userEmail: decoded.email,
+            userAvatar: decoded.picture,
+            borwserId: await getFingerprint(),
+        }
+
+        const savedUserData = await saveUserData(userData)
+        console.log('Saved user data:', savedUserData)
+
+        localStorage.setItem('userEmail', userData.userEmail)
+        localStorage.setItem('borwserId', userData.borwserId)
+        localStorage.setItem('isPaid', userData.isPaid ? 'true' : 'false')
+        localStorage.setItem('userName', userData.userName)
 
         setIsLoadingGmail(false)
         onClose()
