@@ -8,7 +8,7 @@ interface ContentPageProps {
 
 export default function ContentPage({ content, onNext, onPrevious, hasNext, hasPrevious }: ContentPageProps) {
     return (
-        <div className="max-w-7xl mx-auto px-4 py-8">
+        <div id="content-page" className="max-w-7xl mx-auto px-4 py-8">
             {/* Title Section */}
             <div className="mb-8">
                 <h1 className="text-4xl font-bold text-gray-900 mb-2">
@@ -29,7 +29,7 @@ export default function ContentPage({ content, onNext, onPrevious, hasNext, hasP
                 <button
                     onClick={onPrevious}
                     disabled={!hasPrevious}
-                    className={`flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-colors ${hasPrevious
+                    className={`flex cursor-pointer items-center gap-2 px-6 py-3 rounded-lg font-medium transition-colors ${hasPrevious
                         ? 'bg-blue-500 text-white hover:bg-blue-600'
                         : 'bg-gray-200 text-gray-400 cursor-not-allowed'
                         }`}
@@ -43,7 +43,7 @@ export default function ContentPage({ content, onNext, onPrevious, hasNext, hasP
                 <button
                     onClick={onNext}
                     disabled={!hasNext}
-                    className={`flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-colors ${hasNext
+                    className={`flex cursor-pointer items-center gap-2 px-6 py-3 rounded-lg font-medium transition-colors ${hasNext
                         ? 'bg-blue-500 text-white hover:bg-blue-600'
                         : 'bg-gray-200 text-gray-400 cursor-not-allowed'
                         }`}

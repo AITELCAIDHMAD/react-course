@@ -1,5 +1,7 @@
-import { GoogleOutlined } from '@ant-design/icons'
-import { Button, Modal } from 'antd'
+import { LoadingOutlined } from '@ant-design/icons'
+import { GoogleLogin, GoogleOAuthProvider } from '@react-oauth/google'
+import { Modal, Spin } from 'antd'
+import { useState } from 'react'
 
 interface LoginModalProps {
     open: boolean
@@ -7,21 +9,30 @@ interface LoginModalProps {
 }
 
 export default function LoginModal({ open, onClose }: LoginModalProps) {
-    const handleGoogleLogin = () => {
-        // Initialize Google OAuth2 flow
-        const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID
-        const redirectUri = `${window.location.origin}/auth/callback`
-        const scope = 'email profile'
+    const [isLoadingGmail, setIsLoadingGmail] = useState(false)
 
-        const authUrl = `https://accounts.google.com/o/oauth2/v2/auth?` +
-            `client_id=${clientId}&` +
-            `redirect_uri=${encodeURIComponent(redirectUri)}&` +
-            `response_type=code&` +
-            `scope=${encodeURIComponent(scope)}&` +
-            `access_type=offline&` +
-            `prompt=consent`
+    const handleGoogleSuccess = (credentialResponse: any) => {
+        setIsLoadingGmail(true)
+        // Handle successful Google login
+        console.log('Google login success:', credentialResponse)
 
-        window.location.href = authUrl
+        // Store user info in localStorage
+        // You'll need to decode the JWT token to get user email
+        // For now, we'll just mark as logged in
+        localStorage.setItem('userEmail', 'user@example.com')
+
+        setIsLoadingGmail(false)
+        onClose()
+    }
+
+    const handleGoogleError = () => {
+        console.error('Google login failed')
+        setIsLoadingGmail(false)
+    }
+
+    const disabledStyle = {
+        opacity: 0.6,
+        pointerEvents: 'none' as const
     }
 
     return (
@@ -32,6 +43,8 @@ export default function LoginModal({ open, onClose }: LoginModalProps) {
             footer={null}
             centered
             width={400}
+            closable={false}
+            maskClosable={false}
         >
             <div className="py-6">
                 <div className="text-center mb-6">
@@ -43,16 +56,26 @@ export default function LoginModal({ open, onClose }: LoginModalProps) {
                     </p>
                 </div>
 
-                <Button
-                    type="primary"
-                    size="large"
-                    icon={<GoogleOutlined />}
-                    onClick={handleGoogleLogin}
-                    className="w-full"
-                    style={{ height: '48px' }}
-                >
-                    Continue with Google
-                </Button>
+                <div style={isLoadingGmail ? disabledStyle : {}} className="flex justify-center">
+                    <GoogleOAuthProvider clientId="980382913325-bdrojr94hshe8lj8k319janka5t9p6ml.apps.googleusercontent.com">
+                        {isLoadingGmail ? (
+                            <div className="flex items-center gap-[8px] py-[8px]">
+                                <Spin indicator={<LoadingOutlined style={{ fontSize: 24 }} spin />} />
+                                <span className="text-gray-600 dark:text-gray-300">Authenticating please wait...</span>
+                            </div>
+                        ) : (
+                            <GoogleLogin
+                                onSuccess={handleGoogleSuccess}
+                                onError={handleGoogleError}
+                                useOneTap
+                                theme="filled_blue"
+                                text="continue_with"
+                                shape="rectangular"
+                                width="100%"
+                            />
+                        )}
+                    </GoogleOAuthProvider>
+                </div>
 
                 <div className="mt-6 text-center">
                     <p className="text-xs text-gray-500">

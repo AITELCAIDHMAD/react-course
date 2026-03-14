@@ -1,0 +1,393 @@
+<body class="bg-gray-50 text-gray-800 p-8 max-w-5xl mx-auto">
+
+    <h1 class="text-4xl font-bold text-gray-900 mb-8">Design: Video Streaming (Netflix)</h1>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Problem Statement</h2>
+
+        <p class="mb-4">
+            Design a video streaming platform like Netflix that delivers high-quality video content 
+            to millions of concurrent users globally with minimal buffering.
+        </p>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Requirements</h3>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">Functional Requirements</h4>
+            <ul class="list-disc ml-6 space-y-1">
+                <li>Upload and store videos</li>
+                <li>Stream videos with adaptive bitrate</li>
+                <li>Browse and search content catalog</li>
+                <li>Personalized recommendations</li>
+                <li>Resume playback from where user left off</li>
+                <li>Support multiple devices simultaneously</li>
+                <li>Download for offline viewing</li>
+            </ul>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 mb-2">Non-Functional Requirements</h4>
+            <ul class="list-disc ml-6 space-y-1">
+                <li>Support 200M+ users globally</li>
+                <li>Handle 10M concurrent streams</li>
+                <li>Start playback in < 2 seconds</li>
+                <li>Minimal buffering during playback</li>
+                <li>99.99% availability</li>
+                <li>Optimize for bandwidth costs</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Capacity Estimation</h2>
+
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+// Users and Traffic
+Total users: 200M
+DAU: 100M
+Concurrent viewers: 10M (peak)
+
+// Video Catalog
+Total videos: 100K titles
+New uploads: 1K per month
+Average video length: 45 minutes
+Storage per video (all qualities): 10 GB
+
+// Storage
+Videos: 100K * 10 GB = 1 PB
+Metadata: 100K * 100 KB = 10 GB
+
+// Bandwidth
+Concurrent streams: 10M
+Average bitrate: 5 Mbps (adaptive)
+Peak bandwidth: 10M * 5 Mbps = 50 Tbps
+Daily data transfer: 100M users * 2 hours * 5 Mbps = 4.5 PB/day
+
+// CDN costs: $0.02/GB → $90M/day → Use CDN optimization!
+        </div>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">High-Level Architecture</h2>
+
+        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+                    [Global CDN]
+                         |
+                [Load Balancer]
+                         |
+        +----------------+----------------+
+        |                |                |
+   [API Gateway]  [Streaming Service]  [Upload Service]
+        |                |                |
+        +-------+--------+--------+-------+
+                |                 |
+        [Microservices]          |
+        - User Service           |
+        - Catalog Service        |
+        - Recommendation         |
+        - Playback Service       |
+                |                 |
+        +-------+--------+--------+
+        |       |        |        |
+    [Metadata] [Video] [Cache] [Queue]
+       DB     Storage
+        </div>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Video Upload & Processing Pipeline</h2>
+
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// Upload flow
+1. Content provider uploads raw video (4K, 100 GB)
+2. Upload to S3 (chunked upload for large files)
+3. Trigger video processing pipeline
+
+// Processing Pipeline (AWS MediaConvert / FFmpeg)
+const qualities = [
+    { resolution: '4K',   bitrate: '20 Mbps' },
+    { resolution: '1080p', bitrate: '8 Mbps' },
+    { resolution: '720p',  bitrate: '5 Mbps' },
+    { resolution: '480p',  bitrate: '2.5 Mbps' },
+    { resolution: '360p',  bitrate: '1 Mbps' }
+];
+
+for (const quality of qualities) {
+    // 1. Transcode to different quality
+    await transcode(rawVideo, quality);
+    
+    // 2. Split into chunks (HLS/DASH)
+    await createChunks(transcodedVideo, {
+        segmentDuration: 10, // 10-second chunks
+        format: 'HLS'
+    });
+    
+    // 3. Upload chunks to S3
+    await uploadToS3(chunks, `videos/${videoId}/${quality}/`);
+}
+
+// 4. Generate manifest file (playlist)
+await createManifest(videoId, qualities);
+
+// 5. Distribute to CDN (pre-warm edge locations)
+await cdnPrefetch(videoId);
+
+// 6. Update metadata database
+await db.videos.update(videoId, { 
+    status: 'ready',
+    qualities: qualities,
+    duration: duration
+});
+
+// Total processing time: 30 minutes for 2-hour video
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Adaptive Bitrate Streaming (ABR)</h3>
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+// HLS (HTTP Live Streaming) structure
+master.m3u8          ← Master playlist (all qualities)
+├── 1080p/
+│   ├── chunk_0.ts   ← 10-second video chunk
+│   ├── chunk_1.ts
+│   └── playlist.m3u8
+├── 720p/
+│   └── ...
+└── 480p/
+    └── ...
+
+// Client adapts quality based on bandwidth
+if (bandwidth > 8 Mbps) {
+    switchTo('1080p');
+} else if (bandwidth > 5 Mbps) {
+    switchTo('720p');
+} else {
+    switchTo('480p');
+}
+        </div>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Video Playback Flow</h2>
+
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// User clicks play
+1. Client requests video metadata
+   GET /api/videos/12345
+
+2. API returns manifest URL
+   {
+       videoId: 12345,
+       title: "Movie Title",
+       manifestUrl: "https://cdn.netflix.com/videos/12345/master.m3u8",
+       resumePosition: 300 // seconds
+   }
+
+3. Client fetches manifest from CDN
+   - Master playlist lists all qualities
+   - Choose quality based on bandwidth
+
+4. Client starts downloading chunks
+   - Download chunk 0 (10 seconds)
+   - Start playback
+   - Download chunk 1 in background
+   - Monitor bandwidth, adjust quality
+
+5. Track playback progress
+   - Every 30 seconds, save position
+   POST /api/playback/progress
+   { videoId: 12345, position: 330 }
+
+// Result: Smooth playback with minimal buffering
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Pre-fetching Strategy</h3>
+        <ul class="list-disc ml-6 space-y-2">
+            <li>Buffer 30-60 seconds of video ahead</li>
+            <li>Prefetch next episode if user is near end</li>
+            <li>Predictive prefetch based on viewing patterns</li>
+            <li>Pre-warm CDN cache for popular content</li>
+        </ul>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">CDN Strategy</h2>
+
+        <div class="bg-blue-50 p-4 rounded-md mb-4">
+            <p class="mb-2"><b>Netflix's Open Connect CDN:</b></p>
+            <p class="mb-2">Deploy servers in ISP datacenters globally</p>
+            <p>90%+ of traffic served from Open Connect (saves billions in bandwidth)</p>
+        </div>
+
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// CDN Distribution
+1. Popular Content (Top 10%):
+   - Replicate to all edge locations
+   - Serve from nearest server
+   - < 20ms latency
+
+2. Long-Tail Content (Bottom 90%):
+   - Store in regional caches
+   - Pull from origin on first request
+   - Cache for subsequent requests
+
+3. Cache Eviction:
+   - LRU policy
+   - Keep popular content longer
+   - Evict old/unpopular content
+
+// Content placement algorithm
+if (popularity > threshold) {
+    replicateToAllEdges();
+} else if (regionalPopularity > threshold) {
+    replicateToRegionalEdges();
+} else {
+    storeInOrigin();
+}
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Bandwidth Optimization</h3>
+        <ul class="list-disc ml-6 space-y-2">
+            <li><b>Video compression:</b> H.265 (50% smaller than H.264)</li>
+            <li><b>Per-title encoding:</b> Optimize bitrate per video</li>
+            <li><b>Peak hour throttling:</b> Lower quality during congestion</li>
+            <li><b>Download optimization:</b> Compress downloads more aggressively</li>
+        </ul>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Recommendation Engine</h2>
+
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// Multi-stage recommendation pipeline
+
+1. Candidate Generation:
+   - Collaborative filtering (users with similar taste)
+   - Content-based (similar genres, actors)
+   - Trending content
+   - Recently added
+   → Generate 1000 candidates
+
+2. Ranking:
+   - ML model predicts engagement probability
+   - Factors: watch history, ratings, time of day, device
+   → Rank top 100
+
+3. Personalization:
+   - A/B test different layouts
+   - Personalize thumbnails (different images for different users)
+   - Personalize titles and descriptions
+
+4. Serve:
+   - Cache recommendations per user (TTL: 1 hour)
+   - Update based on recent interactions
+
+// Offline training (Spark + TensorFlow)
+- Train on billions of watch events
+- Feature engineering: time, device, binge patterns
+- Deploy model to serving infrastructure
+
+// Online serving (< 100ms)
+recommendations = model.predict(userId, context);
+        </div>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Database Design</h2>
+
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+// Users (Cassandra - distributed, high availability)
+{
+    userId: 12345,
+    email: "user@example.com",
+    subscription: "premium",
+    profiles: [
+        { profileId: 1, name: "John", avatarUrl: "..." },
+        { profileId: 2, name: "Kids", avatarUrl: "..." }
+    ]
+}
+
+// Videos Metadata (Cassandra)
+{
+    videoId: 67890,
+    title: "Movie Title",
+    description: "...",
+    genre: ["Action", "Thriller"],
+    releaseYear: 2026,
+    duration: 7200, // seconds
+    manifestUrl: "...",
+    thumbnails: ["url1", "url2"],
+    cast: ["Actor 1", "Actor 2"]
+}
+
+// Viewing History (Cassandra - time-series)
+{
+    userId: 12345,
+    videoId: 67890,
+    profileId: 1,
+    watchedAt: timestamp,
+    position: 1800, // seconds
+    completed: false
+}
+
+// Video Files (S3)
+s3://netflix-videos/
+├── video_67890/
+│   ├── 1080p/
+│   │   ├── chunk_0.ts
+│   │   └── ...
+│   └── 720p/
+│       └── ...
+
+// Cache (Redis)
+- User profiles: user:12345
+- Video metadata: video:67890
+- Recommendations: recommendations:12345
+        </div>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Fault Tolerance & Reliability</h2>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Chaos Engineering</h3>
+        <p class="mb-4">
+            Netflix pioneered Chaos Engineering with Chaos Monkey - randomly terminates instances 
+            to ensure system resilience.
+        </p>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Resilience Patterns</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4">
+            <li><b>Multi-region:</b> Active-active across 3 AWS regions</li>
+            <li><b>Circuit breakers:</b> Fail fast, prevent cascade failures</li>
+            <li><b>Graceful degradation:</b> Show cached recommendations if service down</li>
+            <li><b>Retry with backoff:</b> Retry failed video chunk downloads</li>
+            <li><b>CDN redundancy:</b> Multiple CDN providers as backup</li>
+        </ul>
+
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Monitoring</h3>
+        <ul class="list-disc ml-6 space-y-2">
+            <li>Video start failures (alert if > 0.1%)</li>
+            <li>Buffering ratio (% of playback time spent buffering)</li>
+            <li>CDN cache hit rate (target: 95%+)</li>
+            <li>API latency percentiles (P99 < 200ms)</li>
+            <li>Stream quality distribution</li>
+        </ul>
+    </div>
+
+    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Key Interview Takeaways</h2>
+
+        <ul class="list-disc ml-6 space-y-2">
+            <li>Adaptive bitrate streaming (HLS/DASH) for smooth playback</li>
+            <li>Transcode videos into multiple qualities (4K down to 360p)</li>
+            <li>Split videos into 10-second chunks for adaptive streaming</li>
+            <li>CDN crucial - distribute content globally, serve from edge</li>
+            <li>Pre-warm CDN with popular content (90/10 rule)</li>
+            <li>S3 for video storage, Cassandra for metadata</li>
+            <li>ML-based recommendation system with offline training</li>
+            <li>Buffer 30-60 seconds ahead, adjust quality dynamically</li>
+            <li>H.265 compression to reduce bandwidth costs</li>
+            <li>Chaos engineering to ensure system resilience</li>
+        </ul>
+    </div>
+
+</body>

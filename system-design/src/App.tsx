@@ -17,11 +17,29 @@ function App() {
 
   const [loginModalOpen, setLoginModalOpen] = useState(false)
   const [pricingModalOpen, setPricingModalOpen] = useState(false)
+  const [viewedPagesCount, setViewedPagesCount] = useState(0)
+  const [isLoggedIn, setIsLoggedIn] = useState(false)
 
   const handleMenuClick = (key: string) => {
     setCurrent(key)
     setSidebarOpen(false)
+    setViewedPagesCount(prev => prev + 1)
   }
+
+  useEffect(() => {
+    // Check if user is logged in
+    const userEmail = localStorage.getItem('userEmail')
+    const isPaid = localStorage.getItem('isPaid') === 'true'
+    setIsLoggedIn(!!userEmail)
+
+    if (userEmail && !isPaid) {
+      // User is logged in but hasn't paid
+      setPricingModalOpen(true)
+    } else if (!userEmail && viewedPagesCount === 3) {
+      // User is not logged in and has viewed 3 pages
+      setLoginModalOpen(true)
+    }
+  }, [viewedPagesCount])
 
   useEffect(() => {
     const loadHtmlContent = async () => {
@@ -79,6 +97,9 @@ function App() {
     const { previous } = getNavigationInfo()
     if (previous) {
       handleMenuClick(previous)
+      setTimeout(() => {
+        document.getElementById('content-page')?.scrollTo({ top: 0, behavior: 'smooth' })
+      }, 100)
     }
   }
 
@@ -86,7 +107,17 @@ function App() {
     const { next } = getNavigationInfo()
     if (next) {
       handleMenuClick(next)
+      setTimeout(() => {
+        document.getElementById('content-page')?.scrollTo({ top: 0, behavior: 'smooth' })
+      }, 100)
     }
+  }
+
+  const handleLogout = () => {
+    localStorage.removeItem('userEmail')
+    localStorage.removeItem('isPaid')
+    setIsLoggedIn(false)
+    setViewedPagesCount(0)
   }
 
   const renderContent = () => {
@@ -199,8 +230,8 @@ function App() {
           onClick={handlePrevious}
           disabled={!hasPrevious}
           className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-colors ${hasPrevious
-              ? 'text-blue-600 hover:bg-blue-50'
-              : 'text-gray-400 cursor-not-allowed'
+            ? 'text-blue-600 hover:bg-blue-50'
+            : 'text-gray-400 cursor-not-allowed'
             }`}
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -219,8 +250,8 @@ function App() {
           onClick={handleNext}
           disabled={!hasNext}
           className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-colors ${hasNext
-              ? 'text-blue-600 hover:bg-blue-50'
-              : 'text-gray-400 cursor-not-allowed'
+            ? 'text-blue-600 hover:bg-blue-50'
+            : 'text-gray-400 cursor-not-allowed'
             }`}
         >
           <span className="font-medium">
@@ -238,6 +269,34 @@ function App() {
     )
   }
 
+  const renderAuthButton = () => {
+    if (isLoggedIn) {
+      return (
+        <button
+          onClick={handleLogout}
+          className="w-full flex items-center gap-2 px-4 py-3 text-red-600 hover:bg-red-50 transition-colors rounded-lg"
+        >
+          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+          </svg>
+          <span className="font-medium">Logout</span>
+        </button>
+      )
+    }
+
+    return (
+      <button
+        onClick={() => setLoginModalOpen(true)}
+        className="w-full flex items-center gap-2 px-4 py-3 text-blue-600 hover:bg-blue-50 transition-colors rounded-lg"
+      >
+        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
+        </svg>
+        <span className="font-medium">Login</span>
+      </button>
+    )
+  }
+
   return (
     <div className="flex h-screen bg-gray-50">
       {/* Sidebar - Desktop */}
@@ -252,6 +311,9 @@ function App() {
         <nav className="flex-1 p-4 overflow-y-auto">
           {renderMenuItems()}
         </nav>
+        <div className="p-4 border-t border-gray-200">
+          {renderAuthButton()}
+        </div>
       </aside>
 
       {/* Mobile Sidebar Overlay */}
@@ -264,7 +326,7 @@ function App() {
 
       {/* Sidebar - Mobile */}
       <aside
-        className={`fixed top-0 left-0 h-full w-80 bg-white border-r border-gray-200 z-50 transform transition-transform duration-300 md:hidden ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'
+        className={`fixed top-0 left-0 h-full w-80 bg-white border-r border-gray-200 z-50 transform transition-transform duration-300 md:hidden flex flex-col ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'
           }`}
       >
         <div className="p-4 border-b border-gray-200 flex items-center justify-between">
@@ -282,9 +344,12 @@ function App() {
           </button>
         </div>
         {renderSearchBar()}
-        <nav className="p-4 overflow-y-auto">
+        <nav className="flex-1 p-4 overflow-y-auto">
           {renderMenuItems()}
         </nav>
+        <div className="p-4 border-t border-gray-200">
+          {renderAuthButton()}
+        </div>
       </aside>
 
       {/* Main Content */}
