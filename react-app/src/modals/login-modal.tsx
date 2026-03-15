@@ -20,7 +20,7 @@ export interface UserData {
 interface LoginModalProps {
     open: boolean
     onClose: () => void
-    onSuccess: () => void
+    onSuccess: ({ isPaid }: { isPaid: boolean }) => void
 }
 
 
@@ -62,7 +62,9 @@ export default function LoginModal({ open, onClose, onSuccess }: LoginModalProps
 
         setIsLoadingGmail(false)
         onClose()
-        onSuccess()
+        onSuccess({
+            isPaid: savedUserData?.isPaid || true,
+        } as { isPaid: boolean })
     }
 
     const handleGoogleError = () => {

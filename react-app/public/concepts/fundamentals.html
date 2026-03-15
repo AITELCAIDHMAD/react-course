@@ -1,29 +1,30 @@
-<body class="bg-gray-50 text-gray-800 p-8 max-w-5xl mx-auto">
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 p-8 max-w-5xl mx-auto">
 
-    <h1 class="text-4xl font-bold text-gray-900 mb-8">System Design Fundamentals</h1>
+    <h1 class="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-8">System Design Fundamentals</h1>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">1. Client-Server Architecture</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">1. Client-Server Architecture</h2>
 
-        <p class="mb-4">
-            The client-server model is a fundamental architecture where clients request resources or services, 
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
+            The client-server model is a fundamental architecture where clients request resources or services,
             and servers provide them. This separation of concerns allows for scalable and maintainable systems.
         </p>
 
-        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre">
-Client (Browser/Mobile App)
-    |
-    | HTTP Request
-    v
-Server (Backend Application)
-    |
-    | HTTP Response
-    v
-Client receives data
+        <div
+            class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md font-mono text-sm whitespace-pre text-gray-900 dark:text-gray-100">
+            Client (Browser/Mobile App)
+            |
+            | HTTP Request
+            v
+            Server (Backend Application)
+            |
+            | HTTP Response
+            v
+            Client receives data
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mt-4 mb-2">Key Characteristics</h3>
-        <ul class="list-disc ml-6 space-y-2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mt-4 mb-2">Key Characteristics</h3>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li><b>Clients</b> initiate requests and wait for responses</li>
             <li><b>Servers</b> listen for requests and send back responses</li>
             <li>Multiple clients can connect to a single server</li>
@@ -31,16 +32,16 @@ Client receives data
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">2. HTTP / HTTPS</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">2. HTTP / HTTPS</h2>
 
-        <p class="mb-4">
-            <b>HTTP (HyperText Transfer Protocol)</b> is the foundation of data communication on the web. 
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
+            <b>HTTP (HyperText Transfer Protocol)</b> is the foundation of data communication on the web.
             <b>HTTPS</b> is the secure version using TLS/SSL encryption.
         </p>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">HTTP Methods</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">HTTP Methods</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li><b>GET</b> - Retrieve data</li>
             <li><b>POST</b> - Create new resources</li>
             <li><b>PUT</b> - Update existing resources</li>
@@ -48,18 +49,18 @@ Client receives data
             <li><b>PATCH</b> - Partially update resources</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Status Codes</h3>
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
-200 OK - Success
-201 Created - Resource created
-400 Bad Request - Invalid request
-401 Unauthorized - Authentication required
-404 Not Found - Resource doesn't exist
-500 Internal Server Error - Server error
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Status Codes</h3>
+        <div class="bg-gray-900 dark:bg-gray-950 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+            200 OK - Success
+            201 Created - Resource created
+            400 Bad Request - Invalid request
+            401 Unauthorized - Authentication required
+            404 Not Found - Resource doesn't exist
+            500 Internal Server Error - Server error
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">HTTPS Benefits</h3>
-        <ul class="list-disc ml-6 space-y-2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">HTTPS Benefits</h3>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li>Encrypts data in transit</li>
             <li>Validates server identity</li>
             <li>Prevents man-in-the-middle attacks</li>
@@ -67,32 +68,33 @@ Client receives data
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">3. DNS (Domain Name System)</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">3. DNS (Domain Name System)</h2>
 
-        <p class="mb-4">
-            DNS translates human-readable domain names (like google.com) into IP addresses (like 142.250.80.46) 
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
+            DNS translates human-readable domain names (like google.com) into IP addresses (like 142.250.80.46)
             that computers use to identify each other on the network.
         </p>
 
-        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre">
-User types: www.example.com
-    |
-    v
-DNS Resolver
-    |
-    v
-Root DNS Server → TLD Server → Authoritative Server
-    |
-    v
-Returns IP: 93.184.216.34
-    |
-    v
-Browser connects to IP
+        <div
+            class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md font-mono text-sm whitespace-pre text-gray-900 dark:text-gray-100">
+            User types: www.example.com
+            |
+            v
+            DNS Resolver
+            |
+            v
+            Root DNS Server → TLD Server → Authoritative Server
+            |
+            v
+            Returns IP: 93.184.216.34
+            |
+            v
+            Browser connects to IP
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mt-4 mb-2">DNS Record Types</h3>
-        <ul class="list-disc ml-6 space-y-2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mt-4 mb-2">DNS Record Types</h3>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li><b>A Record</b> - Maps domain to IPv4 address</li>
             <li><b>AAAA Record</b> - Maps domain to IPv6 address</li>
             <li><b>CNAME</b> - Alias for another domain</li>
@@ -101,16 +103,16 @@ Browser connects to IP
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">4. REST APIs</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">4. REST APIs</h2>
 
-        <p class="mb-4">
-            REST (Representational State Transfer) is an architectural style for designing networked applications. 
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
+            REST (Representational State Transfer) is an architectural style for designing networked applications.
             RESTful APIs use HTTP methods to perform CRUD operations on resources.
         </p>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">REST Principles</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">REST Principles</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li><b>Stateless</b> - Each request contains all necessary information</li>
             <li><b>Client-Server</b> - Separation of concerns</li>
             <li><b>Cacheable</b> - Responses can be cached</li>
@@ -118,26 +120,26 @@ Browser connects to IP
             <li><b>Layered System</b> - Hierarchical layers</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Example REST API</h3>
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
-GET    /api/users        - Get all users
-GET    /api/users/123    - Get user with ID 123
-POST   /api/users        - Create new user
-PUT    /api/users/123    - Update user 123
-DELETE /api/users/123    - Delete user 123
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Example REST API</h3>
+        <div class="bg-gray-900 dark:bg-gray-950 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+            GET /api/users - Get all users
+            GET /api/users/123 - Get user with ID 123
+            POST /api/users - Create new user
+            PUT /api/users/123 - Update user 123
+            DELETE /api/users/123 - Delete user 123
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">5. WebSockets</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">5. WebSockets</h2>
 
-        <p class="mb-4">
-            WebSockets provide full-duplex communication between client and server over a single TCP connection. 
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
+            WebSockets provide full-duplex communication between client and server over a single TCP connection.
             Unlike HTTP, WebSockets allow real-time, bidirectional data flow.
         </p>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Use Cases</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Use Cases</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li>Chat applications</li>
             <li>Live notifications</li>
             <li>Real-time gaming</li>
@@ -145,40 +147,41 @@ DELETE /api/users/123    - Delete user 123
             <li>Live sports scores</li>
         </ul>
 
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
-// Client-side WebSocket
-const socket = new WebSocket('ws://server.com');
+        <div class="bg-gray-900 dark:bg-gray-950 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+            // Client-side WebSocket
+            const socket = new WebSocket('ws://server.com');
 
-socket.onopen = () => {
-    socket.send('Hello Server!');
-};
+            socket.onopen = () => {
+            socket.send('Hello Server!');
+            };
 
-socket.onmessage = (event) => {
-    console.log('Received:', event.data);
-};
+            socket.onmessage = (event) => {
+            console.log('Received:', event.data);
+            };
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">6. Serialization (JSON, Protobuf)</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">6. Serialization (JSON, Protobuf)</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Serialization converts data structures into formats that can be transmitted over networks or stored.
         </p>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">JSON (JavaScript Object Notation)</h3>
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
-{
-    "id": 123,
-    "name": "John Doe",
-    "email": "john@example.com",
-    "active": true
-}
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">JSON (JavaScript Object Notation)</h3>
+        <div class="bg-gray-900 dark:bg-gray-950 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+            {
+            "id": 123,
+            "name": "John Doe",
+            "email": "john@example.com",
+            "active": true
+            }
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Protocol Buffers (Protobuf)</h3>
-        <p class="mb-2">Binary serialization format by Google - more efficient than JSON</p>
-        <ul class="list-disc ml-6 space-y-2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Protocol Buffers (Protobuf)</h3>
+        <p class="mb-2 text-gray-800 dark:text-gray-200">Binary serialization format by Google - more efficient than
+            JSON</p>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li>Smaller payload size</li>
             <li>Faster serialization/deserialization</li>
             <li>Strongly typed schema</li>
@@ -186,21 +189,21 @@ socket.onmessage = (event) => {
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">7. Latency vs Throughput</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">7. Latency vs Throughput</h2>
 
-        <p class="mb-4">
-            <b>Latency</b> is the time taken to complete a single operation. 
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
+            <b>Latency</b> is the time taken to complete a single operation.
             <b>Throughput</b> is the number of operations completed per unit of time.
         </p>
 
-        <div class="bg-blue-50 p-4 rounded-md mb-4">
+        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md mb-4 text-gray-900 dark:text-gray-100">
             <p class="mb-2"><b>Latency Example:</b> Time to retrieve one user record = 50ms</p>
             <p><b>Throughput Example:</b> System processes 1000 requests/second</p>
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Trade-offs</h3>
-        <ul class="list-disc ml-6 space-y-2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Trade-offs</h3>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li>Low latency doesn't always mean high throughput</li>
             <li>Batching can increase throughput but add latency</li>
             <li>Caching reduces latency for repeat requests</li>
@@ -208,34 +211,35 @@ socket.onmessage = (event) => {
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">8. Vertical vs Horizontal Scaling</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">8. Vertical vs Horizontal Scaling</h2>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Vertical Scaling (Scale Up)</h3>
-        <p class="mb-2">Adding more resources to a single server (CPU, RAM, Disk)</p>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Vertical Scaling (Scale Up)</h3>
+        <p class="mb-2 text-gray-800 dark:text-gray-200">Adding more resources to a single server (CPU, RAM, Disk)</p>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li><b>Pros:</b> Simple, no code changes needed</li>
             <li><b>Cons:</b> Hardware limits, single point of failure, expensive</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Horizontal Scaling (Scale Out)</h3>
-        <p class="mb-2">Adding more servers to handle increased load</p>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Horizontal Scaling (Scale Out)</h3>
+        <p class="mb-2 text-gray-800 dark:text-gray-200">Adding more servers to handle increased load</p>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li><b>Pros:</b> No hardware limits, fault tolerant, cost effective</li>
             <li><b>Cons:</b> Requires load balancing, complexity increases</li>
         </ul>
 
-        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre">
-Vertical:     [Server] → [Bigger Server]
+        <div
+            class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md font-mono text-sm whitespace-pre text-gray-900 dark:text-gray-100">
+            Vertical: [Server] → [Bigger Server]
 
-Horizontal:   [Server] → [Server] [Server] [Server]
+            Horizontal: [Server] → [Server] [Server] [Server]
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Key Interview Takeaways</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Key Interview Takeaways</h2>
 
-        <ul class="list-disc ml-6 space-y-2">
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li>Client-server architecture separates concerns and enables scalability</li>
             <li>HTTP/HTTPS are the foundation of web communication</li>
             <li>DNS translates domain names to IP addresses</li>

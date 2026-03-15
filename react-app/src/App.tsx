@@ -78,12 +78,11 @@ function App() {
   }
 
 
-  const handleLoginSuccess = () => {
+  const handleLoginSuccess = ({ isPaid }: { isPaid: boolean }) => {
     setLoginModalOpen(false)
     setIsLoggedIn(true)
 
     // Check if user needs to pay
-    const isPaid = localStorage.getItem('isPaid') === 'true'
     if (!isPaid) {
       setPricingModalOpen(true)
     }
@@ -275,7 +274,7 @@ function App() {
       <div key={levelKey} className="mb-4">
         <button
           onClick={() => toggleCategory(levelKey)}
-          className="w-full flex items-center justify-between px-4 py-2 text-left font-semibold text-gray-900 hover:bg-gray-100 rounded-lg capitalize"
+          className="w-full cursor-pointer flex items-center justify-between px-4 py-2 text-left font-semibold text-gray-900 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg capitalize"
         >
           <span>{levelKey}</span>
           <svg
@@ -294,9 +293,9 @@ function App() {
               <div key={categoryKey} className="mb-3">
                 <button
                   onClick={() => handleMenuClick(categoryKey)}
-                  className={`w-full text-left px-4 py-2 text-sm rounded-lg transition-colors capitalize ${current === categoryKey
-                    ? 'bg-blue-50 text-blue-600 font-medium'
-                    : 'text-gray-700 hover:bg-gray-100'
+                  className={`w-full cursor-pointer text-left px-4 py-2 text-sm rounded-lg transition-colors capitalize ${current === categoryKey
+                    ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 font-medium'
+                    : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'
                     }`}
                 >
                   {categoryKey.replace(/_/g, ' ')}
@@ -310,17 +309,17 @@ function App() {
   }
 
   const renderSearchBar = () => (
-    <div className="p-4 border-b border-gray-200">
+    <div className="p-4 border-b border-gray-200 dark:border-gray-700">
       <div className="relative">
         <input
           type="text"
           placeholder="Search topics..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          className="w-full px-4 py-2 pl-10 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+          className="w-full px-4 py-2 pl-10 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
         />
         <svg
-          className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400"
+          className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400 dark:text-gray-500"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -335,13 +334,13 @@ function App() {
     const { hasPrevious, hasNext, previous, next } = getNavigationInfo()
 
     return (
-      <div className="flex items-center justify-between px-4 py-6 border-t border-gray-200 bg-white">
+      <div className="flex items-center justify-between px-4 py-6 border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900">
         <button
           onClick={handlePrevious}
           disabled={!hasPrevious}
-          className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-colors ${hasPrevious
-            ? 'text-blue-600 hover:bg-blue-50'
-            : 'text-gray-400 cursor-not-allowed'
+          className={`flex cursor-pointer items-center gap-2 px-4 py-2 rounded-lg transition-colors ${hasPrevious
+            ? 'text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/30'
+            : 'text-gray-400 dark:text-gray-600 cursor-not-allowed'
             }`}
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -359,9 +358,9 @@ function App() {
         <button
           onClick={handleNext}
           disabled={!hasNext}
-          className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-colors ${hasNext
-            ? 'text-blue-600 hover:bg-blue-50'
-            : 'text-gray-400 cursor-not-allowed'
+          className={`flex cursor-pointer items-center gap-2 px-4 py-2 rounded-lg transition-colors ${hasNext
+            ? 'text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/30'
+            : 'text-gray-400 dark:text-gray-600 cursor-not-allowed'
             }`}
         >
           <span className="font-medium">
@@ -384,7 +383,7 @@ function App() {
       return (
         <button
           onClick={handleLogout}
-          className="w-full flex items-center gap-2 px-4 py-3 text-red-600 hover:bg-red-50 transition-colors rounded-lg"
+          className="w-full cursor-pointer flex items-center gap-2 px-4 py-3 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/30 transition-colors rounded-lg"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
@@ -397,7 +396,7 @@ function App() {
     return (
       <button
         onClick={() => setLoginModalOpen(true)}
-        className="w-full flex items-center gap-2 px-4 py-3 text-blue-600 hover:bg-blue-50 transition-colors rounded-lg"
+        className="w-full cursor-pointer flex items-center gap-2 px-4 py-3 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-colors rounded-lg"
       >
         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
@@ -408,20 +407,35 @@ function App() {
   }
 
   return (
-    <div className="flex h-screen bg-gray-50">
+    <div className="flex h-screen bg-gray-50 dark:bg-gray-900">
       {/* Sidebar - Desktop */}
-      <aside className="hidden md:flex md:flex-col md:w-80 bg-white border-r border-gray-200">
-        <div className="p-4 border-b border-gray-200">
+      <aside className="hidden md:flex md:flex-col md:w-80 bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-700">
+        <div className="p-4 border-b border-gray-200 dark:border-gray-700">
           <div id="logo-id" className="flex items-center gap-3">
             <SystemDesignLogo />
-            <h1 className="text-xl font-bold">System Design</h1>
+            <h1 className="text-xl font-bold text-gray-900 dark:text-gray-100">System Design</h1>
+            <button
+              onClick={() => {
+                const isDark = document.documentElement.classList.toggle('dark')
+                localStorage.setItem('theme', isDark ? 'dark' : 'light')
+              }}
+              className="p-2 cursor-pointer rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+              aria-label="Toggle dark mode"
+            >
+              <svg className="w-5 h-5 text-gray-700 dark:text-gray-300 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+              </svg>
+              <svg className="w-5 h-5 text-gray-700 dark:text-gray-300 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+              </svg>
+            </button>
           </div>
         </div>
         {renderSearchBar()}
         <nav className="flex-1 p-4 overflow-y-auto">
           {renderMenuItems()}
         </nav>
-        <div className="p-4 border-t border-gray-200">
+        <div className="p-4 border-t border-gray-200 dark:border-gray-700">
           {renderAuthButton()}
           <Footer />
         </div>
@@ -437,17 +451,17 @@ function App() {
 
       {/* Sidebar - Mobile */}
       <aside
-        className={`fixed top-0 left-0 h-full w-80 bg-white border-r border-gray-200 z-50 transform transition-transform duration-300 md:hidden flex flex-col ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'
+        className={`fixed top-0 left-0 h-full w-80 bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-700 z-50 transform transition-transform duration-300 md:hidden flex flex-col ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'
           }`}
       >
-        <div className="p-4 border-b border-gray-200 flex items-center justify-between">
+        <div className="p-4 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <SystemDesignLogo />
-            <h1 className="text-xl font-bold">System Design</h1>
+            <h1 className="text-xl font-bold text-gray-900 dark:text-gray-100">System Design</h1>
           </div>
           <button
             onClick={() => setSidebarOpen(false)}
-            className="text-gray-500 hover:text-gray-700"
+            className="text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 cursor-pointer"
           >
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -458,7 +472,7 @@ function App() {
         <nav className="flex-1 p-4 overflow-y-auto">
           {renderMenuItems()}
         </nav>
-        <div className="p-4 border-t border-gray-200">
+        <div className="p-4 border-t border-gray-200 dark:border-gray-700">
           {renderAuthButton()}
         </div>
       </aside>
@@ -466,14 +480,14 @@ function App() {
       {/* Main Content */}
       <div className="flex-1 flex flex-col overflow-hidden">
         {/* Mobile Header */}
-        <header className="md:hidden bg-white border-b border-gray-200 px-4 py-3 flex items-center justify-between">
+        <header className="md:hidden bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700 px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <SystemDesignLogo />
-            <h1 className="text-lg font-semibold">System Design</h1>
+            <h1 className="text-lg font-semibold text-gray-900 dark:text-gray-100">System Design</h1>
           </div>
           <button
             onClick={() => setSidebarOpen(true)}
-            className="text-gray-700 hover:text-gray-900"
+            className="text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100 cursor-pointer"
           >
             <MenuOutlined className="text-xl" />
           </button>

@@ -6,10 +6,12 @@ export const saveUserData = async (userData: UserData) => {
     const maxRetries = 5
     let lastError: Error | null = null
 
+    const useRemoteServer = true
+
     for (let attempt = 0; attempt < maxRetries; attempt++) {
         try {
             const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
-            const apiUrl = isLocalhost
+            const apiUrl = isLocalhost && !useRemoteServer
                 ? 'http://localhost:4000/api/course/courseLogin'
                 : 'https://api.bugrecorder.com/api/course/courseLogin'
 
