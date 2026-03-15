@@ -1,248 +1,540 @@
-<body class="bg-gray-50 text-gray-800 p-8 max-w-5xl mx-auto">
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 p-8 max-w-5xl mx-auto">
 
-    <h1 class="text-4xl font-bold text-gray-900 mb-8">Data Storage in System Design</h1>
+    <h1 class="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-8">Data Storage in System Design</h1>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">1. Relational Databases (SQL)</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">1. Relational Databases (SQL)</h2>
 
-        <p class="mb-4">
-            Relational databases organize data into tables with rows and columns. They use SQL (Structured Query Language) 
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
+            Relational databases organize data into tables with rows and columns. They use SQL (Structured Query
+            Language)
             for data manipulation and are known for strong consistency and ACID guarantees.
         </p>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Key Characteristics</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
-            <li>Structured schema with defined relationships</li>
-            <li>ACID transactions ensure data integrity</li>
-            <li>Support for complex queries with JOINs</li>
-            <li>Normalized data reduces redundancy</li>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Key Characteristics</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
+            <li><b>Structured schema</b> with defined relationships between tables</li>
+            <li><b>ACID transactions</b> ensure data integrity and reliability</li>
+            <li><b>Complex queries</b> with JOINs across multiple tables</li>
+            <li><b>Normalized data</b> reduces redundancy and maintains consistency</li>
+            <li><b>Referential integrity</b> through foreign key constraints</li>
         </ul>
 
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
--- Create a table
-CREATE TABLE users (
-    id INT PRIMARY KEY,
-    name VARCHAR(100),
-    email VARCHAR(100) UNIQUE,
-    created_at TIMESTAMP
-);
+        <div class="bg-gray-900 dark:bg-gray-950 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+            -- Create a table with relationships
+            CREATE TABLE users (
+            id INT PRIMARY KEY,
+            name VARCHAR(100),
+            email VARCHAR(100) UNIQUE,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            );
 
--- Query with JOIN
-SELECT users.name, orders.total
-FROM users
-JOIN orders ON users.id = orders.user_id
-WHERE orders.status = 'completed';
+            CREATE TABLE orders (
+            id INT PRIMARY KEY,
+            user_id INT,
+            total DECIMAL(10, 2),
+            status VARCHAR(20),
+            FOREIGN KEY (user_id) REFERENCES users(id)
+            );
+
+            -- Query with JOIN
+            SELECT users.name, orders.total, orders.status
+            FROM users
+            JOIN orders ON users.id = orders.user_id
+            WHERE orders.status = 'completed'
+            ORDER BY orders.total DESC;
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Popular SQL Databases</h3>
-        <ul class="list-disc ml-6 space-y-2">
-            <li><b>PostgreSQL</b> - Feature-rich, open source</li>
-            <li><b>MySQL</b> - Fast, widely used</li>
-            <li><b>Oracle</b> - Enterprise-grade</li>
-            <li><b>SQL Server</b> - Microsoft's solution</li>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Popular SQL Databases</h3>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
+            <li><b>PostgreSQL</b> - Feature-rich, open source, supports JSON and advanced data types</li>
+            <li><b>MySQL</b> - Fast, widely used, great for web applications</li>
+            <li><b>Oracle</b> - Enterprise-grade with advanced features</li>
+            <li><b>SQL Server</b> - Microsoft's solution with strong Windows integration</li>
+        </ul>
+
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mt-4 mb-2">When to Use SQL</h3>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
+            <li>Financial transactions requiring strong consistency</li>
+            <li>Complex relationships between entities</li>
+            <li>Need for complex queries and reporting</li>
+            <li>Data integrity is critical</li>
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">2. Basic NoSQL Concepts</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">2. NoSQL Databases</h2>
 
-        <p class="mb-4">
-            NoSQL databases are designed for flexibility, scalability, and performance with unstructured or 
-            semi-structured data. They sacrifice some consistency for availability and partition tolerance.
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
+            NoSQL databases are designed for flexibility, horizontal scalability, and high performance with unstructured
+            or
+            semi-structured data. They often sacrifice strong consistency for availability and partition tolerance (CAP
+            theorem).
         </p>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Types of NoSQL Databases</h3>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Types of NoSQL Databases</h3>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">Document Stores</h4>
-            <p class="mb-2">Store data as JSON-like documents</p>
-            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
-{
-    "_id": "123",
-    "name": "John Doe",
-    "address": {
-        "city": "New York",
-        "zip": "10001"
-    },
-    "orders": [1, 2, 3]
-}
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Document Stores</h4>
+            <p class="mb-2 text-gray-800 dark:text-gray-200">Store data as JSON-like documents with flexible schemas</p>
+            <div class="bg-gray-900 dark:bg-gray-950 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+                {
+                "_id": "123",
+                "name": "John Doe",
+                "email": "john@example.com",
+                "address": {
+                "street": "123 Main St",
+                "city": "New York",
+                "zip": "10001"
+                },
+                "orders": [
+                { "id": 1, "total": 99.99, "date": "2024-01-15" },
+                { "id": 2, "total": 149.99, "date": "2024-02-20" }
+                ],
+                "preferences": {
+                "newsletter": true,
+                "notifications": false
+                }
+                }
             </div>
-            <p class="mt-2"><b>Examples:</b> MongoDB, CouchDB</p>
+            <p class="mt-2 text-gray-800 dark:text-gray-200"><b>Examples:</b> MongoDB, CouchDB, Firestore</p>
+            <p class="text-gray-800 dark:text-gray-200"><b>Use cases:</b> Content management, user profiles, catalogs
+            </p>
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">Key-Value Stores</h4>
-            <p class="mb-2">Simple key-value pairs for fast lookups</p>
-            <p><b>Examples:</b> Redis, DynamoDB, Memcached</p>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Key-Value Stores</h4>
+            <p class="mb-2 text-gray-800 dark:text-gray-200">Simple key-value pairs for extremely fast lookups and
+                caching</p>
+            <div class="bg-gray-900 dark:bg-gray-950 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+                SET user:123:session "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+                GET user:123:session
+                EXPIRE user:123:session 3600 # TTL in seconds
+            </div>
+            <p class="mt-2 text-gray-800 dark:text-gray-200"><b>Examples:</b> Redis, DynamoDB, Memcached, Riak</p>
+            <p class="text-gray-800 dark:text-gray-200"><b>Use cases:</b> Caching, session storage, real-time analytics
+            </p>
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">Column-Family Stores</h4>
-            <p class="mb-2">Optimize for queries on large datasets</p>
-            <p><b>Examples:</b> Cassandra, HBase</p>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Column-Family Stores</h4>
+            <p class="mb-2 text-gray-800 dark:text-gray-200">Optimize for queries on massive datasets with wide rows</p>
+            <div class="bg-gray-900 dark:bg-gray-950 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+                Row Key: user:123
+                Column Family: profile
+                name: "John Doe"
+                email: "john@example.com"
+                Column Family: activity
+                last_login: "2024-01-15T10:30:00Z"
+                page_views: 1523
+            </div>
+            <p class="mt-2 text-gray-800 dark:text-gray-200"><b>Examples:</b> Cassandra, HBase, ScyllaDB</p>
+            <p class="text-gray-800 dark:text-gray-200"><b>Use cases:</b> Time-series data, IoT data, analytics</p>
         </div>
 
         <div>
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">Graph Databases</h4>
-            <p class="mb-2">Optimize for relationships between entities</p>
-            <p><b>Examples:</b> Neo4j, Amazon Neptune</p>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Graph Databases</h4>
+            <p class="mb-2 text-gray-800 dark:text-gray-200">Optimize for relationships and connections between entities
+            </p>
+            <div class="bg-gray-900 dark:bg-gray-950 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+                // Find friends of friends
+                MATCH (user:Person {name: "John"})-[:FRIENDS_WITH]->(friend)
+                -[:FRIENDS_WITH]->(fof)
+                WHERE NOT (user)-[:FRIENDS_WITH]->(fof)
+                RETURN fof.name
+            </div>
+            <p class="mt-2 text-gray-800 dark:text-gray-200"><b>Examples:</b> Neo4j, Amazon Neptune, ArangoDB</p>
+            <p class="text-gray-800 dark:text-gray-200"><b>Use cases:</b> Social networks, recommendation engines, fraud
+                detection</p>
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">3. Indexes</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">3. Database Indexes</h2>
 
-        <p class="mb-4">
-            Indexes are data structures that improve query performance by allowing faster data retrieval. 
-            They work like a book's index, pointing to where data is located.
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
+            Indexes are data structures that improve query performance by allowing faster data retrieval.
+            They work like a book's index, creating a sorted reference to quickly locate data without scanning the
+            entire table.
         </p>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">How Indexes Work</h3>
-        <div class="bg-blue-50 p-4 rounded-md mb-4">
-            <p class="mb-2"><b>Without Index:</b> Scan entire table (O(n))</p>
-            <p><b>With Index:</b> Binary search or B-Tree lookup (O(log n))</p>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">How Indexes Work</h3>
+        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md mb-4">
+            <p class="mb-2 text-gray-900 dark:text-gray-100"><b>Without Index:</b> Full table scan - O(n) time
+                complexity</p>
+            <p class="mb-2 text-gray-900 dark:text-gray-100"><b>With Index:</b> B-Tree or Hash lookup - O(log n) time
+                complexity</p>
+            <p class="text-gray-900 dark:text-gray-100"><b>Result:</b> 1000x faster on tables with millions of rows</p>
         </div>
 
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
--- Create an index
-CREATE INDEX idx_email ON users(email);
+        <div class="bg-gray-900 dark:bg-gray-950 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+            -- Create indexes
+            CREATE INDEX idx_email ON users(email);
+            CREATE INDEX idx_created_at ON users(created_at);
 
--- This query now uses the index
-SELECT * FROM users WHERE email = 'john@example.com';
+            -- Composite index for multiple columns
+            CREATE INDEX idx_status_date ON orders(status, created_at);
+
+            -- Unique index ensures no duplicates
+            CREATE UNIQUE INDEX idx_username ON users(username);
+
+            -- This query now uses the index (fast)
+            SELECT * FROM users WHERE email = 'john@example.com';
+
+            -- This query uses the composite index
+            SELECT * FROM orders
+            WHERE status = 'pending'
+            AND created_at > '2024-01-01';
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Index Types</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
-            <li><b>Primary Index</b> - On primary key (automatic)</li>
-            <li><b>Secondary Index</b> - On non-primary columns</li>
-            <li><b>Composite Index</b> - On multiple columns</li>
-            <li><b>Unique Index</b> - Ensures uniqueness</li>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Index Types</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
+            <li><b>Primary Index</b> - Automatically created on primary key</li>
+            <li><b>Secondary Index</b> - Created on non-primary columns for faster queries</li>
+            <li><b>Composite Index</b> - Spans multiple columns (order matters!)</li>
+            <li><b>Unique Index</b> - Ensures column values are unique</li>
+            <li><b>Full-Text Index</b> - Optimizes text search queries</li>
+            <li><b>Spatial Index</b> - For geographic/geometric data</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Trade-offs</h3>
-        <ul class="list-disc ml-6 space-y-2">
-            <li><b>Pros:</b> Faster reads, improved query performance</li>
-            <li><b>Cons:</b> Slower writes, additional storage, maintenance overhead</li>
-        </ul>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Index Trade-offs</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-green-50 dark:bg-green-900/20 p-4 rounded-md">
+                <h4 class="font-semibold text-gray-900 dark:text-gray-100 mb-2">Pros</h4>
+                <ul class="list-disc ml-6 space-y-1 text-gray-800 dark:text-gray-200">
+                    <li>Dramatically faster reads</li>
+                    <li>Improved query performance</li>
+                    <li>Enables efficient sorting</li>
+                    <li>Supports unique constraints</li>
+                </ul>
+            </div>
+            <div class="bg-red-50 dark:bg-red-900/20 p-4 rounded-md">
+                <h4 class="font-semibold text-gray-900 dark:text-gray-100 mb-2">Cons</h4>
+                <ul class="list-disc ml-6 space-y-1 text-gray-800 dark:text-gray-200">
+                    <li>Slower writes (INSERT, UPDATE, DELETE)</li>
+                    <li>Additional storage space</li>
+                    <li>Maintenance overhead</li>
+                    <li>Too many indexes hurt performance</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="bg-yellow-50 dark:bg-yellow-900/20 p-4 rounded-md mt-4">
+            <p class="text-gray-900 dark:text-gray-100"><b>Best Practice:</b> Index columns used in WHERE, JOIN, and
+                ORDER BY clauses.
+                Avoid over-indexing - each index slows down writes. Use EXPLAIN to analyze query performance.</p>
+        </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">4. ACID Transactions</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">4. ACID Transactions</h2>
 
-        <p class="mb-4">
-            ACID properties ensure reliable transaction processing in databases, guaranteeing data integrity 
-            even in the face of errors, power failures, or concurrent access.
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
+            ACID properties ensure reliable transaction processing in databases, guaranteeing data integrity
+            even in the face of errors, power failures, or concurrent access. Critical for financial systems and
+            applications
+            where data consistency is paramount.
         </p>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">ACID Properties</h3>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">ACID Properties</h3>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">Atomicity</h4>
-            <p>Transaction is all-or-nothing. Either all operations succeed or all fail.</p>
-            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mt-2">
-BEGIN TRANSACTION;
-    UPDATE accounts SET balance = balance - 100 WHERE id = 1;
-    UPDATE accounts SET balance = balance + 100 WHERE id = 2;
-COMMIT;  -- Both updates happen or neither does
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Atomicity</h4>
+            <p class="text-gray-800 dark:text-gray-200 mb-2">
+                Transaction is all-or-nothing. Either all operations succeed or all fail. No partial updates.
+            </p>
+            <div class="bg-gray-900 dark:bg-gray-950 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+                BEGIN TRANSACTION;
+                -- Transfer $100 from account 1 to account 2
+                UPDATE accounts SET balance = balance - 100 WHERE id = 1;
+                UPDATE accounts SET balance = balance + 100 WHERE id = 2;
+
+                -- If any operation fails, ROLLBACK undoes everything
+                -- If all succeed, COMMIT makes changes permanent
+                COMMIT;
+            </div>
+            <p class="mt-2 text-gray-800 dark:text-gray-200">
+                <b>Example:</b> Bank transfer - money is deducted and credited atomically, never lost in between.
+            </p>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Consistency</h4>
+            <p class="text-gray-800 dark:text-gray-200 mb-2">
+                Database remains in a valid state before and after transaction. All constraints, triggers, and rules are
+                maintained.
+            </p>
+            <div class="bg-gray-900 dark:bg-gray-950 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+                -- Constraint ensures balance never goes negative
+                ALTER TABLE accounts ADD CONSTRAINT check_balance
+                CHECK (balance >= 0);
+
+                -- This transaction will fail if it violates the constraint
+                BEGIN TRANSACTION;
+                UPDATE accounts SET balance = balance - 1000 WHERE id = 1;
+                -- If balance would go negative, entire transaction rolls back
+                COMMIT;
+            </div>
+            <p class="mt-2 text-gray-800 dark:text-gray-200">
+                <b>Example:</b> Total money in the system remains constant after transfers.
+            </p>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Isolation</h4>
+            <p class="text-gray-800 dark:text-gray-200 mb-2">
+                Concurrent transactions don't interfere with each other. Each transaction executes as if it's the only
+                one running.
+            </p>
+            <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md">
+                <p class="text-gray-900 dark:text-gray-100 mb-2"><b>Isolation Levels (from weakest to strongest):</b>
+                </p>
+                <ul class="list-disc ml-6 space-y-1 text-gray-900 dark:text-gray-100">
+                    <li><b>Read Uncommitted</b> - Can read uncommitted changes (dirty reads)</li>
+                    <li><b>Read Committed</b> - Only reads committed data</li>
+                    <li><b>Repeatable Read</b> - Same query returns same results</li>
+                    <li><b>Serializable</b> - Full isolation, transactions appear sequential</li>
+                </ul>
+            </div>
+            <p class="mt-2 text-gray-800 dark:text-gray-200">
+                <b>Example:</b> Two users booking the last seat on a flight won't both succeed.
+            </p>
+        </div>
+
+        <div>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Durability</h4>
+            <p class="text-gray-800 dark:text-gray-200 mb-2">
+                Once committed, changes persist permanently even if system crashes. Written to non-volatile storage
+                (disk).
+            </p>
+            <div class="bg-gray-900 dark:bg-gray-950 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+                -- After COMMIT, data is guaranteed to be saved
+                COMMIT;
+
+                -- Even if server crashes immediately after,
+                -- the transaction is recoverable from write-ahead log (WAL)
+            </div>
+            <p class="mt-2 text-gray-800 dark:text-gray-200">
+                <b>Example:</b> Confirmed order persists even if database server crashes.
+            </p>
+        </div>
+
+        <div class="bg-yellow-50 dark:bg-yellow-900/20 p-4 rounded-md mt-4">
+            <p class="text-gray-900 dark:text-gray-100"><b>Trade-off:</b> ACID guarantees come with performance costs.
+                NoSQL databases often relax these guarantees for better scalability and performance (BASE model
+                instead).</p>
+        </div>
+    </div>
+
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">5. CAP Theorem</h2>
+
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
+            The CAP theorem (also called Brewer's theorem) states that a distributed database system can only guarantee
+            two out of three properties simultaneously. This is a fundamental constraint in distributed systems design.
+        </p>
+
+        <div class="mb-4">
+            <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Consistency (C)</h3>
+            <p class="text-gray-800 dark:text-gray-200">
+                All nodes see the same data at the same time. Every read receives the most recent write or an error.
+                Strong consistency means all replicas are synchronized.
+            </p>
+            <div
+                class="bg-gray-900 dark:bg-gray-950 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mt-2">
+                Write to Node A: user.balance = 100
+                Read from Node B: user.balance = 100 ✓ (consistent)
+                Read from Node C: user.balance = 100 ✓ (consistent)
             </div>
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">Consistency</h4>
-            <p>Database remains in a valid state before and after transaction. All constraints are maintained.</p>
+            <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Availability (A)</h3>
+            <p class="text-gray-800 dark:text-gray-200">
+                Every request receives a response (success or failure), without guarantee that it contains the most
+                recent write.
+                System remains operational even if some nodes fail.
+            </p>
+            <div
+                class="bg-gray-900 dark:bg-gray-950 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mt-2">
+                Node A is down
+                Request to Node B: Returns response ✓ (available)
+                Request to Node C: Returns response ✓ (available)
+            </div>
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">Isolation</h4>
-            <p>Concurrent transactions don't interfere with each other. Each transaction executes as if it's the only one.</p>
+            <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Partition Tolerance (P)</h3>
+            <p class="text-gray-800 dark:text-gray-200">
+                System continues operating despite network failures or message loss between nodes.
+                The system can survive network partitions that prevent nodes from communicating.
+            </p>
+            <div
+                class="bg-gray-900 dark:bg-gray-950 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mt-2">
+                Network partition: Node A ↔ Node B (connected)
+                Node A ✗ Node C (disconnected)
+                System continues operating despite partition ✓
+            </div>
         </div>
 
-        <div>
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">Durability</h4>
-            <p>Once committed, changes persist even if system fails. Written to permanent storage.</p>
+        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md mb-4">
+            <h4 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">CAP Trade-offs</h4>
+            <div class="space-y-3">
+                <div>
+                    <p class="font-semibold text-gray-900 dark:text-gray-100">CP (Consistency + Partition Tolerance)</p>
+                    <p class="text-gray-800 dark:text-gray-200">Sacrifice availability during partitions. System may
+                        reject requests to maintain consistency.</p>
+                    <p class="text-gray-800 dark:text-gray-200"><b>Examples:</b> MongoDB, HBase, Redis, ZooKeeper</p>
+                    <p class="text-gray-800 dark:text-gray-200"><b>Use case:</b> Banking, financial transactions</p>
+                </div>
+                <div>
+                    <p class="font-semibold text-gray-900 dark:text-gray-100">AP (Availability + Partition Tolerance)
+                    </p>
+                    <p class="text-gray-800 dark:text-gray-200">Sacrifice consistency during partitions. System accepts
+                        requests, resolves conflicts later.</p>
+                    <p class="text-gray-800 dark:text-gray-200"><b>Examples:</b> Cassandra, DynamoDB, CouchDB, Riak</p>
+                    <p class="text-gray-800 dark:text-gray-200"><b>Use case:</b> Social media, shopping carts, analytics
+                    </p>
+                </div>
+                <div>
+                    <p class="font-semibold text-gray-900 dark:text-gray-100">CA (Consistency + Availability)</p>
+                    <p class="text-gray-800 dark:text-gray-200">Sacrifice partition tolerance. Only works in single-node
+                        or tightly-coupled systems.</p>
+                    <p class="text-gray-800 dark:text-gray-200"><b>Examples:</b> Traditional RDBMS (single server), LDAP
+                    </p>
+                    <p class="text-gray-800 dark:text-gray-200"><b>Note:</b> Not practical for distributed systems</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-yellow-50 dark:bg-yellow-900/20 p-4 rounded-md">
+            <p class="text-gray-900 dark:text-gray-100 mb-2">
+                <b>Important:</b> In distributed systems, network partitions are inevitable, so partition tolerance is
+                required.
+                The real choice is between consistency and availability during network partitions.
+            </p>
+            <div
+                class="bg-gray-900 dark:bg-gray-950 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mt-2">
+                When network partition occurs:
+
+                CP System:
+                - Reject writes to maintain consistency
+                - Return errors until partition heals
+                - Example: "Service temporarily unavailable"
+
+                AP System:
+                - Accept writes on both sides of partition
+                - Resolve conflicts later (eventual consistency)
+                - Example: "Update saved, syncing..."
+            </div>
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">5. CAP Theorem (Basic Understanding)</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">6. Replication & Sharding</h2>
 
-        <p class="mb-4">
-            The CAP theorem states that a distributed database can only guarantee two of the following three properties:
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Replication</h3>
+        <p class="mb-2 text-gray-800 dark:text-gray-200">
+            Copying data across multiple servers for redundancy and read scalability.
         </p>
-
-        <div class="mb-4">
-            <h3 class="text-xl font-semibold text-gray-800 mb-2">Consistency (C)</h3>
-            <p>All nodes see the same data at the same time. Every read receives the most recent write.</p>
-        </div>
-
-        <div class="mb-4">
-            <h3 class="text-xl font-semibold text-gray-800 mb-2">Availability (A)</h3>
-            <p>Every request receives a response (success or failure). System remains operational even if nodes fail.</p>
-        </div>
-
-        <div class="mb-4">
-            <h3 class="text-xl font-semibold text-gray-800 mb-2">Partition Tolerance (P)</h3>
-            <p>System continues operating despite network failures or message loss between nodes.</p>
-        </div>
-
-        <div class="bg-blue-50 p-4 rounded-md mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">Common Choices</h4>
-            <ul class="list-disc ml-6 space-y-2">
-                <li><b>CP (Consistency + Partition Tolerance):</b> MongoDB, HBase, Redis</li>
-                <li><b>AP (Availability + Partition Tolerance):</b> Cassandra, DynamoDB, CouchDB</li>
-                <li><b>CA (Consistency + Availability):</b> Traditional RDBMS in single-node setup</li>
-            </ul>
-        </div>
-
-        <p class="mb-4">
-            <b>Note:</b> In distributed systems, partition tolerance is usually required, so the real choice is between 
-            consistency and availability during network partitions.
-        </p>
-
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
-When network partition occurs:
-    CP System: Reject requests to maintain consistency
-    AP System: Accept requests, resolve conflicts later
-        </div>
-    </div>
-
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">SQL vs NoSQL: When to Use Each</h2>
-
-        <div class="mb-4">
-            <h3 class="text-xl font-semibold text-gray-800 mb-2">Use SQL When:</h3>
-            <ul class="list-disc ml-6 space-y-2">
-                <li>Data has clear relationships and structure</li>
-                <li>ACID transactions are critical</li>
-                <li>Complex queries with JOINs are needed</li>
-                <li>Data integrity is paramount (banking, finance)</li>
-            </ul>
-        </div>
-
-        <div>
-            <h3 class="text-xl font-semibold text-gray-800 mb-2">Use NoSQL When:</h3>
-            <ul class="list-disc ml-6 space-y-2">
-                <li>Schema is flexible or frequently changing</li>
-                <li>Horizontal scaling is required</li>
-                <li>High throughput and low latency needed</li>
-                <li>Working with unstructured data (logs, JSON)</li>
-                <li>Eventual consistency is acceptable</li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Key Interview Takeaways</h2>
-
-        <ul class="list-disc ml-6 space-y-2">
-            <li>SQL databases provide ACID guarantees and structured schemas</li>
-            <li>NoSQL databases offer flexibility and horizontal scalability</li>
-            <li>Indexes dramatically improve read performance but slow down writes</li>
-            <li>ACID ensures data integrity in transactional systems</li>
-            <li>CAP theorem explains trade-offs in distributed databases</li>
-            <li>Choose database based on consistency requirements, scale, and query patterns</li>
-            <li>Most large systems use a combination of SQL and NoSQL (polyglot persistence)</li>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
+            <li><b>Master-Slave:</b> One master handles writes, slaves handle reads</li>
+            <li><b>Master-Master:</b> Multiple masters can accept writes (conflict resolution needed)</li>
+            <li><b>Benefits:</b> High availability, read scalability, disaster recovery</li>
+            <li><b>Challenge:</b> Replication lag, consistency issues</li>
         </ul>
+
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Sharding (Horizontal Partitioning)</h3>
+        <p class="mb-2 text-gray-800 dark:text-gray-200">
+            Splitting data across multiple databases based on a shard key.
+        </p>
+        <div class="bg-gray-900 dark:bg-gray-950 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+            Shard 1: Users with ID 1-1000
+            Shard 2: Users with ID 1001-2000
+            Shard 3: Users with ID 2001-3000
+
+            // Hash-based sharding
+            shard = hash(user_id) % num_shards
+        </div>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
+            <li><b>Benefits:</b> Horizontal scalability, improved performance</li>
+            <li><b>Challenges:</b> Complex queries across shards, rebalancing, hotspots</li>
+            <li><b>Strategies:</b> Range-based, hash-based, geographic</li>
+        </ul>
+    </div>
+
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">SQL vs NoSQL: Decision Framework</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-green-50 dark:bg-green-900/20 p-4 rounded-md">
+                <h3 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-2">Use SQL When:</h3>
+                <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
+                    <li>Data has clear relationships and structure</li>
+                    <li>ACID transactions are critical</li>
+                    <li>Complex queries with JOINs are needed</li>
+                    <li>Data integrity is paramount</li>
+                    <li>Schema is stable and well-defined</li>
+                    <li>Need strong consistency guarantees</li>
+                </ul>
+                <p class="mt-3 text-gray-800 dark:text-gray-200"><b>Examples:</b> Banking, e-commerce orders, ERP
+                    systems</p>
+            </div>
+
+            <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md">
+                <h3 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-2">Use NoSQL When:</h3>
+                <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
+                    <li>Schema is flexible or frequently changing</li>
+                    <li>Horizontal scaling is required</li>
+                    <li>High throughput and low latency needed</li>
+                    <li>Working with unstructured data</li>
+                    <li>Eventual consistency is acceptable</li>
+                    <li>Need to handle massive scale</li>
+                </ul>
+                <p class="mt-3 text-gray-800 dark:text-gray-200"><b>Examples:</b> Social media, IoT, real-time
+                    analytics, content management</p>
+            </div>
+        </div>
+
+        <div class="bg-purple-50 dark:bg-purple-900/20 p-4 rounded-md mt-4">
+            <p class="text-gray-900 dark:text-gray-100">
+                <b>Polyglot Persistence:</b> Most large-scale systems use multiple database types.
+                For example, SQL for transactions, Redis for caching, MongoDB for user profiles,
+                and Cassandra for time-series data. Choose the right tool for each job.
+            </p>
+        </div>
+    </div>
+
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Key Interview Takeaways</h2>
+
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
+            <li>SQL databases provide ACID guarantees and structured schemas with strong consistency</li>
+            <li>NoSQL databases offer flexibility, horizontal scalability, and eventual consistency</li>
+            <li>Indexes dramatically improve read performance (O(log n) vs O(n)) but slow down writes</li>
+            <li>ACID ensures data integrity: Atomicity, Consistency, Isolation, Durability</li>
+            <li>CAP theorem: In distributed systems, choose 2 of 3 (Consistency, Availability, Partition Tolerance)</li>
+            <li>Replication provides redundancy and read scalability; sharding enables horizontal scaling</li>
+            <li>Choose database based on consistency requirements, scale, query patterns, and data structure</li>
+            <li>Polyglot persistence: Use multiple database types for different parts of your system</li>
+            <li>Consider trade-offs: consistency vs availability, read vs write performance, complexity vs scalability
+            </li>
+        </ul>
+    </div>
+
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">For More Details</h2>
+
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
+            Watch this comprehensive video for a deeper understanding of databases in system design:
+        </p>
+
+        <div class="flex justify-center">
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/W2Z7fbCLSTw?si=dQw4w9WgXcQ"
+                title="YouTube video player" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen class="rounded-lg shadow-md"></iframe>
+        </div>
     </div>
 
 </body>
