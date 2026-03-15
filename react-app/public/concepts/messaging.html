@@ -1,23 +1,23 @@
-<body class="bg-gray-50 text-gray-800 p-8 max-w-5xl mx-auto">
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 p-8 max-w-5xl mx-auto">
 
-    <h1 class="text-4xl font-bold text-gray-900 mb-8">Messaging Systems</h1>
+    <h1 class="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-8">Messaging Systems</h1>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">1. Message Queues</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">1. Message Queues</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             A message queue is a form of asynchronous communication where messages are stored in a queue 
             until they can be processed. Producers send messages, consumers receive and process them.
         </p>
 
-        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md font-mono text-sm whitespace-pre mb-4 border border-blue-200 dark:border-blue-800">
 Producer 1 ──┐
 Producer 2 ──┼──→ [Message Queue] ──→ Consumer 1
 Producer 3 ──┘                    └──→ Consumer 2
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">How It Works</h3>
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">How It Works</h3>
+        <div class="code-block">
 // Producer sends message
 await queue.send('order-processing', {
     orderId: 123,
@@ -32,8 +32,8 @@ queue.consume('order-processing', async (message) => {
 });
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Benefits</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Benefits</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li><b>Decoupling:</b> Producers and consumers are independent</li>
             <li><b>Asynchronous:</b> Producer doesn't wait for processing</li>
             <li><b>Load Leveling:</b> Absorbs traffic spikes</li>
@@ -41,8 +41,8 @@ queue.consume('order-processing', async (message) => {
             <li><b>Scalability:</b> Add more consumers to process faster</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Use Cases</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Use Cases</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li>Order processing</li>
             <li>Email/SMS notifications</li>
             <li>Background job processing</li>
@@ -50,8 +50,8 @@ queue.consume('order-processing', async (message) => {
             <li>Data pipeline tasks</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Popular Message Queues</h3>
-        <ul class="list-disc ml-6 space-y-2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Popular Message Queues</h3>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li><b>RabbitMQ</b> - Feature-rich, AMQP protocol</li>
             <li><b>Amazon SQS</b> - Fully managed, AWS</li>
             <li><b>Azure Queue Storage</b> - Microsoft Azure</li>
@@ -59,15 +59,15 @@ queue.consume('order-processing', async (message) => {
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">2. Pub/Sub (Publish-Subscribe)</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">2. Pub/Sub (Publish-Subscribe)</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             In pub/sub, publishers send messages to topics, and multiple subscribers receive copies of messages 
             they're interested in. One message can be delivered to many subscribers.
         </p>
 
-        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md font-mono text-sm whitespace-pre mb-4 border border-blue-200 dark:border-blue-800">
 Publisher ──→ [Topic: order-created]
                     ├──→ Email Service
                     ├──→ Analytics Service
@@ -75,13 +75,13 @@ Publisher ──→ [Topic: order-created]
                     └──→ Notification Service
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Key Differences from Queues</h3>
-        <div class="bg-gray-50 p-4 rounded-md mb-4">
-            <p class="mb-2"><b>Message Queue:</b> One message → One consumer</p>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Key Differences from Queues</h3>
+        <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-md mb-4 border border-gray-200 dark:border-gray-700">
+            <p class="mb-2 text-gray-800 dark:text-gray-200"><b>Message Queue:</b> One message → One consumer</p>
             <p><b>Pub/Sub:</b> One message → Many subscribers</p>
         </div>
 
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <div class="code-block">
 // Publisher
 await pubsub.publish('order-created', {
     orderId: 123,
@@ -100,8 +100,8 @@ pubsub.subscribe('order-created', (message) => {
 });
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Use Cases</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Use Cases</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li>Real-time notifications</li>
             <li>Event broadcasting to multiple services</li>
             <li>Live updates (sports scores, stock prices)</li>
@@ -109,8 +109,8 @@ pubsub.subscribe('order-created', (message) => {
             <li>Microservices communication</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Popular Pub/Sub Systems</h3>
-        <ul class="list-disc ml-6 space-y-2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Popular Pub/Sub Systems</h3>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li><b>Google Cloud Pub/Sub</b> - Fully managed, GCP</li>
             <li><b>Amazon SNS</b> - AWS notification service</li>
             <li><b>Redis Pub/Sub</b> - Lightweight messaging</li>
@@ -118,15 +118,15 @@ pubsub.subscribe('order-created', (message) => {
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">3. Event-Driven Architecture</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">3. Event-Driven Architecture</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Architecture where services communicate through events. When something happens (event), 
             interested services react to it. Promotes loose coupling and scalability.
         </p>
 
-        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md font-mono text-sm whitespace-pre mb-4 border border-blue-200 dark:border-blue-800">
 User Places Order
        ↓
 [Order Service] ──→ Event: "OrderCreated"
@@ -137,15 +137,15 @@ User Places Order
      Service       Service       Service
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Core Concepts</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Core Concepts</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li><b>Event:</b> Something that happened (past tense)</li>
             <li><b>Event Producer:</b> Service that publishes events</li>
             <li><b>Event Consumer:</b> Service that reacts to events</li>
             <li><b>Event Bus:</b> Infrastructure for routing events</li>
         </ul>
 
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <div class="code-block">
 // Event structure
 {
     "eventType": "OrderCreated",
@@ -160,8 +160,8 @@ User Places Order
 }
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Benefits</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Benefits</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li>Services are loosely coupled</li>
             <li>Easy to add new features (new event listeners)</li>
             <li>Scalable and resilient</li>
@@ -169,8 +169,8 @@ User Places Order
             <li>Better fault isolation</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Challenges</h3>
-        <ul class="list-disc ml-6 space-y-2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Challenges</h3>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li>Harder to debug (distributed flow)</li>
             <li>Eventual consistency</li>
             <li>Event ordering can be complex</li>
@@ -178,16 +178,16 @@ User Places Order
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">4. Message Brokers</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">4. Message Brokers</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             A message broker is middleware that translates messages between different protocols and 
             routes them to appropriate destinations. It acts as an intermediary between services.
         </p>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">What Message Brokers Provide</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">What Message Brokers Provide</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li>Message routing and filtering</li>
             <li>Message persistence and durability</li>
             <li>Delivery guarantees</li>
@@ -195,27 +195,27 @@ User Places Order
             <li>Load balancing across consumers</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Delivery Guarantees</h3>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Delivery Guarantees</h3>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">At-Most-Once</h4>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">At-Most-Once</h4>
             <p>Message delivered zero or one time. May be lost, never duplicated.</p>
             <p class="text-sm text-gray-600">Use case: Metrics, logs where data loss is acceptable</p>
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">At-Least-Once</h4>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">At-Least-Once</h4>
             <p>Message delivered one or more times. May be duplicated, never lost.</p>
             <p class="text-sm text-gray-600">Use case: Most common, requires idempotent consumers</p>
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">Exactly-Once</h4>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Exactly-Once</h4>
             <p>Message delivered exactly one time. No loss, no duplication.</p>
             <p class="text-sm text-gray-600">Use case: Financial transactions, critical operations</p>
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Popular Message Brokers</h3>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Popular Message Brokers</h3>
 
         <div class="mb-3">
             <p class="font-semibold">RabbitMQ</p>
@@ -254,8 +254,8 @@ User Places Order
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Queue vs Pub/Sub Comparison</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Queue vs Pub/Sub Comparison</h2>
 
         <div class="bg-gray-50 p-4 rounded-md">
             <table class="w-full text-sm">
@@ -292,11 +292,11 @@ User Places Order
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Message Patterns in Practice</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Message Patterns in Practice</h2>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Scenario: E-commerce Order</h3>
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Scenario: E-commerce Order</h3>
+        <div class="code-block">
 // 1. Order Service publishes event
 await eventBus.publish('OrderCreated', orderData);
 
@@ -319,10 +319,10 @@ eventBus.on('InventoryReserved', async (inventory) => {
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Key Interview Takeaways</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Key Interview Takeaways</h2>
 
-        <ul class="list-disc ml-6 space-y-2">
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li>Message queues enable asynchronous, decoupled communication</li>
             <li>Queues distribute work, pub/sub broadcasts events</li>
             <li>Event-driven architecture promotes scalability and loose coupling</li>

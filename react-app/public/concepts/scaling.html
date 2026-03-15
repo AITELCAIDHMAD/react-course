@@ -1,16 +1,16 @@
-<body class="bg-gray-50 text-gray-800 p-8 max-w-5xl mx-auto">
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 p-8 max-w-5xl mx-auto">
 
-    <h1 class="text-4xl font-bold text-gray-900 mb-8">Advanced Scaling Techniques</h1>
+    <h1 class="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-8">Advanced Scaling Techniques</h1>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">1. Global Load Balancing</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">1. Global Load Balancing</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Global load balancing distributes traffic across multiple geographic regions, routing users 
             to the closest or best-performing datacenter.
         </p>
 
-        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md font-mono text-sm whitespace-pre mb-4 border border-blue-200 dark:border-blue-800">
                     [DNS / Global LB]
                 /         |          \
                ↓          ↓           ↓
@@ -18,10 +18,10 @@
         [DC + Servers] [DC + Servers] [DC + Servers]
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Routing Strategies</h3>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Routing Strategies</h3>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">Geographic Routing</h4>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Geographic Routing</h4>
             <p>Route users to nearest datacenter based on location</p>
             <ul class="list-disc ml-6 space-y-1 text-sm">
                 <li>Lowest latency for users</li>
@@ -30,14 +30,14 @@
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">Latency-Based Routing</h4>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Latency-Based Routing</h4>
             <p>Route to datacenter with lowest latency (measured, not geographic)</p>
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">Weighted Routing</h4>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Weighted Routing</h4>
             <p>Distribute traffic percentage across regions</p>
-            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+            <div class="code-block">
 US-East: 50% of traffic
 EU-West: 30% of traffic
 Asia: 20% of traffic
@@ -45,35 +45,35 @@ Asia: 20% of traffic
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">Health-Based Routing</h4>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Health-Based Routing</h4>
             <p>Fail over to healthy regions if one goes down</p>
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Implementation</h3>
-        <ul class="list-disc ml-6 space-y-2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Implementation</h3>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li><b>DNS-based:</b> AWS Route 53, Cloudflare, Google Cloud DNS</li>
             <li><b>Anycast:</b> Single IP routes to nearest location</li>
             <li><b>Load Balancer:</b> F5, Citrix, cloud load balancers</li>
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">2. CDN (Content Delivery Network)</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">2. CDN (Content Delivery Network)</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             A CDN is a geographically distributed network of servers that cache content close to users, 
             reducing latency and bandwidth costs.
         </p>
 
-        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md font-mono text-sm whitespace-pre mb-4 border border-blue-200 dark:border-blue-800">
 User (San Francisco) → CDN Edge (San Francisco) → Origin Server (New York)
                               ↓
                         Cached Response
                         (50ms vs 200ms)
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">How CDN Works</h3>
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">How CDN Works</h3>
+        <div class="code-block">
 1. User requests https://example.com/image.jpg
 2. DNS resolves to nearest CDN edge server
 3. Edge server checks cache
@@ -84,16 +84,16 @@ User (San Francisco) → CDN Edge (San Francisco) → Origin Server (New York)
    - Return to user
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">What to Cache</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">What to Cache</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li><b>Static assets:</b> Images, CSS, JavaScript, fonts</li>
             <li><b>Videos:</b> Streaming content</li>
             <li><b>Documents:</b> PDFs, downloads</li>
             <li><b>API responses:</b> Public, infrequently changing data</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">CDN Features</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">CDN Features</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li><b>Edge caching:</b> Store content at edge locations</li>
             <li><b>DDoS protection:</b> Absorb malicious traffic</li>
             <li><b>SSL/TLS:</b> Terminate HTTPS at edge</li>
@@ -101,8 +101,8 @@ User (San Francisco) → CDN Edge (San Francisco) → Origin Server (New York)
             <li><b>Image optimization:</b> Resize, format conversion</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Popular CDN Providers</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Popular CDN Providers</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li><b>Cloudflare:</b> Global network, free tier</li>
             <li><b>AWS CloudFront:</b> Integrated with AWS</li>
             <li><b>Akamai:</b> Enterprise-grade, largest network</li>
@@ -110,8 +110,8 @@ User (San Francisco) → CDN Edge (San Francisco) → Origin Server (New York)
             <li><b>Google Cloud CDN:</b> Integrated with GCP</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Cache Control Headers</h3>
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Cache Control Headers</h3>
+        <div class="code-block">
 // Cache for 1 year (immutable assets)
 Cache-Control: public, max-age=31536000, immutable
 
@@ -123,21 +123,21 @@ Cache-Control: public, max-age=300
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">3. Edge Computing</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">3. Edge Computing</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Edge computing brings computation and data storage closer to users by running code at 
             CDN edge locations, reducing latency dramatically.
         </p>
 
-        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md font-mono text-sm whitespace-pre mb-4 border border-blue-200 dark:border-blue-800">
 Traditional:  User → CDN (static) → Origin Server (processing)
 Edge:         User → Edge Server (static + processing)
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Use Cases</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Use Cases</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li><b>Auth at edge:</b> Verify JWT without hitting origin</li>
             <li><b>A/B testing:</b> Route to variants at edge</li>
             <li><b>Geo-blocking:</b> Block/allow based on location</li>
@@ -146,7 +146,7 @@ Edge:         User → Edge Server (static + processing)
             <li><b>API composition:</b> Combine multiple APIs at edge</li>
         </ul>
 
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <div class="code-block">
 // Cloudflare Workers example
 addEventListener('fetch', event => {
     event.respondWith(handleRequest(event.request));
@@ -170,8 +170,8 @@ async function handleRequest(request) {
 }
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Edge Computing Platforms</h3>
-        <ul class="list-disc ml-6 space-y-2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Edge Computing Platforms</h3>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li><b>Cloudflare Workers:</b> V8 isolates, 200+ locations</li>
             <li><b>AWS Lambda@Edge:</b> Run with CloudFront</li>
             <li><b>Fastly Compute@Edge:</b> WebAssembly at edge</li>
@@ -179,19 +179,19 @@ async function handleRequest(request) {
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">4. Geo-Replication</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">4. Geo-Replication</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Geo-replication maintains copies of data in multiple geographic locations for low latency 
             reads and disaster recovery.
         </p>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Replication Patterns</h3>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Replication Patterns</h3>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">Active-Passive</h4>
-            <p class="mb-2">One active region, others standby for failover</p>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Active-Passive</h4>
+            <p class="mb-2 text-gray-800 dark:text-gray-200">One active region, others standby for failover</p>
             <ul class="list-disc ml-6 space-y-1 text-sm">
                 <li>Simple to manage</li>
                 <li>Passive regions unused normally</li>
@@ -200,8 +200,8 @@ async function handleRequest(request) {
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">Active-Active</h4>
-            <p class="mb-2">All regions accept reads and writes</p>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Active-Active</h4>
+            <p class="mb-2 text-gray-800 dark:text-gray-200">All regions accept reads and writes</p>
             <ul class="list-disc ml-6 space-y-1 text-sm">
                 <li>Best user experience globally</li>
                 <li>Complex conflict resolution</li>
@@ -210,37 +210,37 @@ async function handleRequest(request) {
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">Read Replicas</h4>
-            <p class="mb-2">Writes to primary, reads from replicas</p>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Read Replicas</h4>
+            <p class="mb-2 text-gray-800 dark:text-gray-200">Writes to primary, reads from replicas</p>
             <ul class="list-disc ml-6 space-y-1 text-sm">
                 <li>Scales read traffic globally</li>
                 <li>Eventual consistency for reads</li>
             </ul>
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Data Residency</h3>
-        <p class="mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Data Residency</h3>
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Legal requirement to store data in specific geographic regions (GDPR, data sovereignty).
             Geo-replication helps comply with these regulations.
         </p>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Disaster Recovery Metrics</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Disaster Recovery Metrics</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li><b>RTO (Recovery Time Objective):</b> How quickly to recover</li>
             <li><b>RPO (Recovery Point Objective):</b> How much data loss acceptable</li>
         </ul>
 
-        <div class="bg-blue-50 p-4 rounded-md mb-4">
-            <p class="mb-2"><b>Example:</b></p>
-            <p class="mb-2">RTO = 1 hour (must be back online within 1 hour)</p>
+        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md mb-4 border border-blue-200 dark:border-blue-800">
+            <p class="mb-2 text-gray-800 dark:text-gray-200"><b>Example:</b></p>
+            <p class="mb-2 text-gray-800 dark:text-gray-200">RTO = 1 hour (must be back online within 1 hour)</p>
             <p>RPO = 5 minutes (can lose up to 5 minutes of data)</p>
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Combining Scaling Techniques</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Combining Scaling Techniques</h2>
 
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+        <div class="code-block">
 // Real-world global architecture
 
 1. DNS Global Load Balancer
@@ -268,10 +268,10 @@ Result: Global, scalable, low-latency system
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Cost Optimization</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Cost Optimization</h2>
 
-        <ul class="list-disc ml-6 space-y-2">
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li>Use CDN to reduce bandwidth costs (offload from origin)</li>
             <li>Cache aggressively for static content</li>
             <li>Regional autoscaling based on time zones</li>
@@ -282,10 +282,10 @@ Result: Global, scalable, low-latency system
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Key Interview Takeaways</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Key Interview Takeaways</h2>
 
-        <ul class="list-disc ml-6 space-y-2">
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li>Global load balancing routes users to nearest or best-performing region</li>
             <li>CDN dramatically reduces latency for static assets</li>
             <li>Edge computing brings processing closer to users</li>

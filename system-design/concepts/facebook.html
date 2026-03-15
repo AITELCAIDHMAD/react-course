@@ -1,20 +1,20 @@
-<body class="bg-gray-50 text-gray-800 p-8 max-w-5xl mx-auto">
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 p-8 max-w-5xl mx-auto">
 
-    <h1 class="text-4xl font-bold text-gray-900 mb-8">Design: News Feed (Facebook)</h1>
+    <h1 class="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-8">Design: News Feed (Facebook)</h1>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Problem Statement</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Problem Statement</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Design a news feed system like Facebook's that shows personalized posts from friends, pages, 
             and groups. The system must handle billions of users and posts while providing real-time updates.
         </p>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Requirements</h3>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Requirements</h3>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">Functional Requirements</h4>
-            <ul class="list-disc ml-6 space-y-1">
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Functional Requirements</h4>
+            <ul class="list-disc ml-6 space-y-1 text-gray-800 dark:text-gray-200">
                 <li>Users can create posts (text, images, videos)</li>
                 <li>Users see feed of posts from friends/followed pages</li>
                 <li>Posts ranked by relevance (not just chronological)</li>
@@ -24,8 +24,8 @@
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">Non-Functional Requirements</h4>
-            <ul class="list-disc ml-6 space-y-1">
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Non-Functional Requirements</h4>
+            <ul class="list-disc ml-6 space-y-1 text-gray-800 dark:text-gray-200">
                 <li>3 billion users</li>
                 <li>Feed loads in < 1 second</li>
                 <li>High availability (99.99%)</li>
@@ -35,10 +35,10 @@
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Capacity Estimation</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Capacity Estimation</h2>
 
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <div class="code-block">
 // Users and Activity
 Total users: 3 billion
 DAU (Daily Active Users): 2 billion
@@ -64,10 +64,10 @@ Bandwidth: 500K * 20KB = 10 GB/sec
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">High-Level Design</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">High-Level Design</h2>
 
-        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md font-mono text-sm whitespace-pre mb-4 border border-blue-200 dark:border-blue-800">
                     [Load Balancer]
                           |
         +-----------------+-----------------+
@@ -83,8 +83,8 @@ Bandwidth: 500K * 20KB = 10 GB/sec
     [User DB] [Post DB] [Graph DB] [Cache] [Message Queue]
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Key Components</h3>
-        <ul class="list-disc ml-6 space-y-2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Key Components</h3>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li><b>Post Service:</b> Create, store, retrieve posts</li>
             <li><b>Timeline Service:</b> Generate personalized feeds</li>
             <li><b>Graph Service:</b> Manage friend relationships</li>
@@ -93,11 +93,11 @@ Bandwidth: 500K * 20KB = 10 GB/sec
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Detailed Design</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Detailed Design</h2>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">1. Post Creation Flow</h3>
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">1. Post Creation Flow</h3>
+        <div class="code-block">
 // User creates post
 POST /api/posts
 {
@@ -121,26 +121,26 @@ POST /api/posts
 4. Send real-time notification (if online)
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">2. Feed Generation</h3>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">2. Feed Generation</h3>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">Fanout Approaches</h4>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Fanout Approaches</h4>
             
-            <p class="mb-2"><b>Fanout on Write (Push):</b></p>
+            <p class="mb-2 text-gray-800 dark:text-gray-200"><b>Fanout on Write (Push):</b></p>
             <ul class="list-disc ml-6 space-y-1 text-sm mb-3">
                 <li>When post created, immediately push to all followers' timelines</li>
                 <li>Pros: Fast reads (pre-computed)</li>
                 <li>Cons: Slow writes for users with many followers (celebrities)</li>
             </ul>
 
-            <p class="mb-2"><b>Fanout on Read (Pull):</b></p>
+            <p class="mb-2 text-gray-800 dark:text-gray-200"><b>Fanout on Read (Pull):</b></p>
             <ul class="list-disc ml-6 space-y-1 text-sm mb-3">
                 <li>When user opens feed, fetch posts from all friends</li>
                 <li>Pros: Fast writes</li>
                 <li>Cons: Slow reads (must aggregate from many sources)</li>
             </ul>
 
-            <p class="mb-2"><b>Hybrid Approach (Facebook's solution):</b></p>
+            <p class="mb-2 text-gray-800 dark:text-gray-200"><b>Hybrid Approach (Facebook's solution):</b></p>
             <ul class="list-disc ml-6 space-y-1 text-sm">
                 <li>Fanout on write for normal users (< 1M followers)</li>
                 <li>Fanout on read for celebrities (> 1M followers)</li>
@@ -148,7 +148,7 @@ POST /api/posts
             </ul>
         </div>
 
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <div class="code-block">
 // Feed generation
 GET /api/feed?userId=123
 
@@ -165,8 +165,8 @@ GET /api/feed?userId=123
    e. Return to user
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">3. Ranking Algorithm</h3>
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">3. Ranking Algorithm</h3>
+        <div class="code-block">
 // Ranking factors
 score = 
     w1 * recency +           // Newer posts ranked higher
@@ -180,8 +180,8 @@ score =
 // Return top N posts sorted by score
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">4. Real-Time Updates</h3>
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">4. Real-Time Updates</h3>
+        <div class="code-block">
 // WebSocket connection for real-time updates
 const socket = new WebSocket('wss://feed.facebook.com');
 
@@ -209,10 +209,10 @@ eventBus.subscribe('post_created', (post) => {
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Database Design</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Database Design</h2>
 
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <div class="code-block">
 // Users Table (MySQL)
 CREATE TABLE users (
     user_id BIGINT PRIMARY KEY,
@@ -250,36 +250,36 @@ CREATE TABLE post_likes (
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Optimizations</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Optimizations</h2>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">1. Caching Strategy</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">1. Caching Strategy</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li><b>Feed Cache:</b> Cache entire feed (5 min TTL)</li>
             <li><b>Post Cache:</b> Cache individual posts (1 hour TTL)</li>
             <li><b>User Cache:</b> Cache user profiles (1 hour TTL)</li>
             <li><b>CDN:</b> Cache media files globally</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">2. Sharding</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">2. Sharding</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li>Shard posts by user_id</li>
             <li>Shard timelines by user_id</li>
             <li>Each shard handles subset of users</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">3. Load Balancing</h3>
-        <ul class="list-disc ml-6 space-y-2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">3. Load Balancing</h3>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li>Geographic load balancing (route to nearest datacenter)</li>
             <li>Service-level load balancing</li>
             <li>Consistent hashing for cache distribution</li>
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Key Interview Takeaways</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Key Interview Takeaways</h2>
 
-        <ul class="list-disc ml-6 space-y-2">
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li>Use hybrid fanout: push for normal users, pull for celebrities</li>
             <li>Cache aggressively at multiple levels (feed, posts, profiles)</li>
             <li>Ranking algorithm balances recency, engagement, and relationships</li>

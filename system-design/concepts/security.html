@@ -1,21 +1,21 @@
-<body class="bg-gray-50 text-gray-800 p-8 max-w-5xl mx-auto">
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 p-8 max-w-5xl mx-auto">
 
-    <h1 class="text-4xl font-bold text-gray-900 mb-8">Security in System Design</h1>
+    <h1 class="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-8">Security in System Design</h1>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">1. Authentication</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">1. Authentication</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Authentication verifies <b>"Who are you?"</b> - confirming the identity of a user or service. 
             It's the first line of defense in securing systems.
         </p>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Authentication Methods</h3>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Authentication Methods</h3>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">1. Username/Password</h4>
-            <p class="mb-2">Traditional method - user provides credentials</p>
-            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">1. Username/Password</h4>
+            <p class="mb-2 text-gray-800 dark:text-gray-200">Traditional method - user provides credentials</p>
+            <div class="code-block">
 // Never store plain passwords!
 const hashedPassword = await bcrypt.hash(password, 10);
 await db.users.create({ email, password: hashedPassword });
@@ -27,8 +27,8 @@ const valid = await bcrypt.compare(password, user.password);
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">2. Multi-Factor Authentication (MFA)</h4>
-            <p class="mb-2">Requires two or more verification methods</p>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">2. Multi-Factor Authentication (MFA)</h4>
+            <p class="mb-2 text-gray-800 dark:text-gray-200">Requires two or more verification methods</p>
             <ul class="list-disc ml-6 space-y-1 text-sm">
                 <li>Something you know (password)</li>
                 <li>Something you have (phone, token)</li>
@@ -37,17 +37,17 @@ const valid = await bcrypt.compare(password, user.password);
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">3. Biometric Authentication</h4>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">3. Biometric Authentication</h4>
             <p>Fingerprint, face recognition, iris scan</p>
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">4. Certificate-Based</h4>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">4. Certificate-Based</h4>
             <p>Digital certificates for service-to-service authentication</p>
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Session Management</h3>
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Session Management</h3>
+        <div class="code-block">
 // After successful login
 const session = {
     userId: user.id,
@@ -68,8 +68,8 @@ res.cookie('sessionId', sessionId, {
 });
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Best Practices</h3>
-        <ul class="list-disc ml-6 space-y-2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Best Practices</h3>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li>Hash passwords with bcrypt, argon2, or scrypt</li>
             <li>Implement rate limiting on login attempts</li>
             <li>Use HTTPS to encrypt credentials in transit</li>
@@ -78,20 +78,20 @@ res.cookie('sessionId', sessionId, {
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">2. Authorization</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">2. Authorization</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Authorization determines <b>"What can you do?"</b> - controlling access to resources 
             after authentication. It enforces permissions and access control.
         </p>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Access Control Models</h3>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Access Control Models</h3>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">1. Role-Based Access Control (RBAC)</h4>
-            <p class="mb-2">Permissions assigned to roles, users assigned to roles</p>
-            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">1. Role-Based Access Control (RBAC)</h4>
+            <p class="mb-2 text-gray-800 dark:text-gray-200">Permissions assigned to roles, users assigned to roles</p>
+            <div class="code-block">
 // Define roles and permissions
 const roles = {
     admin: ['read', 'write', 'delete', 'manage-users'],
@@ -113,9 +113,9 @@ if (hasPermission(currentUser, 'delete')) {
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">2. Attribute-Based Access Control (ABAC)</h4>
-            <p class="mb-2">Permissions based on attributes (user, resource, environment)</p>
-            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">2. Attribute-Based Access Control (ABAC)</h4>
+            <p class="mb-2 text-gray-800 dark:text-gray-200">Permissions based on attributes (user, resource, environment)</p>
+            <div class="code-block">
 // Complex policy
 function canAccess(user, resource, action) {
     if (action === 'read') {
@@ -132,9 +132,9 @@ function canAccess(user, resource, action) {
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">3. Access Control Lists (ACL)</h4>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">3. Access Control Lists (ACL)</h4>
             <p>List of permissions attached to each resource</p>
-            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+            <div class="code-block">
 const documentACL = {
     documentId: 123,
     owner: 'user1',
@@ -147,24 +147,24 @@ const documentACL = {
             </div>
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Authorization Strategies</h3>
-        <ul class="list-disc ml-6 space-y-2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Authorization Strategies</h3>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li><b>Centralized:</b> Single authorization service (easier to manage)</li>
             <li><b>Decentralized:</b> Each service handles its own (faster, more complex)</li>
             <li><b>Policy-Based:</b> External policy engine (flexible, like OPA)</li>
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">3. OAuth</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">3. OAuth</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             OAuth 2.0 is an authorization framework that enables applications to obtain limited access 
             to user accounts on another service. Used for "Login with Google/Facebook" type features.
         </p>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">OAuth Flow</h3>
-        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">OAuth Flow</h3>
+        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md font-mono text-sm whitespace-pre mb-4 border border-blue-200 dark:border-blue-800">
 1. User clicks "Login with Google"
 2. App redirects to Google with client_id
 3. User logs in and approves permissions
@@ -173,7 +173,7 @@ const documentACL = {
 6. App uses token to access user's data
         </div>
 
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <div class="code-block">
 // Step 1: Redirect to OAuth provider
 const authUrl = `https://oauth-provider.com/authorize?` +
     `client_id=${CLIENT_ID}&` +
@@ -207,17 +207,17 @@ app.get('/oauth/callback', async (req, res) => {
 });
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">OAuth Roles</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">OAuth Roles</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li><b>Resource Owner:</b> The user</li>
             <li><b>Client:</b> Your application</li>
             <li><b>Authorization Server:</b> Issues tokens (Google, Facebook)</li>
             <li><b>Resource Server:</b> Hosts protected data</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">OAuth Scopes</h3>
-        <p class="mb-2">Define what access the app requests</p>
-        <ul class="list-disc ml-6 space-y-2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">OAuth Scopes</h3>
+        <p class="mb-2 text-gray-800 dark:text-gray-200">Define what access the app requests</p>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li><b>profile:</b> Basic profile information</li>
             <li><b>email:</b> Email address</li>
             <li><b>read:</b> Read access to data</li>
@@ -225,21 +225,21 @@ app.get('/oauth/callback', async (req, res) => {
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">4. JWT (JSON Web Tokens)</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">4. JWT (JSON Web Tokens)</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             JWT is a compact, self-contained way to securely transmit information between parties. 
             Commonly used for authentication and authorization in modern web applications.
         </p>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">JWT Structure</h3>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">JWT Structure</h3>
         <div class="bg-blue-50 p-4 rounded-md font-mono text-sm mb-4">
-            <p class="mb-2">Header.Payload.Signature</p>
+            <p class="mb-2 text-gray-800 dark:text-gray-200">Header.Payload.Signature</p>
             <p class="text-xs break-all">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEyMywiZW1haWwiOiJ1c2VyQGV4YW1wbGUuY29tIn0.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c</p>
         </div>
 
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <div class="code-block">
 // Header (algorithm and token type)
 {
     "alg": "HS256",
@@ -262,8 +262,8 @@ HMACSHA256(
 )
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Creating and Verifying JWTs</h3>
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Creating and Verifying JWTs</h3>
+        <div class="code-block">
 const jwt = require('jsonwebtoken');
 
 // Create token
@@ -298,16 +298,16 @@ function authenticateToken(req, res, next) {
 }
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">JWT Benefits</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">JWT Benefits</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li>Stateless authentication (no server-side session storage)</li>
             <li>Can be verified without database lookup</li>
             <li>Works across domains (CORS-friendly)</li>
             <li>Contains all necessary user info</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">JWT Security Considerations</h3>
-        <ul class="list-disc ml-6 space-y-2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">JWT Security Considerations</h3>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li>Use HTTPS to prevent token interception</li>
             <li>Store tokens securely (httpOnly cookies or secure storage)</li>
             <li>Set appropriate expiration times</li>
@@ -317,15 +317,15 @@ function authenticateToken(req, res, next) {
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">5. API Keys</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">5. API Keys</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             API keys are simple tokens that identify the calling application. Commonly used for 
             service-to-service authentication and rate limiting.
         </p>
 
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <div class="code-block">
 // Generate API key
 const apiKey = crypto.randomBytes(32).toString('hex');
 await db.apiKeys.create({
@@ -354,8 +354,8 @@ app.use('/api', async (req, res, next) => {
 });
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Best Practices</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Best Practices</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li>Generate cryptographically secure random keys</li>
             <li>Allow users to regenerate keys</li>
             <li>Support multiple keys per user</li>
@@ -364,36 +364,36 @@ app.use('/api', async (req, res, next) => {
             <li>Hash keys before storing in database</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">API Keys vs JWT</h3>
-        <ul class="list-disc ml-6 space-y-2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">API Keys vs JWT</h3>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li><b>API Keys:</b> Simpler, long-lived, service-to-service</li>
             <li><b>JWT:</b> Stateless, short-lived, user authentication</li>
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Security Best Practices</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Security Best Practices</h2>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">HTTPS Everywhere</h3>
-        <p class="mb-4">Always use HTTPS to encrypt data in transit</p>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">HTTPS Everywhere</h3>
+        <p class="mb-4 text-gray-800 dark:text-gray-200">Always use HTTPS to encrypt data in transit</p>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Input Validation</h3>
-        <p class="mb-4">Validate and sanitize all user input to prevent injection attacks</p>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Input Validation</h3>
+        <p class="mb-4 text-gray-800 dark:text-gray-200">Validate and sanitize all user input to prevent injection attacks</p>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Principle of Least Privilege</h3>
-        <p class="mb-4">Grant minimum permissions necessary</p>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Principle of Least Privilege</h3>
+        <p class="mb-4 text-gray-800 dark:text-gray-200">Grant minimum permissions necessary</p>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Defense in Depth</h3>
-        <p class="mb-4">Multiple layers of security (authentication + authorization + encryption)</p>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Defense in Depth</h3>
+        <p class="mb-4 text-gray-800 dark:text-gray-200">Multiple layers of security (authentication + authorization + encryption)</p>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Regular Security Audits</h3>
-        <p class="mb-4">Review code, dependencies, and configurations regularly</p>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Regular Security Audits</h3>
+        <p class="mb-4 text-gray-800 dark:text-gray-200">Review code, dependencies, and configurations regularly</p>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Key Interview Takeaways</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Key Interview Takeaways</h2>
 
-        <ul class="list-disc ml-6 space-y-2">
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li>Authentication verifies identity, authorization controls access</li>
             <li>Use MFA for sensitive operations</li>
             <li>RBAC is most common authorization model</li>

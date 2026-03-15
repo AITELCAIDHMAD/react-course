@@ -1,38 +1,38 @@
-<body class="bg-gray-50 text-gray-800 p-8 max-w-5xl mx-auto">
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 p-8 max-w-5xl mx-auto">
 
-    <h1 class="text-4xl font-bold text-gray-900 mb-8">Advanced Data Management</h1>
+    <h1 class="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-8">Advanced Data Management</h1>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">1. Distributed Transactions</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">1. Distributed Transactions</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Distributed transactions coordinate operations across multiple databases or services to ensure 
             atomicity (all operations succeed or all fail). This is challenging in distributed systems.
         </p>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">The Challenge</h3>
-        <div class="bg-blue-50 p-4 rounded-md mb-4">
-            <p class="mb-2"><b>Scenario:</b> Transfer $100 from Account A to Account B</p>
-            <p class="mb-2">Database 1: Debit Account A (-$100)</p>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">The Challenge</h3>
+        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md mb-4 border border-blue-200 dark:border-blue-800">
+            <p class="mb-2 text-gray-800 dark:text-gray-200"><b>Scenario:</b> Transfer $100 from Account A to Account B</p>
+            <p class="mb-2 text-gray-800 dark:text-gray-200">Database 1: Debit Account A (-$100)</p>
             <p>Database 2: Credit Account B (+$100)</p>
-            <p class="mt-2"><b>Problem:</b> What if Database 1 succeeds but Database 2 fails?</p>
+            <p class="mt-2 text-gray-800 dark:text-gray-200"><b>Problem:</b> What if Database 1 succeeds but Database 2 fails?</p>
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">ACID in Distributed Systems</h3>
-        <p class="mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">ACID in Distributed Systems</h3>
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Achieving ACID properties across multiple databases is complex and often impacts availability and performance.
         </p>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">2. Two-Phase Commit (2PC)</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">2. Two-Phase Commit (2PC)</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             2PC is a protocol that ensures all participants in a distributed transaction either commit or abort together.
         </p>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">How It Works</h3>
-        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">How It Works</h3>
+        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md font-mono text-sm whitespace-pre mb-4 border border-blue-200 dark:border-blue-800">
 Phase 1: Prepare
 Coordinator → All Participants: "Can you commit?"
 Participants → Coordinator: "Yes" or "No"
@@ -44,7 +44,7 @@ If any said "No":
     Coordinator → All: "Abort"
         </div>
 
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <div class="code-block">
 // Two-Phase Commit example
 class TwoPhaseCommit {
     async executeTransaction(operations) {
@@ -73,16 +73,16 @@ class TwoPhaseCommit {
 }
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Problems with 2PC</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Problems with 2PC</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li><b>Blocking:</b> Participants wait for coordinator decision</li>
             <li><b>Single point of failure:</b> Coordinator crash blocks all</li>
             <li><b>Performance:</b> Multiple round trips, slow</li>
             <li><b>Not partition-tolerant:</b> Violates CAP theorem</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">When to Use</h3>
-        <ul class="list-disc ml-6 space-y-2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">When to Use</h3>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li>Within same datacenter</li>
             <li>When consistency is critical</li>
             <li>Low latency network</li>
@@ -90,23 +90,23 @@ class TwoPhaseCommit {
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">3. Saga Pattern</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">3. Saga Pattern</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Saga is a sequence of local transactions where each transaction updates a single service. 
             If one fails, compensating transactions undo previous changes.
         </p>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Saga vs 2PC</h3>
-        <div class="bg-gray-50 p-4 rounded-md mb-4">
-            <p class="mb-2"><b>2PC:</b> Lock all resources, then commit/abort all at once</p>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Saga vs 2PC</h3>
+        <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-md mb-4 border border-gray-200 dark:border-gray-700">
+            <p class="mb-2 text-gray-800 dark:text-gray-200"><b>2PC:</b> Lock all resources, then commit/abort all at once</p>
             <p><b>Saga:</b> Execute transactions sequentially, undo on failure</p>
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Choreography-Based Saga</h3>
-        <p class="mb-2">Services publish events, others listen and react</p>
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Choreography-Based Saga</h3>
+        <p class="mb-2 text-gray-800 dark:text-gray-200">Services publish events, others listen and react</p>
+        <div class="code-block">
 // Order saga with choreography
 // 1. Order Service creates order
 await orderDB.createOrder(orderData);
@@ -145,9 +145,9 @@ eventBus.on('PaymentRefunded', async (order) => {
 });
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Orchestration-Based Saga</h3>
-        <p class="mb-2">Central coordinator manages the saga</p>
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Orchestration-Based Saga</h3>
+        <p class="mb-2 text-gray-800 dark:text-gray-200">Central coordinator manages the saga</p>
+        <div class="code-block">
 class OrderSagaOrchestrator {
     async execute(orderData) {
         try {
@@ -182,16 +182,16 @@ class OrderSagaOrchestrator {
 }
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Benefits</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Benefits</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li>No distributed locks</li>
             <li>Better availability</li>
             <li>Works across datacenters</li>
             <li>Each service can scale independently</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Challenges</h3>
-        <ul class="list-disc ml-6 space-y-2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Challenges</h3>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li>Complex to implement and debug</li>
             <li>Eventual consistency</li>
             <li>Must handle partial failures</li>
@@ -199,15 +199,15 @@ class OrderSagaOrchestrator {
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">4. Multi-Region Databases</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">4. Multi-Region Databases</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Multi-region databases replicate data across geographic regions to provide low latency 
             and high availability for global users.
         </p>
 
-        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md font-mono text-sm whitespace-pre mb-4 border border-blue-200 dark:border-blue-800">
         US-East           EU-West          Asia-Pacific
      +---------+       +---------+        +---------+
      |Database |←---→  |Database |←---→   |Database |
@@ -215,11 +215,11 @@ class OrderSagaOrchestrator {
      +---------+       +---------+        +---------+
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Replication Strategies</h3>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Replication Strategies</h3>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">1. Leader-Follower (Single Region Writes)</h4>
-            <p class="mb-2">One region accepts writes, others replicate asynchronously</p>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">1. Leader-Follower (Single Region Writes)</h4>
+            <p class="mb-2 text-gray-800 dark:text-gray-200">One region accepts writes, others replicate asynchronously</p>
             <ul class="list-disc ml-6 space-y-1 text-sm">
                 <li><b>Pros:</b> Consistency, simple</li>
                 <li><b>Cons:</b> Write latency for remote users</li>
@@ -227,8 +227,8 @@ class OrderSagaOrchestrator {
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">2. Multi-Leader (Multi-Region Writes)</h4>
-            <p class="mb-2">Each region accepts writes, replicate to others</p>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">2. Multi-Leader (Multi-Region Writes)</h4>
+            <p class="mb-2 text-gray-800 dark:text-gray-200">Each region accepts writes, replicate to others</p>
             <ul class="list-disc ml-6 space-y-1 text-sm">
                 <li><b>Pros:</b> Low write latency globally</li>
                 <li><b>Cons:</b> Conflict resolution needed</li>
@@ -236,19 +236,19 @@ class OrderSagaOrchestrator {
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">3. Conflict-Free Replicated Data Types (CRDTs)</h4>
-            <p class="mb-2">Data structures that automatically resolve conflicts</p>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">3. Conflict-Free Replicated Data Types (CRDTs)</h4>
+            <p class="mb-2 text-gray-800 dark:text-gray-200">Data structures that automatically resolve conflicts</p>
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Consistency Choices</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Consistency Choices</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li><b>Strong consistency:</b> Synchronous replication (slow, expensive)</li>
             <li><b>Eventual consistency:</b> Asynchronous replication (fast, complex)</li>
             <li><b>Tunable consistency:</b> Choose per operation (Cassandra, DynamoDB)</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Multi-Region Database Solutions</h3>
-        <ul class="list-disc ml-6 space-y-2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Multi-Region Database Solutions</h3>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li><b>CockroachDB:</b> Distributed SQL, strong consistency</li>
             <li><b>DynamoDB Global Tables:</b> Multi-region, eventual consistency</li>
             <li><b>Cosmos DB:</b> Azure's globally distributed database</li>
@@ -257,8 +257,8 @@ class OrderSagaOrchestrator {
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Comparing Approaches</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Comparing Approaches</h2>
 
         <div class="bg-gray-50 p-4 rounded-md">
             <table class="w-full text-sm">
@@ -294,10 +294,10 @@ class OrderSagaOrchestrator {
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Best Practices</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Best Practices</h2>
 
-        <ul class="list-disc ml-6 space-y-2">
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li>Avoid distributed transactions when possible - design around them</li>
             <li>Use Saga pattern for long-running business processes</li>
             <li>Make compensating transactions idempotent</li>
@@ -308,10 +308,10 @@ class OrderSagaOrchestrator {
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Key Interview Takeaways</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Key Interview Takeaways</h2>
 
-        <ul class="list-disc ml-6 space-y-2">
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li>Distributed transactions are hard - ACID properties conflict with CAP theorem</li>
             <li>2PC provides strong consistency but blocks and has single point of failure</li>
             <li>Saga pattern offers better availability with eventual consistency</li>

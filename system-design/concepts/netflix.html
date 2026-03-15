@@ -1,20 +1,20 @@
-<body class="bg-gray-50 text-gray-800 p-8 max-w-5xl mx-auto">
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 p-8 max-w-5xl mx-auto">
 
-    <h1 class="text-4xl font-bold text-gray-900 mb-8">Design: Video Streaming (Netflix)</h1>
+    <h1 class="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-8">Design: Video Streaming (Netflix)</h1>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Problem Statement</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Problem Statement</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Design a video streaming platform like Netflix that delivers high-quality video content 
             to millions of concurrent users globally with minimal buffering.
         </p>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Requirements</h3>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Requirements</h3>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">Functional Requirements</h4>
-            <ul class="list-disc ml-6 space-y-1">
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Functional Requirements</h4>
+            <ul class="list-disc ml-6 space-y-1 text-gray-800 dark:text-gray-200">
                 <li>Upload and store videos</li>
                 <li>Stream videos with adaptive bitrate</li>
                 <li>Browse and search content catalog</li>
@@ -26,8 +26,8 @@
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">Non-Functional Requirements</h4>
-            <ul class="list-disc ml-6 space-y-1">
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Non-Functional Requirements</h4>
+            <ul class="list-disc ml-6 space-y-1 text-gray-800 dark:text-gray-200">
                 <li>Support 200M+ users globally</li>
                 <li>Handle 10M concurrent streams</li>
                 <li>Start playback in < 2 seconds</li>
@@ -38,10 +38,10 @@
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Capacity Estimation</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Capacity Estimation</h2>
 
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+        <div class="code-block">
 // Users and Traffic
 Total users: 200M
 DAU: 100M
@@ -67,10 +67,10 @@ Daily data transfer: 100M users * 2 hours * 5 Mbps = 4.5 PB/day
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">High-Level Architecture</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">High-Level Architecture</h2>
 
-        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md font-mono text-sm whitespace-pre mb-4 border border-blue-200 dark:border-blue-800">
                     [Global CDN]
                          |
                 [Load Balancer]
@@ -94,10 +94,10 @@ Daily data transfer: 100M users * 2 hours * 5 Mbps = 4.5 PB/day
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Video Upload & Processing Pipeline</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Video Upload & Processing Pipeline</h2>
 
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <div class="code-block">
 // Upload flow
 1. Content provider uploads raw video (4K, 100 GB)
 2. Upload to S3 (chunked upload for large files)
@@ -142,8 +142,8 @@ await db.videos.update(videoId, {
 // Total processing time: 30 minutes for 2-hour video
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Adaptive Bitrate Streaming (ABR)</h3>
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Adaptive Bitrate Streaming (ABR)</h3>
+        <div class="code-block">
 // HLS (HTTP Live Streaming) structure
 master.m3u8          ← Master playlist (all qualities)
 ├── 1080p/
@@ -166,10 +166,10 @@ if (bandwidth > 8 Mbps) {
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Video Playback Flow</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Video Playback Flow</h2>
 
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <div class="code-block">
 // User clicks play
 1. Client requests video metadata
    GET /api/videos/12345
@@ -200,8 +200,8 @@ if (bandwidth > 8 Mbps) {
 // Result: Smooth playback with minimal buffering
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Pre-fetching Strategy</h3>
-        <ul class="list-disc ml-6 space-y-2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Pre-fetching Strategy</h3>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li>Buffer 30-60 seconds of video ahead</li>
             <li>Prefetch next episode if user is near end</li>
             <li>Predictive prefetch based on viewing patterns</li>
@@ -209,16 +209,16 @@ if (bandwidth > 8 Mbps) {
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">CDN Strategy</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">CDN Strategy</h2>
 
-        <div class="bg-blue-50 p-4 rounded-md mb-4">
-            <p class="mb-2"><b>Netflix's Open Connect CDN:</b></p>
-            <p class="mb-2">Deploy servers in ISP datacenters globally</p>
+        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md mb-4 border border-blue-200 dark:border-blue-800">
+            <p class="mb-2 text-gray-800 dark:text-gray-200"><b>Netflix's Open Connect CDN:</b></p>
+            <p class="mb-2 text-gray-800 dark:text-gray-200">Deploy servers in ISP datacenters globally</p>
             <p>90%+ of traffic served from Open Connect (saves billions in bandwidth)</p>
         </div>
 
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <div class="code-block">
 // CDN Distribution
 1. Popular Content (Top 10%):
    - Replicate to all edge locations
@@ -245,8 +245,8 @@ if (popularity > threshold) {
 }
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Bandwidth Optimization</h3>
-        <ul class="list-disc ml-6 space-y-2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Bandwidth Optimization</h3>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li><b>Video compression:</b> H.265 (50% smaller than H.264)</li>
             <li><b>Per-title encoding:</b> Optimize bitrate per video</li>
             <li><b>Peak hour throttling:</b> Lower quality during congestion</li>
@@ -254,10 +254,10 @@ if (popularity > threshold) {
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Recommendation Engine</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Recommendation Engine</h2>
 
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <div class="code-block">
 // Multi-stage recommendation pipeline
 
 1. Candidate Generation:
@@ -291,10 +291,10 @@ recommendations = model.predict(userId, context);
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Database Design</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Database Design</h2>
 
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <div class="code-block">
 // Users (Cassandra - distributed, high availability)
 {
     userId: 12345,
@@ -345,17 +345,17 @@ s3://netflix-videos/
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Fault Tolerance & Reliability</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Fault Tolerance & Reliability</h2>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Chaos Engineering</h3>
-        <p class="mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Chaos Engineering</h3>
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Netflix pioneered Chaos Engineering with Chaos Monkey - randomly terminates instances 
             to ensure system resilience.
         </p>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Resilience Patterns</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Resilience Patterns</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li><b>Multi-region:</b> Active-active across 3 AWS regions</li>
             <li><b>Circuit breakers:</b> Fail fast, prevent cascade failures</li>
             <li><b>Graceful degradation:</b> Show cached recommendations if service down</li>
@@ -363,8 +363,8 @@ s3://netflix-videos/
             <li><b>CDN redundancy:</b> Multiple CDN providers as backup</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Monitoring</h3>
-        <ul class="list-disc ml-6 space-y-2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Monitoring</h3>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li>Video start failures (alert if > 0.1%)</li>
             <li>Buffering ratio (% of playback time spent buffering)</li>
             <li>CDN cache hit rate (target: 95%+)</li>
@@ -373,10 +373,10 @@ s3://netflix-videos/
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Key Interview Takeaways</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Key Interview Takeaways</h2>
 
-        <ul class="list-disc ml-6 space-y-2">
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li>Adaptive bitrate streaming (HLS/DASH) for smooth playback</li>
             <li>Transcode videos into multiple qualities (4K down to 360p)</li>
             <li>Split videos into 10-second chunks for adaptive streaming</li>

@@ -1,18 +1,18 @@
-<body class="bg-gray-50 text-gray-800 p-8 max-w-5xl mx-auto">
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 p-8 max-w-5xl mx-auto">
 
-    <h1 class="text-4xl font-bold text-gray-900 mb-8">Fault Tolerance & Disaster Recovery</h1>
+    <h1 class="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-8">Fault Tolerance & Disaster Recovery</h1>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">1. Replication Strategies</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">1. Replication Strategies</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Replication creates multiple copies of data across different nodes to ensure availability 
             and durability. Different strategies balance consistency, performance, and fault tolerance.
         </p>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Synchronous Replication</h3>
-        <p class="mb-2">Wait for all replicas to acknowledge before confirming write</p>
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Synchronous Replication</h3>
+        <p class="mb-2 text-gray-800 dark:text-gray-200">Wait for all replicas to acknowledge before confirming write</p>
+        <div class="code-block">
 // Write operation
 1. Client writes to primary
 2. Primary writes to disk
@@ -24,9 +24,9 @@
 // Cons: High latency, availability impact
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Asynchronous Replication</h3>
-        <p class="mb-2">Confirm write immediately, replicate in background</p>
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Asynchronous Replication</h3>
+        <p class="mb-2 text-gray-800 dark:text-gray-200">Confirm write immediately, replicate in background</p>
+        <div class="code-block">
 // Write operation
 1. Client writes to primary
 2. Primary writes to disk
@@ -37,9 +37,9 @@
 // Cons: Potential data loss, eventual consistency
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Semi-Synchronous Replication</h3>
-        <p class="mb-2">Wait for at least one replica (middle ground)</p>
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Semi-Synchronous Replication</h3>
+        <p class="mb-2 text-gray-800 dark:text-gray-200">Wait for at least one replica (middle ground)</p>
+        <div class="code-block">
 // Write operation
 1. Client writes to primary
 2. Primary writes to disk
@@ -50,9 +50,9 @@
 // Balance: Reasonable consistency and performance
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Chain Replication</h3>
-        <p class="mb-2">Replicas form a chain, data flows sequentially</p>
-        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Chain Replication</h3>
+        <p class="mb-2 text-gray-800 dark:text-gray-200">Replicas form a chain, data flows sequentially</p>
+        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md font-mono text-sm whitespace-pre mb-4 border border-blue-200 dark:border-blue-800">
 Client → Head → Replica1 → Replica2 → Tail → Confirm
          (writes)                      (reads)
 
@@ -61,28 +61,28 @@ Client → Head → Replica1 → Replica2 → Tail → Confirm
 // Failure: Remove failed node, reform chain
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Quorum Replication</h3>
-        <p class="mb-2">Require W writes and R reads where W + R > N</p>
-        <ul class="list-disc ml-6 space-y-2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Quorum Replication</h3>
+        <p class="mb-2 text-gray-800 dark:text-gray-200">Require W writes and R reads where W + R > N</p>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li>Tunable consistency</li>
             <li>Balance availability and consistency</li>
             <li>See Data Consistency section for details</li>
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">2. Self-Healing Systems</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">2. Self-Healing Systems</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Self-healing systems automatically detect and recover from failures without human intervention. 
             Essential for large-scale distributed systems.
         </p>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Failure Detection</h3>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Failure Detection</h3>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">Heartbeat Mechanism</h4>
-            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Heartbeat Mechanism</h4>
+            <div class="code-block">
 // Nodes send periodic heartbeats
 setInterval(() => {
     sendHeartbeat({ nodeId, timestamp, status: 'healthy' });
@@ -97,8 +97,8 @@ if (timeSinceLastHeartbeat > threshold) {
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">Health Checks</h4>
-            <p class="mb-2">Periodic checks of service health</p>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Health Checks</h4>
+            <p class="mb-2 text-gray-800 dark:text-gray-200">Periodic checks of service health</p>
             <ul class="list-disc ml-6 space-y-1 text-sm">
                 <li>Shallow: Just check if service responds</li>
                 <li>Deep: Check dependencies (database, cache, etc.)</li>
@@ -106,11 +106,11 @@ if (timeSinceLastHeartbeat > threshold) {
             </ul>
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Auto-Recovery Mechanisms</h3>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Auto-Recovery Mechanisms</h3>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">1. Automatic Restart</h4>
-            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">1. Automatic Restart</h4>
+            <div class="code-block">
 // Kubernetes restart policy
 apiVersion: v1
 kind: Pod
@@ -126,9 +126,9 @@ spec:
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">2. Replica Promotion</h4>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">2. Replica Promotion</h4>
             <p>Promote replica to primary when primary fails</p>
-            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+            <div class="code-block">
 // Automatic failover
 if (primaryFailed) {
     // 1. Select new primary (most up-to-date replica)
@@ -147,9 +147,9 @@ if (primaryFailed) {
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">3. Data Re-replication</h4>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">3. Data Re-replication</h4>
             <p>Restore replication factor when node fails</p>
-            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+            <div class="code-block">
 // Node failure detected
 onNodeFailure(failedNode) {
     // Find data stored on failed node
@@ -165,13 +165,13 @@ onNodeFailure(failedNode) {
             </div>
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Chaos Engineering</h3>
-        <p class="mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Chaos Engineering</h3>
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Deliberately inject failures to test system resilience. Netflix's Chaos Monkey randomly 
             terminates instances to ensure systems can handle failures.
         </p>
 
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+        <div class="code-block">
 // Chaos testing examples
 - Kill random instances
 - Introduce network latency
@@ -183,19 +183,19 @@ onNodeFailure(failedNode) {
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">3. Disaster Recovery</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">3. Disaster Recovery</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Disaster recovery ensures business continuity after catastrophic failures like datacenter outages, 
             natural disasters, or cyber attacks.
         </p>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Key Metrics</h3>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Key Metrics</h3>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">RPO (Recovery Point Objective)</h4>
-            <p class="mb-2">Maximum acceptable data loss</p>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">RPO (Recovery Point Objective)</h4>
+            <p class="mb-2 text-gray-800 dark:text-gray-200">Maximum acceptable data loss</p>
             <div class="bg-blue-50 p-4 rounded-md mb-2">
                 <p><b>RPO = 1 hour:</b> Can lose up to 1 hour of data</p>
                 <p><b>RPO = 0:</b> No data loss acceptable (synchronous replication)</p>
@@ -203,18 +203,18 @@ onNodeFailure(failedNode) {
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">RTO (Recovery Time Objective)</h4>
-            <p class="mb-2">Maximum acceptable downtime</p>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">RTO (Recovery Time Objective)</h4>
+            <p class="mb-2 text-gray-800 dark:text-gray-200">Maximum acceptable downtime</p>
             <div class="bg-blue-50 p-4 rounded-md mb-2">
                 <p><b>RTO = 4 hours:</b> Must be back online within 4 hours</p>
                 <p><b>RTO = 0:</b> No downtime (active-active setup)</p>
             </div>
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">DR Strategies</h3>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">DR Strategies</h3>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">1. Backup and Restore</h4>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">1. Backup and Restore</h4>
             <ul class="list-disc ml-6 space-y-1 text-sm">
                 <li>Regular backups to remote storage</li>
                 <li>Restore from backup when disaster occurs</li>
@@ -225,7 +225,7 @@ onNodeFailure(failedNode) {
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">2. Pilot Light</h4>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">2. Pilot Light</h4>
             <ul class="list-disc ml-6 space-y-1 text-sm">
                 <li>Minimal version running in DR site</li>
                 <li>Scale up when disaster occurs</li>
@@ -236,7 +236,7 @@ onNodeFailure(failedNode) {
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">3. Warm Standby</h4>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">3. Warm Standby</h4>
             <ul class="list-disc ml-6 space-y-1 text-sm">
                 <li>Scaled-down version running</li>
                 <li>Scale up to handle full load</li>
@@ -247,7 +247,7 @@ onNodeFailure(failedNode) {
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">4. Hot Standby (Active-Passive)</h4>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">4. Hot Standby (Active-Passive)</h4>
             <ul class="list-disc ml-6 space-y-1 text-sm">
                 <li>Full duplicate environment ready</li>
                 <li>Immediate failover</li>
@@ -258,7 +258,7 @@ onNodeFailure(failedNode) {
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">5. Multi-Region Active-Active</h4>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">5. Multi-Region Active-Active</h4>
             <ul class="list-disc ml-6 space-y-1 text-sm">
                 <li>All regions handle traffic</li>
                 <li>No failover needed</li>
@@ -268,8 +268,8 @@ onNodeFailure(failedNode) {
             </ul>
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">DR Best Practices</h3>
-        <ul class="list-disc ml-6 space-y-2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">DR Best Practices</h3>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li><b>Test regularly:</b> DR drills quarterly or annually</li>
             <li><b>Document procedures:</b> Runbooks for recovery</li>
             <li><b>Automate failover:</b> Reduce human error</li>
@@ -278,16 +278,16 @@ onNodeFailure(failedNode) {
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">4. Multi-Region Failover</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">4. Multi-Region Failover</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Multi-region deployment with automatic failover ensures high availability even when 
             entire regions go down.
         </p>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Failover Architecture</h3>
-        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Failover Architecture</h3>
+        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md font-mono text-sm whitespace-pre mb-4 border border-blue-200 dark:border-blue-800">
 Normal Operation:
 Primary Region (US-East) → 100% traffic
 Standby Region (EU-West) → Replicating data
@@ -304,16 +304,16 @@ Recovery:
 3. Gradually shift traffic back (optional)
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Failover Triggers</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Failover Triggers</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li><b>Health Check Failures:</b> Multiple consecutive failures</li>
             <li><b>Error Rate Spike:</b> Sudden increase in 5xx errors</li>
             <li><b>Latency Threshold:</b> P99 latency exceeds limit</li>
             <li><b>Manual Trigger:</b> Operator-initiated failover</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">DNS-Based Failover</h3>
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">DNS-Based Failover</h3>
+        <div class="code-block">
 // AWS Route 53 example
 {
     "Name": "api.example.com",
@@ -335,18 +335,18 @@ Recovery:
 // If primary health check fails, DNS returns secondary
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Data Consistency During Failover</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Data Consistency During Failover</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li><b>Synchronous Replication:</b> No data loss but high latency</li>
             <li><b>Asynchronous Replication:</b> Potential data loss (RPO > 0)</li>
             <li><b>Quorum Writes:</b> Balance consistency and availability</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Split-Brain Prevention</h3>
-        <p class="mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Split-Brain Prevention</h3>
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Prevent both regions from thinking they're primary. Use:
         </p>
-        <ul class="list-disc ml-6 space-y-2">
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li>Distributed consensus (Raft, Paxos)</li>
             <li>Fencing tokens</li>
             <li>Quorum-based decisions</li>
@@ -354,8 +354,8 @@ Recovery:
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">DR Strategy Comparison</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">DR Strategy Comparison</h2>
 
         <div class="bg-gray-50 p-4 rounded-md">
             <table class="w-full text-sm">
@@ -403,10 +403,10 @@ Recovery:
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Key Interview Takeaways</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Key Interview Takeaways</h2>
 
-        <ul class="list-disc ml-6 space-y-2">
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li>Replication strategies balance consistency, availability, and performance</li>
             <li>Self-healing systems automatically detect and recover from failures</li>
             <li>RPO defines acceptable data loss, RTO defines acceptable downtime</li>

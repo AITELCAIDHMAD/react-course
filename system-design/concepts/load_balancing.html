@@ -1,21 +1,21 @@
-<body class="bg-gray-50 text-gray-800 p-8 max-w-5xl mx-auto">
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 p-8 max-w-5xl mx-auto">
 
-    <h1 class="text-4xl font-bold text-gray-900 mb-8">Load Balancing in System Design</h1>
+    <h1 class="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-8">Load Balancing in System Design</h1>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">1. What is Load Balancing?</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">1. What is Load Balancing?</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Load balancing is the process of distributing incoming network traffic across multiple servers.
             It ensures that no single server becomes overloaded, improving performance, reliability, and scalability.
         </p>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Instead of users directly connecting to a server, they send requests to a <b>load balancer</b>,
             which decides which backend server should handle the request.
         </p>
 
-        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre">
+        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md font-mono text-sm whitespace-pre border border-blue-200 dark:border-blue-800">
             User Request
             |
             v
@@ -29,10 +29,10 @@
 
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">2. Why Load Balancing is Important</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">2. Why Load Balancing is Important</h2>
 
-        <ul class="list-disc ml-6 space-y-2">
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li>Improves system scalability</li>
             <li>Prevents server overload</li>
             <li>Provides high availability</li>
@@ -42,20 +42,20 @@
 
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">3. Types of Load Balancers</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">3. Types of Load Balancers</h2>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Layer 4 Load Balancer</h3>
-        <p class="mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Layer 4 Load Balancer</h3>
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Operates at the transport layer (TCP/UDP). Routing decisions are made using IP addresses and ports.
         </p>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Layer 7 Load Balancer</h3>
-        <p class="mb-2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Layer 7 Load Balancer</h3>
+        <p class="mb-2 text-gray-800 dark:text-gray-200">
             Operates at the application layer (HTTP/HTTPS). It can inspect requests and route based on:
         </p>
 
-        <ul class="list-disc ml-6 space-y-2">
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li>URL path</li>
             <li>Headers</li>
             <li>Cookies</li>
@@ -64,52 +64,52 @@
 
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">4. Load Balancing Algorithms</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">4. Load Balancing Algorithms</h2>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Round Robin</h3>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Round Robin</h3>
 
-        <p class="mb-2">
+        <p class="mb-2 text-gray-800 dark:text-gray-200">
             Requests are distributed sequentially across servers.
         </p>
 
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <div class="code-block">
             Request1 → Server1
             Request2 → Server2
             Request3 → Server3
             Request4 → Server1
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Least Connections</h3>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Least Connections</h3>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             The request is sent to the server with the fewest active connections.
         </p>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">IP Hash</h3>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">IP Hash</h3>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             A hash of the client's IP determines which server receives the request.
             Useful for session persistence.
         </p>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Weighted Round Robin</h3>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Weighted Round Robin</h3>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Servers with higher capacity receive more requests.
         </p>
 
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">5. Health Checks</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">5. Health Checks</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Load balancers continuously check server health. If a server fails, traffic is automatically redirected to
             healthy servers.
         </p>
 
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+        <div class="code-block">
             if(server.status == healthy){
             routeTraffic(server)
             }else{
@@ -119,14 +119,14 @@
 
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">6. Horizontal Scaling with Load Balancers</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">6. Horizontal Scaling with Load Balancers</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Load balancing enables horizontal scaling by allowing additional servers to be added easily.
         </p>
 
-        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre">
+        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md font-mono text-sm whitespace-pre border border-blue-200 dark:border-blue-800">
             Internet
             |
             +--------------+
@@ -138,10 +138,10 @@
 
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">7. Common Load Balancers</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">7. Common Load Balancers</h2>
 
-        <ul class="list-disc ml-6 space-y-2">
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li>Nginx</li>
             <li>HAProxy</li>
             <li>AWS Application Load Balancer</li>
@@ -152,10 +152,10 @@
 
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">8. Example Nginx Load Balancer</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">8. Example Nginx Load Balancer</h2>
 
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+        <div class="code-block">
             http {
 
             upstream backend {
@@ -177,10 +177,10 @@
 
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">9. Key Interview Takeaways</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">9. Key Interview Takeaways</h2>
 
-        <ul class="list-disc ml-6 space-y-2">
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li>Load balancers distribute traffic across servers</li>
             <li>Improve scalability, reliability, and availability</li>
             <li>Support multiple algorithms like Round Robin and Least Connections</li>

@@ -1,16 +1,16 @@
-<body class="bg-gray-50 text-gray-800 p-8 max-w-5xl mx-auto">
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 p-8 max-w-5xl mx-auto">
 
-    <h1 class="text-4xl font-bold text-gray-900 mb-8">Basic Architecture Patterns</h1>
+    <h1 class="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-8">Basic Architecture Patterns</h1>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">1. Monolith Architecture</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">1. Monolith Architecture</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             A monolithic application is a single, unified codebase where all components are tightly coupled 
             and deployed together as one unit. All functionality runs in a single process.
         </p>
 
-        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md font-mono text-sm whitespace-pre mb-4 border border-blue-200 dark:border-blue-800">
 +----------------------------------+
 |       Monolithic Application     |
 |                                  |
@@ -29,8 +29,8 @@
 +----------------------------------+
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Characteristics</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Characteristics</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li>Single deployment unit</li>
             <li>Shared database</li>
             <li>All code in one repository</li>
@@ -38,8 +38,8 @@
             <li>Direct function calls between components</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Advantages</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Advantages</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li><b>Simple development:</b> Easy to build, test, and debug</li>
             <li><b>Simple deployment:</b> Single artifact to deploy</li>
             <li><b>Performance:</b> No network overhead for internal calls</li>
@@ -47,8 +47,8 @@
             <li><b>Less complexity:</b> No distributed systems issues</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Disadvantages</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Disadvantages</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li><b>Scaling:</b> Must scale entire application, not individual components</li>
             <li><b>Deployment:</b> Small change requires full redeployment</li>
             <li><b>Technology lock-in:</b> Hard to adopt new technologies</li>
@@ -56,7 +56,7 @@
             <li><b>Reliability:</b> One bug can crash entire application</li>
         </ul>
 
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+        <div class="code-block">
 // Example monolith structure
 app/
 ├── controllers/
@@ -75,15 +75,15 @@ app/
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">2. 3-Tier Architecture</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">2. 3-Tier Architecture</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Separates application into three logical layers: Presentation, Business Logic, and Data. 
             Each tier can be developed, scaled, and maintained independently.
         </p>
 
-        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md font-mono text-sm whitespace-pre mb-4 border border-blue-200 dark:border-blue-800">
 +---------------------------+
 |   Presentation Tier       |
 |   (UI / Frontend)         |
@@ -105,32 +105,32 @@ app/
 +---------------------------+
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Tier 1: Presentation Layer</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Tier 1: Presentation Layer</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li>User interface and user experience</li>
             <li>Renders data and handles user input</li>
             <li>Web browsers, mobile apps, desktop apps</li>
             <li>Communicates with business logic via APIs</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Tier 2: Business Logic Layer</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Tier 2: Business Logic Layer</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li>Core application logic and rules</li>
             <li>Processes user requests</li>
             <li>Validates data and enforces business rules</li>
             <li>Coordinates between presentation and data layers</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Tier 3: Data Layer</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Tier 3: Data Layer</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li>Stores and retrieves data</li>
             <li>Database management system</li>
             <li>Ensures data integrity and consistency</li>
             <li>Handles queries and transactions</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Benefits</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Benefits</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li>Clear separation of concerns</li>
             <li>Each tier can scale independently</li>
             <li>Teams can work on different tiers simultaneously</li>
@@ -138,7 +138,7 @@ app/
             <li>Can deploy tiers on different servers</li>
         </ul>
 
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+        <div class="code-block">
 // Example API call flow
 // 1. Presentation Tier
 const response = await fetch('/api/users/123');
@@ -155,15 +155,15 @@ const user = await db.query('SELECT * FROM users WHERE id = $1', [id]);
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">3. MVC Pattern</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">3. MVC Pattern</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Model-View-Controller (MVC) is a design pattern that separates application logic into three 
             interconnected components. It's commonly used in web frameworks and applications.
         </p>
 
-        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md font-mono text-sm whitespace-pre mb-4 border border-blue-200 dark:border-blue-800">
         +-------------+
         |    View     |  (Display)
         +-------------+
@@ -176,16 +176,16 @@ const user = await db.query('SELECT * FROM users WHERE id = $1', [id]);
          (Logic/Flow)       (Data/Business)
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Model</h3>
-        <p class="mb-2">Manages data and business logic</p>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Model</h3>
+        <p class="mb-2 text-gray-800 dark:text-gray-200">Manages data and business logic</p>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li>Represents application data structure</li>
             <li>Contains business rules and logic</li>
             <li>Notifies views of data changes</li>
             <li>Independent of user interface</li>
         </ul>
 
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <div class="code-block">
 // Model - User.js
 class User {
     constructor(id, name, email) {
@@ -204,16 +204,16 @@ class User {
 }
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">View</h3>
-        <p class="mb-2">Displays data to the user</p>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">View</h3>
+        <p class="mb-2 text-gray-800 dark:text-gray-200">Displays data to the user</p>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li>Renders the user interface</li>
             <li>Presents data from the model</li>
             <li>Updates when model changes</li>
             <li>No business logic</li>
         </ul>
 
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <div class="code-block">
 // View - userProfile.html
 &lt;div class="user-profile"&gt;
     &lt;h1&gt;{{ user.name }}&lt;/h1&gt;
@@ -222,16 +222,16 @@ class User {
 &lt;/div&gt;
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Controller</h3>
-        <p class="mb-2">Handles user input and updates model/view</p>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Controller</h3>
+        <p class="mb-2 text-gray-800 dark:text-gray-200">Handles user input and updates model/view</p>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li>Receives user input</li>
             <li>Processes requests</li>
             <li>Updates model based on input</li>
             <li>Selects appropriate view to render</li>
         </ul>
 
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <div class="code-block">
 // Controller - userController.js
 class UserController {
     async show(req, res) {
@@ -249,8 +249,8 @@ class UserController {
 }
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Request Flow</h3>
-        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Request Flow</h3>
+        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md font-mono text-sm whitespace-pre mb-4 border border-blue-200 dark:border-blue-800">
 1. User interacts with View (clicks button)
 2. View sends input to Controller
 3. Controller processes input, updates Model
@@ -259,8 +259,8 @@ class UserController {
 6. View re-renders with new data
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Benefits of MVC</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Benefits of MVC</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li>Clear separation of concerns</li>
             <li>Easier to test each component</li>
             <li>Multiple views can use same model</li>
@@ -268,8 +268,8 @@ class UserController {
             <li>Easier to maintain and extend</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Popular MVC Frameworks</h3>
-        <ul class="list-disc ml-6 space-y-2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Popular MVC Frameworks</h3>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li><b>Ruby on Rails</b> - Ruby</li>
             <li><b>Django</b> - Python (MTV variant)</li>
             <li><b>Laravel</b> - PHP</li>
@@ -278,12 +278,12 @@ class UserController {
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Architecture Pattern Comparison</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Architecture Pattern Comparison</h2>
 
         <div class="bg-gray-50 p-4 rounded-md">
             <h3 class="text-lg font-semibold text-gray-800 mb-2">When to Use Monolith</h3>
-            <ul class="list-disc ml-6 space-y-2 mb-4">
+            <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
                 <li>Small to medium applications</li>
                 <li>Limited team size</li>
                 <li>Quick time to market</li>
@@ -291,7 +291,7 @@ class UserController {
             </ul>
 
             <h3 class="text-lg font-semibold text-gray-800 mb-2">When to Use 3-Tier</h3>
-            <ul class="list-disc ml-6 space-y-2 mb-4">
+            <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
                 <li>Need to scale tiers independently</li>
                 <li>Multiple clients (web, mobile, desktop)</li>
                 <li>Different teams for frontend/backend</li>
@@ -299,7 +299,7 @@ class UserController {
             </ul>
 
             <h3 class="text-lg font-semibold text-gray-800 mb-2">When to Use MVC</h3>
-            <ul class="list-disc ml-6 space-y-2">
+            <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
                 <li>Web applications with rich UI</li>
                 <li>Need clear code organization</li>
                 <li>Multiple views for same data</li>
@@ -308,10 +308,10 @@ class UserController {
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Key Interview Takeaways</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Key Interview Takeaways</h2>
 
-        <ul class="list-disc ml-6 space-y-2">
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li>Monoliths are simple but harder to scale and maintain over time</li>
             <li>3-tier architecture provides clear separation and independent scaling</li>
             <li>MVC pattern organizes code into Model, View, and Controller</li>

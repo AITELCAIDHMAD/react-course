@@ -1,25 +1,25 @@
-<body class="bg-gray-50 text-gray-800 p-8 max-w-5xl mx-auto">
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 p-8 max-w-5xl mx-auto">
 
-    <h1 class="text-4xl font-bold text-gray-900 mb-8">Performance Engineering</h1>
+    <h1 class="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-8">Performance Engineering</h1>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">1. Hot Partition Mitigation</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">1. Hot Partition Mitigation</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Hot partitions (or hot keys) occur when one partition receives disproportionately more traffic than others, 
             causing bottlenecks. This is a common problem in distributed systems.
         </p>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">What Causes Hot Partitions?</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">What Causes Hot Partitions?</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li><b>Celebrity users:</b> Popular account gets massive traffic</li>
             <li><b>Trending topics:</b> Sudden spike in specific content</li>
             <li><b>Poor partition key:</b> Uneven distribution (e.g., by country)</li>
             <li><b>Time-based keys:</b> All recent data in same partition</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Detection</h3>
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Detection</h3>
+        <div class="code-block">
 // Monitor per-partition metrics
 Partition 1: 1000 requests/sec  ✓
 Partition 2: 950 requests/sec   ✓
@@ -29,11 +29,11 @@ Partition 4: 1100 requests/sec  ✓
 // Alert when partition receives > 10x average
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Mitigation Strategies</h3>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Mitigation Strategies</h3>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">1. Add Randomness to Key</h4>
-            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">1. Add Randomness to Key</h4>
+            <div class="code-block">
 // Instead of: userId as partition key
 const partitionKey = userId;
 
@@ -51,9 +51,9 @@ if (isHotUser) {
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">2. Caching Layer</h4>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">2. Caching Layer</h4>
             <p>Cache hot keys in Redis/Memcached</p>
-            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+            <div class="code-block">
 async function getData(key) {
     // Check cache first
     const cached = await cache.get(key);
@@ -72,18 +72,18 @@ async function getData(key) {
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">3. Read Replicas</h4>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">3. Read Replicas</h4>
             <p>Create read-only replicas of hot partitions</p>
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">4. Split Hot Partitions</h4>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">4. Split Hot Partitions</h4>
             <p>Dynamically split partition into smaller ones</p>
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">5. Better Partition Key</h4>
-            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">5. Better Partition Key</h4>
+            <div class="code-block">
 // Bad: Country (uneven distribution)
 partitionKey = user.country; // USA has 80% of users
 
@@ -96,25 +96,25 @@ partitionKey = `${country}-${hash(userId) % 10}`;
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">2. Tail Latency Reduction</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">2. Tail Latency Reduction</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Tail latency refers to high-percentile latencies (P95, P99, P99.9). Even if average latency is good, 
             high tail latencies hurt user experience. Reducing tail latency is critical for performance.
         </p>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Why Tail Latency Matters</h3>
-        <div class="bg-blue-50 p-4 rounded-md mb-4">
-            <p class="mb-2"><b>Example:</b> Page loads 100 resources</p>
-            <p class="mb-2">Average latency: 10ms</p>
-            <p class="mb-2">P99 latency: 1000ms</p>
-            <p class="mt-2">Page load time = slowest resource = 1000ms!</p>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Why Tail Latency Matters</h3>
+        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md mb-4 border border-blue-200 dark:border-blue-800">
+            <p class="mb-2 text-gray-800 dark:text-gray-200"><b>Example:</b> Page loads 100 resources</p>
+            <p class="mb-2 text-gray-800 dark:text-gray-200">Average latency: 10ms</p>
+            <p class="mb-2 text-gray-800 dark:text-gray-200">P99 latency: 1000ms</p>
+            <p class="mt-2 text-gray-800 dark:text-gray-200">Page load time = slowest resource = 1000ms!</p>
             <p>1% of pages take 100x longer to load</p>
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Causes of Tail Latency</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Causes of Tail Latency</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li><b>Garbage collection:</b> Long GC pauses</li>
             <li><b>Network variance:</b> Packet loss, retransmission</li>
             <li><b>Resource contention:</b> CPU, disk, memory spikes</li>
@@ -122,12 +122,12 @@ partitionKey = `${country}-${hash(userId) % 10}`;
             <li><b>Background jobs:</b> Compaction, backups</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Reduction Techniques</h3>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Reduction Techniques</h3>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">1. Hedged Requests</h4>
-            <p class="mb-2">Send duplicate request if first is slow</p>
-            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">1. Hedged Requests</h4>
+            <p class="mb-2 text-gray-800 dark:text-gray-200">Send duplicate request if first is slow</p>
+            <div class="code-block">
 async function hedgedRequest(url) {
     const timeout = 100; // 100ms
     
@@ -146,9 +146,9 @@ async function hedgedRequest(url) {
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">2. Tail-Tolerant Reads</h4>
-            <p class="mb-2">Read from multiple replicas, use fastest</p>
-            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">2. Tail-Tolerant Reads</h4>
+            <p class="mb-2 text-gray-800 dark:text-gray-200">Read from multiple replicas, use fastest</p>
+            <div class="code-block">
 async function tailTolerantRead(key) {
     const replicas = getReplicasForKey(key);
     
@@ -162,14 +162,14 @@ async function tailTolerantRead(key) {
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">3. Request Cancellation</h4>
-            <p class="mb-2">Cancel slow requests once faster one completes</p>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">3. Request Cancellation</h4>
+            <p class="mb-2 text-gray-800 dark:text-gray-200">Cancel slow requests once faster one completes</p>
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">4. Prioritization</h4>
-            <p class="mb-2">Process user-facing requests before background jobs</p>
-            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">4. Prioritization</h4>
+            <p class="mb-2 text-gray-800 dark:text-gray-200">Process user-facing requests before background jobs</p>
+            <div class="code-block">
 // Queue with priorities
 queue.add(task, { priority: 'high' });   // User request
 queue.add(task, { priority: 'low' });    // Background job
@@ -179,13 +179,13 @@ queue.add(task, { priority: 'low' });    // Background job
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">5. Limit Background Work</h4>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">5. Limit Background Work</h4>
             <p>Throttle compaction, backups during peak hours</p>
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">6. Optimize GC</h4>
-            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">6. Optimize GC</h4>
+            <div class="code-block">
 // Node.js: Use incremental GC
 node --max-old-space-size=4096 \
      --gc-interval=100 \
@@ -197,25 +197,25 @@ java -XX:+UseZGC -Xmx8g App
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">3. Load Shedding</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">3. Load Shedding</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Load shedding intentionally drops low-priority requests when system is overloaded 
             to protect high-priority traffic and prevent complete system failure.
         </p>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Why Load Shedding?</h3>
-        <div class="bg-blue-50 p-4 rounded-md mb-4">
-            <p class="mb-2"><b>Without:</b> System accepts all requests → Overwhelmed → All requests fail</p>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Why Load Shedding?</h3>
+        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md mb-4 border border-blue-200 dark:border-blue-800">
+            <p class="mb-2 text-gray-800 dark:text-gray-200"><b>Without:</b> System accepts all requests → Overwhelmed → All requests fail</p>
             <p><b>With:</b> Drop 20% low-priority → System stable → 80% succeed</p>
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Load Shedding Strategies</h3>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Load Shedding Strategies</h3>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">1. Priority-Based</h4>
-            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">1. Priority-Based</h4>
+            <div class="code-block">
 const priorities = {
     'critical': 1,    // Payment, checkout
     'high': 2,        // User dashboard
@@ -232,9 +232,9 @@ if (systemOverloaded()) {
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">2. Random Drop</h4>
-            <p class="mb-2">Drop requests probabilistically</p>
-            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">2. Random Drop</h4>
+            <p class="mb-2 text-gray-800 dark:text-gray-200">Drop requests probabilistically</p>
+            <div class="code-block">
 const dropRate = calculateDropRate(); // 0.0 to 1.0
 
 if (Math.random() < dropRate) {
@@ -244,9 +244,9 @@ if (Math.random() < dropRate) {
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">3. Deadline-Based</h4>
-            <p class="mb-2">Drop requests that can't complete in time</p>
-            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">3. Deadline-Based</h4>
+            <p class="mb-2 text-gray-800 dark:text-gray-200">Drop requests that can't complete in time</p>
+            <div class="code-block">
 const requestDeadline = req.headers['x-deadline'];
 const timeRemaining = requestDeadline - Date.now();
 
@@ -258,9 +258,9 @@ if (timeRemaining < estimatedProcessingTime) {
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">4. Queue-Based</h4>
-            <p class="mb-2">Limit queue size, reject when full</p>
-            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">4. Queue-Based</h4>
+            <p class="mb-2 text-gray-800 dark:text-gray-200">Limit queue size, reject when full</p>
+            <div class="code-block">
 if (queue.size() >= maxQueueSize) {
     return res.status(503).send('Queue full');
 }
@@ -269,8 +269,8 @@ queue.add(request);
             </div>
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Client Retry Strategy</h3>
-        <ul class="list-disc ml-6 space-y-2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Client Retry Strategy</h3>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li>Use exponential backoff</li>
             <li>Add jitter to prevent thundering herd</li>
             <li>Respect 503 responses (don't retry immediately)</li>
@@ -278,16 +278,16 @@ queue.add(request);
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">4. Adaptive Throttling</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">4. Adaptive Throttling</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Adaptive throttling dynamically adjusts rate limits based on system load and health, 
             rather than using static limits.
         </p>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">How It Works</h3>
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">How It Works</h3>
+        <div class="code-block">
 // Monitor system health
 const cpuUsage = await getCPUUsage();
 const queueDepth = getQueueDepth();
@@ -310,8 +310,8 @@ if (requestRate > rateLimit) {
 }
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Token Bucket with Adaptation</h3>
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Token Bucket with Adaptation</h3>
+        <div class="code-block">
 class AdaptiveTokenBucket {
     constructor(baseRate) {
         this.baseRate = baseRate;
@@ -351,16 +351,16 @@ class AdaptiveTokenBucket {
 }
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Benefits</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Benefits</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li>Automatically responds to load</li>
             <li>Maximizes throughput when healthy</li>
             <li>Protects system when stressed</li>
             <li>No manual tuning needed</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Implementation Tips</h3>
-        <ul class="list-disc ml-6 space-y-2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Implementation Tips</h3>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li>Use multiple signals (CPU, memory, errors)</li>
             <li>Adjust gradually (avoid oscillation)</li>
             <li>Set min/max bounds</li>
@@ -368,11 +368,11 @@ class AdaptiveTokenBucket {
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Performance Monitoring</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Performance Monitoring</h2>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Key Metrics</h3>
-        <ul class="list-disc ml-6 space-y-2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Key Metrics</h3>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li><b>Latency percentiles:</b> P50, P95, P99, P99.9</li>
             <li><b>Throughput:</b> Requests per second</li>
             <li><b>Error rate:</b> Percentage of failed requests</li>
@@ -382,10 +382,10 @@ class AdaptiveTokenBucket {
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Key Interview Takeaways</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Key Interview Takeaways</h2>
 
-        <ul class="list-disc ml-6 space-y-2">
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li>Hot partitions cause bottlenecks - mitigate with caching, randomization, or splitting</li>
             <li>Tail latency impacts overall user experience - use hedged requests and read from multiple replicas</li>
             <li>Load shedding protects system by dropping low-priority traffic when overloaded</li>

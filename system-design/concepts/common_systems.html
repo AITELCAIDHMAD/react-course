@@ -1,20 +1,20 @@
-<body class="bg-gray-50 text-gray-800 p-8 max-w-5xl mx-auto">
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 p-8 max-w-5xl mx-auto">
 
-    <h1 class="text-4xl font-bold text-gray-900 mb-8">Design: URL Shortener (TinyURL/Bitly)</h1>
+    <h1 class="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-8">Design: URL Shortener (TinyURL/Bitly)</h1>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Problem Statement</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Problem Statement</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Design a URL shortening service like TinyURL or Bitly that converts long URLs into short, 
             shareable links and tracks analytics.
         </p>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Requirements</h3>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Requirements</h3>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">Functional</h4>
-            <ul class="list-disc ml-6 space-y-1">
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Functional</h4>
+            <ul class="list-disc ml-6 space-y-1 text-gray-800 dark:text-gray-200">
                 <li>Generate short URL from long URL</li>
                 <li>Redirect short URL to original URL</li>
                 <li>Custom short URLs (optional)</li>
@@ -24,8 +24,8 @@
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">Non-Functional</h4>
-            <ul class="list-disc ml-6 space-y-1">
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Non-Functional</h4>
+            <ul class="list-disc ml-6 space-y-1 text-gray-800 dark:text-gray-200">
                 <li>High availability (99.99%)</li>
                 <li>Low latency (< 100ms for redirect)</li>
                 <li>Scalable (millions of URLs)</li>
@@ -33,18 +33,18 @@
             </ul>
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Example</h3>
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Example</h3>
+        <div class="code-block">
 Long URL:  https://www.example.com/very/long/url/with/many/parameters
            ↓
 Short URL: https://tiny.url/abc123
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Capacity Estimation</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Capacity Estimation</h2>
 
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+        <div class="code-block">
 // Traffic
 URL creations: 100M per month = 40 per second
 Redirects: 10B per month = 4000 per second
@@ -63,10 +63,10 @@ Use 6 characters
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">API Design</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">API Design</h2>
 
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <div class="code-block">
 // Create short URL
 POST /api/shorten
 {
@@ -97,11 +97,11 @@ GET /api/analytics/abc123
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Short URL Generation</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Short URL Generation</h2>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Approach 1: Hash Function</h3>
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Approach 1: Hash Function</h3>
+        <div class="code-block">
 // Use MD5/SHA256 and take first 6 characters
 const hash = md5(longUrl);
 const shortCode = hash.substring(0, 6);
@@ -116,8 +116,8 @@ if (await db.exists(shortCode)) {
 }
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Approach 2: Auto-increment ID + Base62 Encoding</h3>
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Approach 2: Auto-increment ID + Base62 Encoding</h3>
+        <div class="code-block">
 // Generate unique ID
 const id = await db.getNextId(); // 1, 2, 3, ...
 
@@ -140,8 +140,8 @@ function base62Encode(num) {
 // Cons: Predictable, sequential
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Approach 3: Random String + Collision Check (Best)</h3>
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Approach 3: Random String + Collision Check (Best)</h3>
+        <div class="code-block">
 async function generateShortCode() {
     const chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
     let shortCode = '';
@@ -164,10 +164,10 @@ async function generateShortCode() {
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Database Design</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Database Design</h2>
 
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <div class="code-block">
 // SQL Schema
 CREATE TABLE urls (
     id BIGINT PRIMARY KEY AUTO_INCREMENT,
@@ -203,10 +203,10 @@ CREATE TABLE clicks (
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">System Architecture</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">System Architecture</h2>
 
-        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md font-mono text-sm whitespace-pre mb-4 border border-blue-200 dark:border-blue-800">
           [Load Balancer]
                 |
         +-------+-------+
@@ -222,8 +222,8 @@ CREATE TABLE clicks (
         [Analytics Service]
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Create URL Flow</h3>
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Create URL Flow</h3>
+        <div class="code-block">
 1. Client sends POST /api/shorten
 2. API server generates short code
 3. Check cache if exists
@@ -233,8 +233,8 @@ CREATE TABLE clicks (
 5. Return short URL
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Redirect Flow</h3>
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Redirect Flow</h3>
+        <div class="code-block">
 1. Client requests GET /abc123
 2. Check cache for short code
 3. If cache hit:
@@ -247,11 +247,11 @@ CREATE TABLE clicks (
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Optimizations</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Optimizations</h2>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">1. Caching</h3>
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">1. Caching</h3>
+        <div class="code-block">
 // Redis cache
 cache.set(shortCode, longUrl, { ttl: 3600 });
 
@@ -259,22 +259,22 @@ cache.set(shortCode, longUrl, { ttl: 3600 });
 // 80/20 rule: 20% of URLs get 80% of traffic
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">2. Analytics Processing</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">2. Analytics Processing</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li>Async processing with message queue</li>
             <li>Batch inserts to database</li>
             <li>Use time-series database (InfluxDB, TimescaleDB)</li>
             <li>Pre-aggregate statistics</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">3. CDN</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">3. CDN</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li>Cache redirect responses at edge</li>
             <li>Reduce latency globally</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">4. Database Sharding</h3>
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">4. Database Sharding</h3>
+        <div class="code-block">
 // Shard by first character of short code
 Shard 0: a-m
 Shard 1: n-z
@@ -285,10 +285,10 @@ shardId = hash(shortCode) % numShards
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Security Considerations</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Security Considerations</h2>
 
-        <ul class="list-disc ml-6 space-y-2">
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li><b>Rate Limiting:</b> Prevent abuse (limit creates per user/IP)</li>
             <li><b>Malicious URLs:</b> Scan for phishing/malware</li>
             <li><b>Spam Prevention:</b> CAPTCHA for anonymous users</li>
@@ -296,10 +296,10 @@ shardId = hash(shortCode) % numShards
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Key Interview Takeaways</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Key Interview Takeaways</h2>
 
-        <ul class="list-disc ml-6 space-y-2">
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li>Use base62 encoding or random string for short codes</li>
             <li>6 characters sufficient for billions of URLs (62^6)</li>
             <li>Cache heavily - read-heavy workload (100:1 ratio)</li>

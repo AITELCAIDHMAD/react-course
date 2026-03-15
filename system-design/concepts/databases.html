@@ -1,16 +1,16 @@
-<body class="bg-gray-50 text-gray-800 p-8 max-w-5xl mx-auto">
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 p-8 max-w-5xl mx-auto">
 
-    <h1 class="text-4xl font-bold text-gray-900 mb-8">Advanced Database Concepts</h1>
+    <h1 class="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-8">Advanced Database Concepts</h1>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">1. Sharding</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">1. Sharding</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Sharding is a database partitioning technique that splits data across multiple databases to improve 
             scalability and performance. Each shard is a separate database instance holding a subset of the data.
         </p>
 
-        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md font-mono text-sm whitespace-pre mb-4 border border-blue-200 dark:border-blue-800">
 Users (10 million records)
         ↓
    [Sharding]
@@ -21,12 +21,12 @@ Shard 3: Users 5M-7.5M   (Server 3)
 Shard 4: Users 7.5M-10M  (Server 4)
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Sharding Strategies</h3>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Sharding Strategies</h3>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">Range-Based Sharding</h4>
-            <p class="mb-2">Data divided by value ranges</p>
-            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Range-Based Sharding</h4>
+            <p class="mb-2 text-gray-800 dark:text-gray-200">Data divided by value ranges</p>
+            <div class="code-block">
 Shard 1: users with ID 1-1000
 Shard 2: users with ID 1001-2000
 Shard 3: users with ID 2001-3000
@@ -34,9 +34,9 @@ Shard 3: users with ID 2001-3000
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">Hash-Based Sharding</h4>
-            <p class="mb-2">Apply hash function to determine shard</p>
-            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Hash-Based Sharding</h4>
+            <p class="mb-2 text-gray-800 dark:text-gray-200">Apply hash function to determine shard</p>
+            <div class="code-block">
 shardId = hash(userId) % numberOfShards
 
 User 123 → hash(123) % 4 → Shard 2
@@ -45,25 +45,25 @@ User 456 → hash(456) % 4 → Shard 0
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">Geographic Sharding</h4>
-            <p class="mb-2">Data divided by geography</p>
-            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Geographic Sharding</h4>
+            <p class="mb-2 text-gray-800 dark:text-gray-200">Data divided by geography</p>
+            <div class="code-block">
 Shard 1: US users
 Shard 2: EU users
 Shard 3: Asia users
             </div>
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Benefits</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Benefits</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li>Horizontal scalability - add more shards as data grows</li>
             <li>Improved query performance - smaller datasets per shard</li>
             <li>Reduced resource contention</li>
             <li>Geographic locality for better latency</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Challenges</h3>
-        <ul class="list-disc ml-6 space-y-2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Challenges</h3>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li>Complex queries across shards</li>
             <li>No foreign key constraints across shards</li>
             <li>Rebalancing when adding/removing shards</li>
@@ -71,23 +71,23 @@ Shard 3: Asia users
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">2. Replication</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">2. Replication</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Replication copies data across multiple database servers to improve availability, durability, 
             and read performance.
         </p>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Why Replicate?</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Why Replicate?</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li><b>High Availability:</b> System continues if one replica fails</li>
             <li><b>Read Scaling:</b> Distribute read queries across replicas</li>
             <li><b>Data Durability:</b> Multiple copies prevent data loss</li>
             <li><b>Geographic Distribution:</b> Replicas closer to users reduce latency</li>
         </ul>
 
-        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md font-mono text-sm whitespace-pre mb-4 border border-blue-200 dark:border-blue-800">
         Primary
           |
     [Replication]
@@ -95,23 +95,23 @@ Shard 3: Asia users
 Replica1 Replica2 Replica3
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Replication Types</h3>
-        <ul class="list-disc ml-6 space-y-2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Replication Types</h3>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li><b>Synchronous:</b> Wait for all replicas before confirming write (slower, consistent)</li>
             <li><b>Asynchronous:</b> Confirm write immediately, replicate later (faster, eventual consistency)</li>
             <li><b>Semi-synchronous:</b> Wait for at least one replica</li>
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">3. Leader-Follower Replication</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">3. Leader-Follower Replication</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Also called primary-replica or master-slave replication. One node (leader) handles all writes, 
             followers receive updates and handle read queries.
         </p>
 
-        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md font-mono text-sm whitespace-pre mb-4 border border-blue-200 dark:border-blue-800">
         +--------+
         | Leader |  ← All writes go here
         +--------+
@@ -124,8 +124,8 @@ Replica1 Replica2 Replica3
 +----------+  +----------+
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">How It Works</h3>
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">How It Works</h3>
+        <div class="code-block">
 1. Client sends write to Leader
 2. Leader writes to its database
 3. Leader sends change log to Followers
@@ -133,17 +133,17 @@ Replica1 Replica2 Replica3
 5. Reads can be served from any Follower
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Benefits</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Benefits</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li>Scales read traffic (add more followers)</li>
             <li>Simple to understand and implement</li>
             <li>Consistent writes (single leader)</li>
             <li>Followers can be geographically distributed</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Handling Leader Failure</h3>
-        <p class="mb-2">When leader fails, promote a follower to leader (failover)</p>
-        <ul class="list-disc ml-6 space-y-2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Handling Leader Failure</h3>
+        <p class="mb-2 text-gray-800 dark:text-gray-200">When leader fails, promote a follower to leader (failover)</p>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li>Detect failure (timeout, heartbeat)</li>
             <li>Choose new leader (most up-to-date follower)</li>
             <li>Reconfigure system to use new leader</li>
@@ -151,15 +151,15 @@ Replica1 Replica2 Replica3
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">4. Multi-Leader Replication</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">4. Multi-Leader Replication</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Multiple nodes accept write operations. Each leader replicates changes to other leaders and followers. 
             Useful for multi-datacenter setups.
         </p>
 
-        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md font-mono text-sm whitespace-pre mb-4 border border-blue-200 dark:border-blue-800">
 Datacenter 1          Datacenter 2
 +--------+            +--------+
 | Leader1| ←-------→ | Leader2|
@@ -169,28 +169,28 @@ Datacenter 1          Datacenter 2
 Followers             Followers
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Use Cases</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Use Cases</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li>Multi-datacenter deployments</li>
             <li>Offline-capable applications (mobile apps)</li>
             <li>Collaborative editing tools</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Benefits</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Benefits</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li>Lower write latency (write to nearest leader)</li>
             <li>Works even if datacenter goes down</li>
             <li>Scales write throughput</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Challenges</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Challenges</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li><b>Write Conflicts:</b> Same data modified in different datacenters</li>
             <li>Complex conflict resolution needed</li>
             <li>Harder to maintain consistency</li>
         </ul>
 
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+        <div class="code-block">
 // Example conflict
 Leader1: Update user.name = "Alice" at T1
 Leader2: Update user.name = "Bob"   at T1
@@ -203,61 +203,61 @@ Leader2: Update user.name = "Bob"   at T1
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">5. Database Partitioning</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">5. Database Partitioning</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Partitioning (also called sharding) splits a large database into smaller, manageable pieces. 
             Each partition contains a subset of data.
         </p>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Vertical Partitioning</h3>
-        <p class="mb-2">Split tables by columns</p>
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Vertical Partitioning</h3>
+        <p class="mb-2 text-gray-800 dark:text-gray-200">Split tables by columns</p>
+        <div class="code-block">
 Original: users(id, name, email, address, preferences)
            ↓
 Partition 1: users_basic(id, name, email)
 Partition 2: users_details(id, address, preferences)
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Horizontal Partitioning</h3>
-        <p class="mb-2">Split table by rows (this is sharding)</p>
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Horizontal Partitioning</h3>
+        <p class="mb-2 text-gray-800 dark:text-gray-200">Split table by rows (this is sharding)</p>
+        <div class="code-block">
 Original: users(id, name, email) - 10M rows
            ↓
 Partition 1: users 1-5M
 Partition 2: users 5M-10M
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Choosing a Partition Key</h3>
-        <p class="mb-2">The partition key determines how data is distributed</p>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Choosing a Partition Key</h3>
+        <p class="mb-2 text-gray-800 dark:text-gray-200">The partition key determines how data is distributed</p>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li><b>Good keys:</b> High cardinality, evenly distributed, used in queries</li>
             <li><b>Bad keys:</b> Create hot spots, uneven distribution</li>
             <li>Example good keys: user_id, timestamp_hash</li>
             <li>Example bad keys: status (limited values), country (uneven distribution)</li>
         </ul>
 
-        <div class="bg-blue-50 p-4 rounded-md">
-            <p class="mb-2"><b>Hot Spot Problem:</b></p>
-            <p class="mb-2">If partition key is "celebrity status", celebrity partition gets overwhelmed</p>
+        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md border border-blue-200 dark:border-blue-800">
+            <p class="mb-2 text-gray-800 dark:text-gray-200"><b>Hot Spot Problem:</b></p>
+            <p class="mb-2 text-gray-800 dark:text-gray-200">If partition key is "celebrity status", celebrity partition gets overwhelmed</p>
             <p><b>Solution:</b> Add randomness or use compound keys to distribute load</p>
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Replication vs Sharding</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Replication vs Sharding</h2>
 
         <div class="bg-gray-50 p-4 rounded-md">
             <h3 class="text-lg font-semibold text-gray-800 mb-2">Replication</h3>
-            <ul class="list-disc ml-6 space-y-2 mb-4">
+            <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
                 <li>Same data on multiple servers</li>
                 <li>Improves availability and read performance</li>
                 <li>Doesn't help with write scaling or storage limits</li>
             </ul>
 
             <h3 class="text-lg font-semibold text-gray-800 mb-2">Sharding</h3>
-            <ul class="list-disc ml-6 space-y-2 mb-4">
+            <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
                 <li>Different data on different servers</li>
                 <li>Improves write performance and storage capacity</li>
                 <li>More complex queries and transactions</li>
@@ -267,10 +267,10 @@ Partition 2: users 5M-10M
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Key Interview Takeaways</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Key Interview Takeaways</h2>
 
-        <ul class="list-disc ml-6 space-y-2">
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li>Sharding horizontally scales databases by splitting data across servers</li>
             <li>Replication copies data for availability and read scaling</li>
             <li>Leader-follower is most common: writes to leader, reads from followers</li>

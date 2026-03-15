@@ -1,20 +1,20 @@
-<body class="bg-gray-50 text-gray-800 p-8 max-w-5xl mx-auto">
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 p-8 max-w-5xl mx-auto">
 
-    <h1 class="text-4xl font-bold text-gray-900 mb-8">Design: Ride Matching (Uber)</h1>
+    <h1 class="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-8">Design: Ride Matching (Uber)</h1>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Problem Statement</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Problem Statement</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Design a ride-sharing platform like Uber that matches riders with drivers in real-time, 
             tracks rides, handles payments, and calculates dynamic pricing.
         </p>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Requirements</h3>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Requirements</h3>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">Functional Requirements</h4>
-            <ul class="list-disc ml-6 space-y-1">
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Functional Requirements</h4>
+            <ul class="list-disc ml-6 space-y-1 text-gray-800 dark:text-gray-200">
                 <li>Riders request rides with pickup and dropoff locations</li>
                 <li>Match riders with nearby available drivers</li>
                 <li>Real-time location tracking during ride</li>
@@ -27,8 +27,8 @@
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">Non-Functional Requirements</h4>
-            <ul class="list-disc ml-6 space-y-1">
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Non-Functional Requirements</h4>
+            <ul class="list-disc ml-6 space-y-1 text-gray-800 dark:text-gray-200">
                 <li>Support 100M users globally</li>
                 <li>Match rider with driver in < 5 seconds</li>
                 <li>Track 1M concurrent rides</li>
@@ -39,10 +39,10 @@
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Capacity Estimation</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Capacity Estimation</h2>
 
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+        <div class="code-block">
 // Users and Drivers
 Total users: 100M
 Total drivers: 5M
@@ -69,10 +69,10 @@ Location points: 1M rides * 1 hour * 12 updates/min * 100 bytes = 7.2 TB/day
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">High-Level Architecture</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">High-Level Architecture</h2>
 
-        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md font-mono text-sm whitespace-pre mb-4 border border-blue-200 dark:border-blue-800">
                 [Load Balancer]
                       |
         +-------------+-------------+
@@ -94,11 +94,11 @@ Location points: 1M rides * 1 hour * 12 updates/min * 100 bytes = 7.2 TB/day
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Core Components</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Core Components</h2>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">1. Location Service</h3>
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">1. Location Service</h3>
+        <div class="code-block">
 // Driver sends location updates via WebSocket
 websocket.send({
     driverId: 12345,
@@ -137,8 +137,8 @@ const nearbyDrivers = await redis.georadius(
 // ]
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">2. Matching Service</h3>
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">2. Matching Service</h3>
+        <div class="code-block">
 // Rider requests ride
 POST /api/rides/request
 {
@@ -202,8 +202,8 @@ function calculateScore(driver, request) {
 }
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">3. Trip Service</h3>
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">3. Trip Service</h3>
+        <div class="code-block">
 // Trip lifecycle
 const tripStates = [
     'requested',    // Rider requests ride
@@ -241,8 +241,8 @@ const tripStates = [
 - Notify rider when driver arrives
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">4. Pricing Service (Surge Pricing)</h3>
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">4. Pricing Service (Surge Pricing)</h3>
+        <div class="code-block">
 // Dynamic pricing based on supply/demand
 function calculateSurge(location, time) {
     const area = getArea(location); // City divided into hexagons
@@ -294,14 +294,14 @@ function calculateFare(distance, duration, surge) {
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Geospatial Indexing</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Geospatial Indexing</h2>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Approaches</h3>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Approaches</h3>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">1. Geohashing</h4>
-            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">1. Geohashing</h4>
+            <div class="code-block">
 // Convert lat/lng to geohash
 const geohash = encodeGeoHash(37.7749, -122.4194, precision=6);
 // Result: "9q8yy"
@@ -323,8 +323,8 @@ AND status = 'available';
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">2. QuadTree</h4>
-            <p class="mb-2">Recursively divide map into 4 quadrants</p>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">2. QuadTree</h4>
+            <p class="mb-2 text-gray-800 dark:text-gray-200">Recursively divide map into 4 quadrants</p>
             <ul class="list-disc ml-6 space-y-1 text-sm">
                 <li>Efficient for in-memory searches</li>
                 <li>Used for real-time queries</li>
@@ -333,15 +333,15 @@ AND status = 'available';
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">3. Redis Geospatial (Uber's choice)</h4>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">3. Redis Geospatial (Uber's choice)</h4>
             <p>Built-in geospatial commands with sorted sets</p>
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Database Design</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Database Design</h2>
 
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <div class="code-block">
 // Users (PostgreSQL)
 CREATE TABLE users (
     user_id BIGINT PRIMARY KEY,
@@ -389,37 +389,37 @@ CREATE TABLE trips (
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Optimizations</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Optimizations</h2>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">1. Location Updates</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">1. Location Updates</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li><b>WebSocket:</b> Persistent connection for real-time updates</li>
             <li><b>Compression:</b> Compress location data</li>
             <li><b>Batching:</b> Send multiple updates together</li>
             <li><b>Adaptive frequency:</b> More frequent updates when moving fast</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">2. Matching Optimization</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">2. Matching Optimization</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li>Start with 1 km radius, expand if no drivers found</li>
             <li>Pre-compute driver availability zones</li>
             <li>Use machine learning for better driver selection</li>
             <li>Parallel requests to multiple drivers (first to accept wins)</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">3. Sharding Strategy</h3>
-        <ul class="list-disc ml-6 space-y-2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">3. Sharding Strategy</h3>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li>Shard trips by geographic region</li>
             <li>Shard users by user_id</li>
             <li>Hot regions get dedicated shards</li>
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Fault Tolerance</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Fault Tolerance</h2>
 
-        <ul class="list-disc ml-6 space-y-2">
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li><b>Multi-region deployment:</b> Active in multiple cities/regions</li>
             <li><b>Fallback matching:</b> If primary matching fails, use backup algorithm</li>
             <li><b>Offline maps:</b> Drivers cache maps for offline navigation</li>
@@ -429,10 +429,10 @@ CREATE TABLE trips (
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Key Interview Takeaways</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Key Interview Takeaways</h2>
 
-        <ul class="list-disc ml-6 space-y-2">
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li>Redis Geospatial for real-time driver location queries</li>
             <li>WebSocket for persistent connection and real-time updates</li>
             <li>Geohashing or QuadTree for efficient spatial searches</li>

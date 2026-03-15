@@ -1,36 +1,36 @@
-<body class="bg-gray-50 text-gray-800 p-8 max-w-5xl mx-auto">
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 p-8 max-w-5xl mx-auto">
 
-    <h1 class="text-4xl font-bold text-gray-900 mb-8">Advanced Caching Strategies</h1>
+    <h1 class="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-8">Advanced Caching Strategies</h1>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">1. Cache Invalidation</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">1. Cache Invalidation</h2>
 
         <p class="mb-4 italic">
             "There are only two hard things in Computer Science: cache invalidation and naming things." - Phil Karlton
         </p>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Cache invalidation is the process of removing or updating stale data from the cache. 
             It ensures users don't see outdated information.
         </p>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Invalidation Strategies</h3>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Invalidation Strategies</h3>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">1. Time-Based (TTL)</h4>
-            <p class="mb-2">Cache entries expire after a fixed time period</p>
-            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">1. Time-Based (TTL)</h4>
+            <p class="mb-2 text-gray-800 dark:text-gray-200">Cache entries expire after a fixed time period</p>
+            <div class="code-block">
 cache.set('user:123', userData, { ttl: 3600 }); // Expires in 1 hour
 
 // After 1 hour, cache automatically removes entry
             </div>
-            <p class="mt-2"><b>Pros:</b> Simple, automatic | <b>Cons:</b> May serve stale data until expiry</p>
+            <p class="mt-2 text-gray-800 dark:text-gray-200"><b>Pros:</b> Simple, automatic | <b>Cons:</b> May serve stale data until expiry</p>
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">2. Event-Based Invalidation</h4>
-            <p class="mb-2">Invalidate cache when data changes</p>
-            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">2. Event-Based Invalidation</h4>
+            <p class="mb-2 text-gray-800 dark:text-gray-200">Invalidate cache when data changes</p>
+            <div class="code-block">
 async function updateUser(userId, data) {
     // Update database
     await db.users.update(userId, data);
@@ -39,13 +39,13 @@ async function updateUser(userId, data) {
     await cache.delete(`user:${userId}`);
 }
             </div>
-            <p class="mt-2"><b>Pros:</b> Always fresh data | <b>Cons:</b> Complex, requires event tracking</p>
+            <p class="mt-2 text-gray-800 dark:text-gray-200"><b>Pros:</b> Always fresh data | <b>Cons:</b> Complex, requires event tracking</p>
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">3. Write-Through Invalidation</h4>
-            <p class="mb-2">Update cache immediately when data changes</p>
-            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">3. Write-Through Invalidation</h4>
+            <p class="mb-2 text-gray-800 dark:text-gray-200">Update cache immediately when data changes</p>
+            <div class="code-block">
 async function updateUser(userId, data) {
     await db.users.update(userId, data);
     
@@ -56,9 +56,9 @@ async function updateUser(userId, data) {
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">4. Version-Based Keys</h4>
-            <p class="mb-2">Include version in cache key to automatically invalidate</p>
-            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">4. Version-Based Keys</h4>
+            <p class="mb-2 text-gray-800 dark:text-gray-200">Include version in cache key to automatically invalidate</p>
+            <div class="code-block">
 // Old cache key
 cache.set('user:123:v1', userData);
 
@@ -70,22 +70,22 @@ cache.set('user:123:v2', updatedData);
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">2. Write-Back Cache</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">2. Write-Back Cache</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Also called write-behind cache. Data is written to cache immediately, and database writes 
             happen asynchronously in the background.
         </p>
 
-        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md font-mono text-sm whitespace-pre mb-4 border border-blue-200 dark:border-blue-800">
 1. Write to cache (fast, returns immediately)
 2. Acknowledge write to client
 3. Background process writes to database
 4. Database eventually consistent with cache
         </div>
 
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <div class="code-block">
 async function updateUser(userId, data) {
     // Write to cache immediately
     await cache.set(`user:${userId}`, data);
@@ -103,31 +103,31 @@ async function updateUser(userId, data) {
 }
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Benefits</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Benefits</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li>Very fast writes (no database wait)</li>
             <li>Reduces database load</li>
             <li>Good for write-heavy workloads</li>
             <li>Can batch multiple writes together</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Risks</h3>
-        <ul class="list-disc ml-6 space-y-2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Risks</h3>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li>Data loss if cache fails before DB write</li>
             <li>Complex error handling</li>
             <li>Cache and DB can be inconsistent temporarily</li>
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">3. Distributed Cache</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">3. Distributed Cache</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             A cache system that spans multiple servers, allowing horizontal scaling and higher capacity. 
             Data is distributed across cache nodes.
         </p>
 
-        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md font-mono text-sm whitespace-pre mb-4 border border-blue-200 dark:border-blue-800">
       Application
            |
     [Consistent Hashing]
@@ -135,8 +135,8 @@ async function updateUser(userId, data) {
 Cache1  Cache2  Cache3
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">How It Works</h3>
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">How It Works</h3>
+        <div class="code-block">
 // Determine which cache node to use
 function getCacheNode(key) {
     const hash = hashFunction(key);
@@ -149,20 +149,20 @@ const node = getCacheNode('user:123');
 await node.set('user:123', userData);
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Consistent Hashing</h3>
-        <p class="mb-2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Consistent Hashing</h3>
+        <p class="mb-2 text-gray-800 dark:text-gray-200">
             Minimizes cache invalidation when nodes are added or removed. 
             Only a small portion of keys need to be remapped.
         </p>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li>Hash keys and nodes onto a ring</li>
             <li>Key goes to first node clockwise</li>
             <li>Adding/removing node only affects immediate neighbors</li>
             <li>Used by Redis Cluster, Memcached, Cassandra</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Popular Distributed Caches</h3>
-        <ul class="list-disc ml-6 space-y-2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Popular Distributed Caches</h3>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li><b>Redis Cluster</b> - Automatic sharding, replication</li>
             <li><b>Memcached</b> - Simple, fast, distributed key-value</li>
             <li><b>Hazelcast</b> - In-memory data grid</li>
@@ -170,51 +170,51 @@ await node.set('user:123', userData);
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">4. Cache Eviction Policies</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">4. Cache Eviction Policies</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             When cache is full, eviction policies determine which entries to remove to make room for new data.
         </p>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">LRU (Least Recently Used)</h3>
-        <p class="mb-2">Evict the entry that hasn't been accessed for the longest time</p>
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">LRU (Least Recently Used)</h3>
+        <p class="mb-2 text-gray-800 dark:text-gray-200">Evict the entry that hasn't been accessed for the longest time</p>
+        <div class="code-block">
 Cache: [A, B, C] (max size: 3)
 Access: B → Cache: [A, C, B]
 Access: A → Cache: [C, B, A]
 Insert: D → Evict C (least recently used)
         → Cache: [B, A, D]
         </div>
-        <p class="mb-4"><b>Best for:</b> General purpose, temporal locality</p>
+        <p class="mb-4 text-gray-800 dark:text-gray-200"><b>Best for:</b> General purpose, temporal locality</p>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">LFU (Least Frequently Used)</h3>
-        <p class="mb-2">Evict the entry accessed the fewest times</p>
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">LFU (Least Frequently Used)</h3>
+        <p class="mb-2 text-gray-800 dark:text-gray-200">Evict the entry accessed the fewest times</p>
+        <div class="code-block">
 Cache: A(5 hits), B(3 hits), C(8 hits)
 Insert: D → Evict B (least frequent)
         </div>
-        <p class="mb-4"><b>Best for:</b> Long-term popular items</p>
+        <p class="mb-4 text-gray-800 dark:text-gray-200"><b>Best for:</b> Long-term popular items</p>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">FIFO (First In First Out)</h3>
-        <p class="mb-2">Evict oldest entry regardless of usage</p>
-        <p class="mb-4"><b>Best for:</b> Simple, predictable eviction</p>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">FIFO (First In First Out)</h3>
+        <p class="mb-2 text-gray-800 dark:text-gray-200">Evict oldest entry regardless of usage</p>
+        <p class="mb-4 text-gray-800 dark:text-gray-200"><b>Best for:</b> Simple, predictable eviction</p>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Random</h3>
-        <p class="mb-2">Randomly select entry to evict</p>
-        <p class="mb-4"><b>Best for:</b> Low overhead, no access pattern assumptions</p>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Random</h3>
+        <p class="mb-2 text-gray-800 dark:text-gray-200">Randomly select entry to evict</p>
+        <p class="mb-4 text-gray-800 dark:text-gray-200"><b>Best for:</b> Low overhead, no access pattern assumptions</p>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">TTL-Based</h3>
-        <p class="mb-2">Evict expired entries first</p>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">TTL-Based</h3>
+        <p class="mb-2 text-gray-800 dark:text-gray-200">Evict expired entries first</p>
         <p><b>Best for:</b> Time-sensitive data</p>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Advanced Caching Patterns</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Advanced Caching Patterns</h2>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">1. Cache Stampede Prevention</h3>
-        <p class="mb-2">Problem: When cache expires, many requests hit database simultaneously</p>
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">1. Cache Stampede Prevention</h3>
+        <p class="mb-2 text-gray-800 dark:text-gray-200">Problem: When cache expires, many requests hit database simultaneously</p>
+        <div class="code-block">
 // Solution: Use locks to ensure only one request updates cache
 async function getData(key) {
     let data = await cache.get(key);
@@ -238,9 +238,9 @@ async function getData(key) {
 }
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">2. Refresh-Ahead</h3>
-        <p class="mb-2">Proactively refresh cache before expiry</p>
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">2. Refresh-Ahead</h3>
+        <p class="mb-2 text-gray-800 dark:text-gray-200">Proactively refresh cache before expiry</p>
+        <div class="code-block">
 // Refresh cache when 80% of TTL has passed
 if (cacheAge > 0.8 * ttl) {
     // Trigger background refresh
@@ -249,8 +249,8 @@ if (cacheAge > 0.8 * ttl) {
 // Return current cached value while refresh happens
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">3. Multi-Level Caching</h3>
-        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">3. Multi-Level Caching</h3>
+        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md font-mono text-sm whitespace-pre border border-blue-200 dark:border-blue-800">
 L1: In-memory (application)  - 1ms    - 100MB
 L2: Redis (network)          - 5ms    - 10GB
 L3: CDN                      - 20ms   - 1TB
@@ -258,11 +258,11 @@ L4: Database                 - 100ms  - Unlimited
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Cache Monitoring</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Cache Monitoring</h2>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Key Metrics</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Key Metrics</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li><b>Hit Rate:</b> % of requests served from cache (target: 80%+)</li>
             <li><b>Miss Rate:</b> % of requests that miss cache</li>
             <li><b>Eviction Rate:</b> How often entries are evicted</li>
@@ -270,7 +270,7 @@ L4: Database                 - 100ms  - Unlimited
             <li><b>Memory Usage:</b> Cache size and utilization</li>
         </ul>
 
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+        <div class="code-block">
 Hit Rate = (Cache Hits) / (Total Requests) × 100
 
 Example:
@@ -280,10 +280,10 @@ Hit Rate = 850/1000 = 85% ✓ Good!
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Key Interview Takeaways</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Key Interview Takeaways</h2>
 
-        <ul class="list-disc ml-6 space-y-2">
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li>Cache invalidation is critical but complex - use TTL + event-based</li>
             <li>Write-back cache improves write performance but risks data loss</li>
             <li>Distributed caches scale horizontally using consistent hashing</li>

@@ -1,22 +1,22 @@
-<body class="bg-gray-50 text-gray-800 p-8 max-w-5xl mx-auto">
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 p-8 max-w-5xl mx-auto">
 
-    <h1 class="text-4xl font-bold text-gray-900 mb-8">Scalability Patterns</h1>
+    <h1 class="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-8">Scalability Patterns</h1>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">1. Stateless Services</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">1. Stateless Services</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             A stateless service doesn't store client session data on the server. Each request contains all 
             necessary information. This enables easy horizontal scaling and load balancing.
         </p>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Stateful vs Stateless</h3>
-        <div class="bg-gray-50 p-4 rounded-md mb-4">
-            <p class="mb-2"><b>Stateful:</b> Server remembers previous requests (sessions stored on server)</p>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Stateful vs Stateless</h3>
+        <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-md mb-4 border border-gray-200 dark:border-gray-700">
+            <p class="mb-2 text-gray-800 dark:text-gray-200"><b>Stateful:</b> Server remembers previous requests (sessions stored on server)</p>
             <p><b>Stateless:</b> Each request is independent (sessions stored externally or in tokens)</p>
         </div>
 
-        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md font-mono text-sm whitespace-pre mb-4 border border-blue-200 dark:border-blue-800">
 Stateful Problem:
 User → Server1 (stores session) → Server1 required for all requests
                                    Can't use Server2, Server3
@@ -26,7 +26,7 @@ User → Any Server (no session storage) → Can use Server1, 2, or 3
        Session in Redis/JWT
         </div>
 
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <div class="code-block">
 // Stateful (BAD for scaling)
 const sessions = {}; // In-memory sessions
 
@@ -47,31 +47,31 @@ app.get('/profile', (req, res) => {
 });
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Benefits</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Benefits</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li>Easy horizontal scaling</li>
             <li>Simple load balancing (any server can handle any request)</li>
             <li>Better fault tolerance (no session loss)</li>
             <li>Simpler deployment and updates</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Where to Store State</h3>
-        <ul class="list-disc ml-6 space-y-2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Where to Store State</h3>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li><b>Client-side:</b> JWT tokens, cookies</li>
             <li><b>Distributed cache:</b> Redis, Memcached</li>
             <li><b>Database:</b> Session storage table</li>
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">2. Autoscaling</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">2. Autoscaling</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Autoscaling automatically adjusts the number of servers based on demand. 
             Scale up during high traffic, scale down during low traffic to save costs.
         </p>
 
-        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md font-mono text-sm whitespace-pre mb-4 border border-blue-200 dark:border-blue-800">
 Low Traffic:  [Server1] [Server2]
        ↓
 High Traffic: [Server1] [Server2] [Server3] [Server4] [Server5]
@@ -79,12 +79,12 @@ High Traffic: [Server1] [Server2] [Server3] [Server4] [Server5]
 Low Traffic:  [Server1] [Server2]
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Scaling Triggers</h3>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Scaling Triggers</h3>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">CPU-Based</h4>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">CPU-Based</h4>
             <p>Scale when CPU usage exceeds threshold</p>
-            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+            <div class="code-block">
 if (avgCPU > 70%) {
     addServer();
 }
@@ -95,27 +95,27 @@ if (avgCPU < 30%) {
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">Memory-Based</h4>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Memory-Based</h4>
             <p>Scale when memory usage is high</p>
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">Request Rate</h4>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Request Rate</h4>
             <p>Scale based on number of requests per second</p>
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">Schedule-Based</h4>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Schedule-Based</h4>
             <p>Scale based on expected traffic patterns</p>
-            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+            <div class="code-block">
 // Scale up before peak hours
 08:00 AM → Scale to 10 servers
 06:00 PM → Scale down to 3 servers
             </div>
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Autoscaling Providers</h3>
-        <ul class="list-disc ml-6 space-y-2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Autoscaling Providers</h3>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li><b>AWS Auto Scaling:</b> EC2, ECS, Lambda</li>
             <li><b>Kubernetes HPA:</b> Horizontal Pod Autoscaler</li>
             <li><b>Azure Scale Sets:</b> VM autoscaling</li>
@@ -123,15 +123,15 @@ if (avgCPU < 30%) {
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">3. Service Discovery</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">3. Service Discovery</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Service discovery allows services to find each other dynamically without hardcoded addresses. 
             Essential in environments where service instances frequently change.
         </p>
 
-        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md font-mono text-sm whitespace-pre mb-4 border border-blue-200 dark:border-blue-800">
 Service A needs to call Service B
     ↓
 Service A asks Service Registry
@@ -141,8 +141,8 @@ Registry returns: "Service B is at 192.168.1.10:8080"
 Service A calls Service B
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">How It Works</h3>
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">How It Works</h3>
+        <div class="code-block">
 // Service registers itself
 serviceRegistry.register({
     name: 'payment-service',
@@ -156,10 +156,10 @@ const paymentService = await serviceRegistry.discover('payment-service');
 const response = await fetch(`http://${paymentService.host}:${paymentService.port}/pay`);
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Discovery Patterns</h3>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Discovery Patterns</h3>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">Client-Side Discovery</h4>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Client-Side Discovery</h4>
             <p>Client queries registry and selects a service instance</p>
             <ul class="list-disc ml-6 space-y-1 text-sm">
                 <li>Client controls load balancing</li>
@@ -168,7 +168,7 @@ const response = await fetch(`http://${paymentService.host}:${paymentService.por
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">Server-Side Discovery</h4>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Server-Side Discovery</h4>
             <p>Load balancer queries registry and routes requests</p>
             <ul class="list-disc ml-6 space-y-1 text-sm">
                 <li>Client doesn't need discovery logic</li>
@@ -176,8 +176,8 @@ const response = await fetch(`http://${paymentService.host}:${paymentService.por
             </ul>
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Service Discovery Tools</h3>
-        <ul class="list-disc ml-6 space-y-2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Service Discovery Tools</h3>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li><b>Consul:</b> Service mesh, health checking</li>
             <li><b>Eureka:</b> Netflix OSS, Java ecosystem</li>
             <li><b>etcd:</b> Distributed key-value store</li>
@@ -186,15 +186,15 @@ const response = await fetch(`http://${paymentService.host}:${paymentService.por
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">4. API Gateway</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">4. API Gateway</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             An API Gateway is a single entry point for all client requests. It routes requests to appropriate 
             microservices and handles cross-cutting concerns.
         </p>
 
-        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md font-mono text-sm whitespace-pre mb-4 border border-blue-200 dark:border-blue-800">
 Mobile App ────┐
 Web App    ────┼──→ [API Gateway] ──┬──→ User Service
 Third Party ───┘                    ├──→ Order Service
@@ -202,8 +202,8 @@ Third Party ───┘                    ├──→ Order Service
                                     └──→ Inventory Service
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">API Gateway Responsibilities</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">API Gateway Responsibilities</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li><b>Routing:</b> Direct requests to correct service</li>
             <li><b>Authentication:</b> Verify user identity</li>
             <li><b>Authorization:</b> Check permissions</li>
@@ -214,7 +214,7 @@ Third Party ───┘                    ├──→ Order Service
             <li><b>Monitoring:</b> Logging and metrics</li>
         </ul>
 
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <div class="code-block">
 // API Gateway configuration example
 {
     "routes": [
@@ -236,8 +236,8 @@ Third Party ───┘                    ├──→ Order Service
 }
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Benefits</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Benefits</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li>Single entry point simplifies client code</li>
             <li>Centralized security and monitoring</li>
             <li>Decouples clients from microservices</li>
@@ -245,16 +245,16 @@ Third Party ───┘                    ├──→ Order Service
             <li>Protocol translation (REST → gRPC)</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Potential Issues</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Potential Issues</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li>Single point of failure (mitigate with redundancy)</li>
             <li>Can become a bottleneck</li>
             <li>Adds latency</li>
             <li>Requires careful capacity planning</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Popular API Gateways</h3>
-        <ul class="list-disc ml-6 space-y-2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Popular API Gateways</h3>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li><b>Kong:</b> Open source, plugin-based</li>
             <li><b>AWS API Gateway:</b> Fully managed, AWS</li>
             <li><b>Nginx:</b> Reverse proxy as gateway</li>
@@ -263,10 +263,10 @@ Third Party ───┘                    ├──→ Order Service
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Combining Patterns for Scale</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Combining Patterns for Scale</h2>
 
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+        <div class="code-block">
 // Real-world architecture combining all patterns
 
 1. Clients → API Gateway (single entry point)
@@ -283,10 +283,10 @@ Result: Highly scalable, resilient system
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Key Interview Takeaways</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Key Interview Takeaways</h2>
 
-        <ul class="list-disc ml-6 space-y-2">
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li>Stateless services enable easy horizontal scaling</li>
             <li>Autoscaling adjusts capacity based on demand automatically</li>
             <li>Service discovery enables dynamic service location in microservices</li>

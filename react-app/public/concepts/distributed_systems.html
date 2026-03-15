@@ -1,25 +1,25 @@
-<body class="bg-gray-50 text-gray-800 p-8 max-w-5xl mx-auto">
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 p-8 max-w-5xl mx-auto">
 
-    <h1 class="text-4xl font-bold text-gray-900 mb-8">Distributed Systems</h1>
+    <h1 class="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-8">Distributed Systems</h1>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">1. CAP Theorem</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">1. CAP Theorem</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             The CAP theorem states that a distributed system can only guarantee two out of three properties: 
             Consistency, Availability, and Partition Tolerance.
         </p>
 
-        <div class="bg-blue-50 p-4 rounded-md mb-4">
-            <h3 class="text-xl font-semibold text-gray-800 mb-2">The Three Properties</h3>
-            <ul class="list-disc ml-6 space-y-2">
+        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md mb-4 border border-blue-200 dark:border-blue-800">
+            <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">The Three Properties</h3>
+            <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
                 <li><b>Consistency (C):</b> All nodes see the same data at the same time</li>
                 <li><b>Availability (A):</b> Every request receives a response (success or failure)</li>
                 <li><b>Partition Tolerance (P):</b> System continues operating despite network failures</li>
             </ul>
         </div>
 
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <div class="code-block">
            Network Partition Scenario:
            
            Node A [v1]  <--X-->  Node B [v2]
@@ -29,32 +29,32 @@
            2. AP: Accept requests, resolve conflicts later (sacrifice consistency)
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">System Classifications</h3>
-        <ul class="list-disc ml-6 space-y-2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">System Classifications</h3>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li><b>CP Systems:</b> MongoDB, HBase, Redis, Zookeeper</li>
             <li><b>AP Systems:</b> Cassandra, DynamoDB, Riak, CouchDB</li>
             <li><b>CA Systems:</b> Traditional RDBMS (single node only)</li>
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">2. Consistency Models</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">2. Consistency Models</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Consistency models define rules for how and when updates become visible to clients in a distributed system.
         </p>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Strong Consistency</h3>
-        <p class="mb-2">After an update, all subsequent reads return the updated value</p>
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Strong Consistency</h3>
+        <p class="mb-2 text-gray-800 dark:text-gray-200">After an update, all subsequent reads return the updated value</p>
+        <div class="code-block">
 Write(x = 5)
 Read(x) → returns 5 (guaranteed)
 Read(x) → returns 5 (guaranteed)
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Eventual Consistency</h3>
-        <p class="mb-2">Updates will propagate to all nodes eventually, but reads may return stale data temporarily</p>
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Eventual Consistency</h3>
+        <p class="mb-2 text-gray-800 dark:text-gray-200">Updates will propagate to all nodes eventually, but reads may return stale data temporarily</p>
+        <div class="code-block">
 Write(x = 5)
 Read(x) → might return 3 (old value)
 Read(x) → might return 5 (new value)
@@ -62,8 +62,8 @@ Read(x) → might return 5 (new value)
 Read(x) → returns 5 (guaranteed)
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Other Consistency Models</h3>
-        <ul class="list-disc ml-6 space-y-2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Other Consistency Models</h3>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li><b>Read-your-writes:</b> You see your own updates immediately</li>
             <li><b>Monotonic reads:</b> Once you see a new value, you never see older values</li>
             <li><b>Monotonic writes:</b> Writes are applied in order</li>
@@ -71,16 +71,16 @@ Read(x) → returns 5 (guaranteed)
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">3. Eventual Consistency</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">3. Eventual Consistency</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             A consistency model where all replicas eventually converge to the same state, even though they 
             may temporarily have different values.
         </p>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">How It Works</h3>
-        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">How It Works</h3>
+        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md font-mono text-sm whitespace-pre mb-4 border border-blue-200 dark:border-blue-800">
 Time 0:  Node A [v1]  Node B [v1]  Node C [v1]
          ↓
 Time 1:  Write to Node A: v2
@@ -93,35 +93,35 @@ Time 3:  All nodes consistent
          Node A [v2]  Node B [v2]  Node C [v2]
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Real-World Examples</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Real-World Examples</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li><b>DNS:</b> DNS changes take time to propagate globally</li>
             <li><b>Social media:</b> Like counts may not be exact immediately</li>
             <li><b>Shopping cart:</b> Different users may see slightly different inventory</li>
             <li><b>Caching:</b> Cached data may be slightly stale</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Trade-offs</h3>
-        <ul class="list-disc ml-6 space-y-2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Trade-offs</h3>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li><b>Pros:</b> Higher availability, better performance, scales well</li>
             <li><b>Cons:</b> Temporary inconsistencies, conflict resolution needed</li>
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">4. Strong Consistency</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">4. Strong Consistency</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Strong consistency guarantees that all reads return the most recent write. Every read reflects 
             all previous writes, with no stale data.
         </p>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Implementation Techniques</h3>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Implementation Techniques</h3>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">Synchronous Replication</h4>
-            <p class="mb-2">Write is complete only after all replicas acknowledge</p>
-            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Synchronous Replication</h4>
+            <p class="mb-2 text-gray-800 dark:text-gray-200">Write is complete only after all replicas acknowledge</p>
+            <div class="code-block">
 async function writeWithStrongConsistency(key, value) {
     const promises = [];
     
@@ -139,32 +139,32 @@ async function writeWithStrongConsistency(key, value) {
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">Consensus Protocols</h4>
-            <p class="mb-2">Use protocols like Paxos or Raft to ensure agreement</p>
-            <ul class="list-disc ml-6 space-y-2">
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Consensus Protocols</h4>
+            <p class="mb-2 text-gray-800 dark:text-gray-200">Use protocols like Paxos or Raft to ensure agreement</p>
+            <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
                 <li>Majority of nodes must agree on value</li>
                 <li>Coordinates between nodes to pick single value</li>
                 <li>Handles failures and network partitions</li>
             </ul>
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Use Cases</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Use Cases</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li>Financial transactions (banking, payments)</li>
             <li>Inventory management</li>
             <li>Booking systems (flights, hotels)</li>
             <li>Any system where stale data causes problems</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Trade-offs</h3>
-        <ul class="list-disc ml-6 space-y-2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Trade-offs</h3>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li><b>Pros:</b> No stale data, simpler reasoning, data integrity</li>
             <li><b>Cons:</b> Higher latency, lower availability, harder to scale</li>
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Consistency vs Availability Trade-off</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Consistency vs Availability Trade-off</h2>
 
         <div class="bg-gray-50 p-4 rounded-md">
             <table class="w-full text-sm">
@@ -206,11 +206,11 @@ async function writeWithStrongConsistency(key, value) {
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Choosing a Consistency Model</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Choosing a Consistency Model</h2>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Questions to Ask</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Questions to Ask</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li>What happens if users see stale data?</li>
             <li>Can the business tolerate temporary inconsistencies?</li>
             <li>Is availability more important than consistency?</li>
@@ -218,17 +218,17 @@ async function writeWithStrongConsistency(key, value) {
             <li>How geographically distributed are users?</li>
         </ul>
 
-        <div class="bg-blue-50 p-4 rounded-md">
-            <p class="mb-2"><b>Rule of Thumb:</b></p>
-            <p class="mb-2">• If <b>correctness is critical</b> → Strong Consistency</p>
+        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md border border-blue-200 dark:border-blue-800">
+            <p class="mb-2 text-gray-800 dark:text-gray-200"><b>Rule of Thumb:</b></p>
+            <p class="mb-2 text-gray-800 dark:text-gray-200">• If <b>correctness is critical</b> → Strong Consistency</p>
             <p>• If <b>performance and availability are critical</b> → Eventual Consistency</p>
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Key Interview Takeaways</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Key Interview Takeaways</h2>
 
-        <ul class="list-disc ml-6 space-y-2">
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li>CAP theorem: Can only have 2 of 3 (Consistency, Availability, Partition Tolerance)</li>
             <li>In distributed systems, partition tolerance is required, so choose between C and A</li>
             <li>Strong consistency guarantees latest data but impacts availability and latency</li>

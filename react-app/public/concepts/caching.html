@@ -21,8 +21,8 @@
 
         <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md mb-4 border border-blue-200 dark:border-blue-800">
             <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-2">Performance Comparison</h4>
-            <p class="mb-1">Database query: 10-100ms</p>
-            <p class="mb-1">In-memory cache: 0.1-1ms</p>
+            <p class="mb-1 text-gray-800 dark:text-gray-200">Database query: 10-100ms</p>
+            <p class="mb-1 text-gray-800 dark:text-gray-200">In-memory cache: 0.1-1ms</p>
             <p><b>Speed improvement: 10-1000x faster</b></p>
         </div>
 
@@ -465,7 +465,7 @@
 
         <div class="space-y-4">
             <div class="bg-gray-50 dark:bg-gray-900/50 p-4 rounded-md border border-gray-200 dark:border-gray-700">
-                <h4 class="font-semibold mb-2">1. TTL-based (Time-based)</h4>
+                <h4 class="font-semibold mb-2 text-gray-800 dark:text-gray-200">1. TTL-based (Time-based)</h4>
                 <p class="text-sm mb-2">Cache expires after a time period. Simple but may serve stale data.</p>
                 <div class="code-block">
                     cache.set('user:123', data, { ttl: 3600 }); // Expires in 1 hour
@@ -473,7 +473,7 @@
             </div>
 
             <div class="bg-gray-50 dark:bg-gray-900/50 p-4 rounded-md border border-gray-200 dark:border-gray-700">
-                <h4 class="font-semibold mb-2">2. Event-based (Write-through)</h4>
+                <h4 class="font-semibold mb-2 text-gray-800 dark:text-gray-200">2. Event-based (Write-through)</h4>
                 <p class="text-sm mb-2">Invalidate cache immediately when data changes. Most accurate but complex.</p>
                 <div class="code-block">
                     async function updateUser(userId, data) {
@@ -484,7 +484,7 @@
             </div>
 
             <div class="bg-gray-50 dark:bg-gray-900/50 p-4 rounded-md border border-gray-200 dark:border-gray-700">
-                <h4 class="font-semibold mb-2">3. Version-based</h4>
+                <h4 class="font-semibold mb-2 text-gray-800 dark:text-gray-200">3. Version-based</h4>
                 <p class="text-sm mb-2">Include version number in cache key. Old versions naturally expire.</p>
                 <div class="code-block">
                     cache.set(`user:123:v${version}`, data); // New version = new key
@@ -492,7 +492,7 @@
             </div>
 
             <div class="bg-gray-50 dark:bg-gray-900/50 p-4 rounded-md border border-gray-200 dark:border-gray-700">
-                <h4 class="font-semibold mb-2">4. Tag-based</h4>
+                <h4 class="font-semibold mb-2 text-gray-800 dark:text-gray-200">4. Tag-based</h4>
                 <p class="text-sm mb-2">Group related cache entries with tags for bulk invalidation.</p>
                 <div class="code-block">
                     cache.set('post:1', data, { tags: ['user:123', 'posts'] });
@@ -509,26 +509,26 @@
 
         <div class="grid md:grid-cols-2 gap-4 mb-4">
             <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md border border-blue-200 dark:border-blue-800">
-                <h4 class="font-semibold mb-2">Cache Hit Rate</h4>
+                <h4 class="font-semibold mb-2 text-gray-800 dark:text-gray-200">Cache Hit Rate</h4>
                 <p class="text-sm mb-2">Percentage of requests served from cache</p>
                 <div class="font-mono text-xs">Hit Rate = Hits / (Hits + Misses)</div>
                 <p class="text-sm mt-2"><b>Target: 80-95%</b></p>
             </div>
 
             <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md border border-blue-200 dark:border-blue-800">
-                <h4 class="font-semibold mb-2">Eviction Rate</h4>
+                <h4 class="font-semibold mb-2 text-gray-800 dark:text-gray-200">Eviction Rate</h4>
                 <p class="text-sm mb-2">How often items are removed from cache</p>
                 <p class="text-sm mt-2">High rate = cache too small or TTL too short</p>
             </div>
 
             <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md border border-blue-200 dark:border-blue-800">
-                <h4 class="font-semibold mb-2">Latency (P50, P95, P99)</h4>
+                <h4 class="font-semibold mb-2 text-gray-800 dark:text-gray-200">Latency (P50, P95, P99)</h4>
                 <p class="text-sm mb-2">Response time distribution</p>
                 <p class="text-sm mt-2">Cache hits should be &lt;1ms</p>
             </div>
 
             <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md border border-blue-200 dark:border-blue-800">
-                <h4 class="font-semibold mb-2">Memory Usage</h4>
+                <h4 class="font-semibold mb-2 text-gray-800 dark:text-gray-200">Memory Usage</h4>
                 <p class="text-sm mb-2">Current cache size vs capacity</p>
                 <p class="text-sm mt-2">Monitor to prevent OOM errors</p>
             </div>

@@ -1,24 +1,24 @@
-<body class="bg-gray-50 text-gray-800 p-8 max-w-5xl mx-auto">
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 p-8 max-w-5xl mx-auto">
 
-    <h1 class="text-4xl font-bold text-gray-900 mb-8">Advanced Architecture Patterns</h1>
+    <h1 class="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-8">Advanced Architecture Patterns</h1>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">1. Microservices Architecture</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">1. Microservices Architecture</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Microservices architecture structures an application as a collection of small, independent services. 
             Each service runs in its own process and communicates via APIs.
         </p>
 
-        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md font-mono text-sm whitespace-pre mb-4 border border-blue-200 dark:border-blue-800">
 Monolith:          [Single Application]
 
 Microservices:     [User Service] [Order Service] [Payment Service]
                    [Inventory]    [Shipping]      [Notification]
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Characteristics</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Characteristics</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li><b>Independent deployment:</b> Each service deployed separately</li>
             <li><b>Organized around business capabilities:</b> One service per domain</li>
             <li><b>Decentralized data:</b> Each service owns its database</li>
@@ -26,8 +26,8 @@ Microservices:     [User Service] [Order Service] [Payment Service]
             <li><b>Autonomous teams:</b> Teams own services end-to-end</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Benefits</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Benefits</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li>Independent scaling of services</li>
             <li>Faster deployment and innovation</li>
             <li>Better fault isolation</li>
@@ -35,8 +35,8 @@ Microservices:     [User Service] [Order Service] [Payment Service]
             <li>Team autonomy and productivity</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Challenges</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Challenges</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li>Distributed system complexity</li>
             <li>Network latency and failures</li>
             <li>Data consistency across services</li>
@@ -44,7 +44,7 @@ Microservices:     [User Service] [Order Service] [Payment Service]
             <li>Monitoring and debugging harder</li>
         </ul>
 
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+        <div class="code-block">
 // Microservice example: Order Service
 class OrderService {
     async createOrder(userId, items) {
@@ -68,24 +68,24 @@ class OrderService {
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">2. Service Mesh</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">2. Service Mesh</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             A service mesh is an infrastructure layer that handles service-to-service communication, 
             providing observability, security, and reliability features without changing application code.
         </p>
 
-        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md font-mono text-sm whitespace-pre mb-4 border border-blue-200 dark:border-blue-800">
 Service A ←→ [Sidecar Proxy] ←→ [Sidecar Proxy] ←→ Service B
                     ↓                    ↓
               [Control Plane]
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Key Components</h3>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Key Components</h3>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">Data Plane</h4>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Data Plane</h4>
             <p>Sidecar proxies deployed alongside services</p>
             <ul class="list-disc ml-6 space-y-1 text-sm">
                 <li>Handle all network traffic</li>
@@ -95,7 +95,7 @@ Service A ←→ [Sidecar Proxy] ←→ [Sidecar Proxy] ←→ Service B
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">Control Plane</h4>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Control Plane</h4>
             <p>Manages and configures proxies</p>
             <ul class="list-disc ml-6 space-y-1 text-sm">
                 <li>Service discovery</li>
@@ -104,16 +104,16 @@ Service A ←→ [Sidecar Proxy] ←→ [Sidecar Proxy] ←→ Service B
             </ul>
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Features</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Features</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li><b>Traffic Management:</b> Routing, load balancing, retries</li>
             <li><b>Security:</b> mTLS encryption, authentication</li>
             <li><b>Observability:</b> Metrics, logs, distributed tracing</li>
             <li><b>Resilience:</b> Circuit breakers, timeouts, rate limiting</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Popular Service Meshes</h3>
-        <ul class="list-disc ml-6 space-y-2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Popular Service Meshes</h3>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li><b>Istio:</b> Feature-rich, Kubernetes-native</li>
             <li><b>Linkerd:</b> Lightweight, simple</li>
             <li><b>Consul Connect:</b> HashiCorp's solution</li>
@@ -121,15 +121,15 @@ Service A ←→ [Sidecar Proxy] ←→ [Sidecar Proxy] ←→ Service B
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">3. Event Sourcing</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">3. Event Sourcing</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Event Sourcing stores the state of an application as a sequence of events rather than current state. 
             The current state is derived by replaying all events.
         </p>
 
-        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md font-mono text-sm whitespace-pre mb-4 border border-blue-200 dark:border-blue-800">
 Traditional:       [Current State in DB]
 
 Event Sourcing:    [Event 1] [Event 2] [Event 3] [Event 4]
@@ -137,7 +137,7 @@ Event Sourcing:    [Event 1] [Event 2] [Event 3] [Event 4]
                    Replay to get current state
         </div>
 
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <div class="code-block">
 // Events example
 const events = [
     { type: 'AccountCreated', userId: 123, balance: 0 },
@@ -158,8 +158,8 @@ function getCurrentBalance(events) {
 }
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Benefits</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Benefits</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li><b>Complete audit trail:</b> Every change is recorded</li>
             <li><b>Time travel:</b> Can reconstruct state at any point</li>
             <li><b>Event replay:</b> Fix bugs by replaying with corrections</li>
@@ -167,8 +167,8 @@ function getCurrentBalance(events) {
             <li><b>Debugging:</b> Understand exactly what happened</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Challenges</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Challenges</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li>More complex than traditional CRUD</li>
             <li>Event schema evolution</li>
             <li>Storage growth (many events)</li>
@@ -176,9 +176,9 @@ function getCurrentBalance(events) {
             <li>Learning curve</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Snapshots</h3>
-        <p class="mb-2">Optimize performance by taking periodic snapshots</p>
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Snapshots</h3>
+        <p class="mb-2 text-gray-800 dark:text-gray-200">Optimize performance by taking periodic snapshots</p>
+        <div class="code-block">
 // Instead of replaying 10,000 events
 // Snapshot at event 9,000 + replay last 1,000
 const snapshot = { balance: 5000, eventId: 9000 };
@@ -186,15 +186,15 @@ const recentEvents = events.slice(9001);
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">4. CQRS (Command Query Responsibility Segregation)</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">4. CQRS (Command Query Responsibility Segregation)</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             CQRS separates read and write operations into different models. 
             Commands modify data, queries read data - using separate databases optimized for each.
         </p>
 
-        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md font-mono text-sm whitespace-pre mb-4 border border-blue-200 dark:border-blue-800">
           Client
          /      \
     Commands   Queries
@@ -203,7 +203,7 @@ const recentEvents = events.slice(9001);
    (Normalized) (Denormalized)
         </div>
 
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <div class="code-block">
 // Write side (Commands)
 class CreateOrderCommand {
     async execute(orderData) {
@@ -241,39 +241,39 @@ eventBus.on('OrderCreated', async (order) => {
 });
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Benefits</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Benefits</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li><b>Optimized reads:</b> Denormalized views for fast queries</li>
             <li><b>Optimized writes:</b> Normalized, consistent write model</li>
             <li><b>Independent scaling:</b> Scale read and write separately</li>
             <li><b>Multiple read models:</b> Different views for different use cases</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">When to Use</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">When to Use</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li>High read/write ratio with different patterns</li>
             <li>Complex domain with different read requirements</li>
             <li>Need for performance optimization</li>
             <li>Often paired with Event Sourcing</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Challenges</h3>
-        <ul class="list-disc ml-6 space-y-2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Challenges</h3>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li>Increased complexity</li>
             <li>Eventual consistency between read and write models</li>
             <li>More infrastructure to maintain</li>
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">5. Hexagonal Architecture</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">5. Hexagonal Architecture</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Also called Ports and Adapters. The business logic is at the center, isolated from external concerns. 
             External systems connect through well-defined interfaces (ports).
         </p>
 
-        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md font-mono text-sm whitespace-pre mb-4 border border-blue-200 dark:border-blue-800">
       [HTTP API]  [CLI]
            ↓        ↓
         [Adapters]
@@ -287,24 +287,24 @@ eventBus.on('OrderCreated', async (order) => {
       [Database]  [Message Queue]
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Core Concepts</h3>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Core Concepts</h3>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">Domain/Core</h4>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Domain/Core</h4>
             <p>Business logic, completely independent of infrastructure</p>
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">Ports</h4>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Ports</h4>
             <p>Interfaces that define how the core communicates</p>
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">Adapters</h4>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Adapters</h4>
             <p>Implementations of ports for specific technologies</p>
         </div>
 
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <div class="code-block">
 // Port (interface)
 interface OrderRepository {
     save(order: Order): Promise<void>;
@@ -347,8 +347,8 @@ class MongoOrderRepository implements OrderRepository {
 }
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Benefits</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Benefits</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li>Business logic independent of frameworks</li>
             <li>Easy to test (mock adapters)</li>
             <li>Can swap implementations easily</li>
@@ -356,8 +356,8 @@ class MongoOrderRepository implements OrderRepository {
             <li>Technology-agnostic core</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Use Cases</h3>
-        <ul class="list-disc ml-6 space-y-2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Use Cases</h3>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li>Complex business domains</li>
             <li>Long-lived applications</li>
             <li>Need for high testability</li>
@@ -365,10 +365,10 @@ class MongoOrderRepository implements OrderRepository {
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Key Interview Takeaways</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Key Interview Takeaways</h2>
 
-        <ul class="list-disc ml-6 space-y-2">
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li>Microservices enable independent scaling and deployment but add complexity</li>
             <li>Service mesh handles cross-cutting concerns without changing code</li>
             <li>Event Sourcing provides complete audit trail and time-travel debugging</li>

@@ -1,17 +1,17 @@
-<body class="bg-gray-50 text-gray-800 p-8 max-w-5xl mx-auto">
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 p-8 max-w-5xl mx-auto">
 
-    <h1 class="text-4xl font-bold text-gray-900 mb-8">Reliability Patterns</h1>
+    <h1 class="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-8">Reliability Patterns</h1>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">1. Retries</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">1. Retries</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Retry failed requests automatically to handle transient errors. Many failures are temporary 
             (network glitch, brief service overload) and succeed on retry.
         </p>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Basic Retry Logic</h3>
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Basic Retry Logic</h3>
+        <div class="code-block">
 async function callServiceWithRetry(url, maxRetries = 3) {
     for (let attempt = 1; attempt <= maxRetries; attempt++) {
         try {
@@ -25,9 +25,9 @@ async function callServiceWithRetry(url, maxRetries = 3) {
 }
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Exponential Backoff</h3>
-        <p class="mb-2">Increase wait time between retries exponentially</p>
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Exponential Backoff</h3>
+        <p class="mb-2 text-gray-800 dark:text-gray-200">Increase wait time between retries exponentially</p>
+        <div class="code-block">
 async function retryWithBackoff(fn, maxRetries = 3) {
     for (let attempt = 1; attempt <= maxRetries; attempt++) {
         try {
@@ -46,9 +46,9 @@ async function retryWithBackoff(fn, maxRetries = 3) {
 await retryWithBackoff(() => callPaymentAPI(data));
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Jitter</h3>
-        <p class="mb-2">Add randomness to prevent thundering herd problem</p>
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Jitter</h3>
+        <p class="mb-2 text-gray-800 dark:text-gray-200">Add randomness to prevent thundering herd problem</p>
+        <div class="code-block">
 // Without jitter: All clients retry at same time
 // With jitter: Retries spread out
 
@@ -57,14 +57,14 @@ const jitter = Math.random() * 1000;
 const delay = baseDelay + jitter;
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">When to Retry</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">When to Retry</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li><b>DO retry:</b> Network errors, 503 Service Unavailable, timeouts</li>
             <li><b>DON'T retry:</b> 400 Bad Request, 401 Unauthorized, 404 Not Found</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Best Practices</h3>
-        <ul class="list-disc ml-6 space-y-2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Best Practices</h3>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li>Limit retry attempts (typically 3-5)</li>
             <li>Use exponential backoff with jitter</li>
             <li>Make operations idempotent</li>
@@ -72,15 +72,15 @@ const delay = baseDelay + jitter;
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">2. Timeouts</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">2. Timeouts</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Set maximum wait time for operations to prevent indefinite blocking. 
             Fail fast rather than waiting forever for a slow/dead service.
         </p>
 
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <div class="code-block">
 // Without timeout: Waits forever
 await fetch('https://slow-service.com/api');
 
@@ -101,36 +101,36 @@ try {
 }
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Types of Timeouts</h3>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Types of Timeouts</h3>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">Connection Timeout</h4>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Connection Timeout</h4>
             <p>Time to establish connection</p>
             <p class="text-sm text-gray-600">Typical: 2-5 seconds</p>
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">Read Timeout</h4>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Read Timeout</h4>
             <p>Time to receive response after connection</p>
             <p class="text-sm text-gray-600">Typical: 10-30 seconds</p>
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">Total Timeout</h4>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Total Timeout</h4>
             <p>Maximum time for entire operation</p>
             <p class="text-sm text-gray-600">Typical: 30-60 seconds</p>
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Cascading Timeouts</h3>
-        <div class="bg-blue-50 p-4 rounded-md mb-4">
-            <p class="mb-2">Service A → Service B → Service C</p>
-            <p class="mb-2">Timeout A: 30s</p>
-            <p class="mb-2">Timeout B: 20s (leaves 10s buffer)</p>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Cascading Timeouts</h3>
+        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md mb-4 border border-blue-200 dark:border-blue-800">
+            <p class="mb-2 text-gray-800 dark:text-gray-200">Service A → Service B → Service C</p>
+            <p class="mb-2 text-gray-800 dark:text-gray-200">Timeout A: 30s</p>
+            <p class="mb-2 text-gray-800 dark:text-gray-200">Timeout B: 20s (leaves 10s buffer)</p>
             <p>Timeout C: 10s (leaves 10s buffer)</p>
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Benefits</h3>
-        <ul class="list-disc ml-6 space-y-2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Benefits</h3>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li>Prevents resource exhaustion</li>
             <li>Improves system responsiveness</li>
             <li>Helps identify slow services</li>
@@ -138,22 +138,22 @@ try {
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">3. Circuit Breaker</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">3. Circuit Breaker</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Prevents cascading failures by stopping requests to failing services. 
             Like an electrical circuit breaker, it "opens" when too many failures occur.
         </p>
 
-        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md font-mono text-sm whitespace-pre mb-4 border border-blue-200 dark:border-blue-800">
 States:
 1. CLOSED: Normal operation, requests flow through
 2. OPEN: Too many failures, reject requests immediately
 3. HALF-OPEN: After timeout, allow test requests
         </div>
 
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <div class="code-block">
 class CircuitBreaker {
     constructor(threshold = 5, timeout = 60000) {
         this.failureCount = 0;
@@ -200,15 +200,15 @@ const breaker = new CircuitBreaker();
 await breaker.call(() => callPaymentService());
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">How It Works</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">How It Works</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
             <li><b>Closed:</b> Requests flow normally, count failures</li>
             <li><b>Open:</b> Reject all requests immediately (fail fast)</li>
             <li><b>Half-Open:</b> Allow few test requests to check if service recovered</li>
         </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Benefits</h3>
-        <ul class="list-disc ml-6 space-y-2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Benefits</h3>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li>Prevents cascading failures</li>
             <li>Gives failing service time to recover</li>
             <li>Faster failure response (no waiting for timeout)</li>
@@ -216,20 +216,20 @@ await breaker.call(() => callPaymentService());
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">4. Rate Limiting</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">4. Rate Limiting</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Controls the rate of requests to prevent overload. Protects services from abuse and ensures 
             fair resource usage.
         </p>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Rate Limiting Algorithms</h3>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Rate Limiting Algorithms</h3>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">1. Fixed Window</h4>
-            <p class="mb-2">Allow N requests per time window</p>
-            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">1. Fixed Window</h4>
+            <p class="mb-2 text-gray-800 dark:text-gray-200">Allow N requests per time window</p>
+            <div class="code-block">
 // 100 requests per minute
 const window = Math.floor(Date.now() / 60000);
 const count = await redis.get(`rate:${userId}:${window}`);
@@ -244,14 +244,14 @@ await redis.expire(`rate:${userId}:${window}`, 120);
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">2. Sliding Window</h4>
-            <p class="mb-2">More accurate, considers recent N seconds</p>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">2. Sliding Window</h4>
+            <p class="mb-2 text-gray-800 dark:text-gray-200">More accurate, considers recent N seconds</p>
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">3. Token Bucket</h4>
-            <p class="mb-2">Tokens added at fixed rate, consumed per request</p>
-            <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">3. Token Bucket</h4>
+            <p class="mb-2 text-gray-800 dark:text-gray-200">Tokens added at fixed rate, consumed per request</p>
+            <div class="code-block">
 class TokenBucket {
     constructor(capacity, refillRate) {
         this.capacity = capacity;
@@ -286,12 +286,12 @@ class TokenBucket {
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">4. Leaky Bucket</h4>
-            <p class="mb-2">Requests processed at fixed rate, excess queued or dropped</p>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">4. Leaky Bucket</h4>
+            <p class="mb-2 text-gray-800 dark:text-gray-200">Requests processed at fixed rate, excess queued or dropped</p>
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Where to Apply Rate Limiting</h3>
-        <ul class="list-disc ml-6 space-y-2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Where to Apply Rate Limiting</h3>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li><b>API Gateway:</b> Protect all services</li>
             <li><b>Per User:</b> Fair usage across users</li>
             <li><b>Per IP:</b> Prevent DDoS attacks</li>
@@ -299,15 +299,15 @@ class TokenBucket {
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">5. Backpressure</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">5. Backpressure</h2>
 
-        <p class="mb-4">
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
             Backpressure is a flow control mechanism where a slow consumer signals the producer to slow down. 
             Prevents overwhelming services with more work than they can handle.
         </p>
 
-        <div class="bg-blue-50 p-4 rounded-md font-mono text-sm whitespace-pre mb-4">
+        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md font-mono text-sm whitespace-pre mb-4 border border-blue-200 dark:border-blue-800">
 Fast Producer → Queue (filling up) → Slow Consumer
                     ↓
             Queue Full Signal
@@ -315,10 +315,10 @@ Fast Producer → Queue (filling up) → Slow Consumer
 Producer slows down or rejects new work
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Backpressure Strategies</h3>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Backpressure Strategies</h3>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">1. Buffering</h4>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">1. Buffering</h4>
             <p>Queue requests, process when ready</p>
             <ul class="list-disc ml-6 space-y-1 text-sm">
                 <li>Smooths out burst traffic</li>
@@ -327,7 +327,7 @@ Producer slows down or rejects new work
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">2. Dropping</h4>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">2. Dropping</h4>
             <p>Reject new requests when overloaded</p>
             <ul class="list-disc ml-6 space-y-1 text-sm">
                 <li>Prevents queue buildup</li>
@@ -336,7 +336,7 @@ Producer slows down or rejects new work
         </div>
 
         <div class="mb-4">
-            <h4 class="text-lg font-semibold text-gray-800 mb-2">3. Throttling</h4>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">3. Throttling</h4>
             <p>Slow down request rate</p>
             <ul class="list-disc ml-6 space-y-1 text-sm">
                 <li>Producer waits between requests</li>
@@ -344,7 +344,7 @@ Producer slows down or rejects new work
             </ul>
         </div>
 
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4">
+        <div class="code-block">
 // Backpressure with queue limit
 class TaskQueue {
     constructor(maxSize = 1000) {
@@ -369,9 +369,9 @@ class TaskQueue {
 }
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 mb-2">Real-World Example</h3>
-        <p class="mb-2">Video streaming:</p>
-        <ul class="list-disc ml-6 space-y-2">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Real-World Example</h3>
+        <p class="mb-2 text-gray-800 dark:text-gray-200">Video streaming:</p>
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li>Server sends video chunks</li>
             <li>Client buffer fills up</li>
             <li>Client signals "slow down"</li>
@@ -379,10 +379,10 @@ class TaskQueue {
         </ul>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Combining Reliability Patterns</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Combining Reliability Patterns</h2>
 
-        <div class="bg-gray-900 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto">
+        <div class="code-block">
 // Real-world service call with all patterns
 async function callServiceRobustly(url, data) {
     // Rate limiting
@@ -408,10 +408,10 @@ async function callServiceRobustly(url, data) {
         </div>
     </div>
 
-    <div class="bg-white p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Key Interview Takeaways</h2>
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Key Interview Takeaways</h2>
 
-        <ul class="list-disc ml-6 space-y-2">
+        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
             <li>Retries handle transient failures - use exponential backoff with jitter</li>
             <li>Timeouts prevent indefinite blocking and resource exhaustion</li>
             <li>Circuit breakers prevent cascading failures and allow recovery time</li>
