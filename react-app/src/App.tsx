@@ -1,6 +1,6 @@
 import { MenuOutlined } from '@ant-design/icons'
 import { useEffect, useState } from 'react'
-import { useLocation, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import './App.css'
 import { saveUserData } from './modals/fetchServer'
 import LoginModal, { type UserData } from './modals/login-modal'
@@ -14,11 +14,10 @@ function App() {
 
 
   const { concept } = useParams<{ concept?: string }>()
-  const location = useLocation()
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [current, setCurrent] = useState(() => {
     // Initialize from URL or default
-    const path = location.pathname.slice(1) // Remove leading slash
+    const path = window.location.pathname.slice(1) // Remove leading slash
     return path || concept || 'fundamentals'
   })
   const [expandedCategories, setExpandedCategories] = useState<Record<string, boolean>>(() => {
@@ -79,22 +78,17 @@ function App() {
 
   // Update current when concept param changes or URL changes
   useEffect(() => {
-    // Don't handle /public/ routes
-    if (location.pathname.startsWith('/public/')) {
-      return
-    }
-
-    const path = location.pathname.slice(1) // Remove leading slash
+    const path = window.location.pathname.slice(1) // Remove leading slash
     const newConcept = concept || path || 'fundamentals'
     if (newConcept !== current) {
       setCurrent(newConcept)
     }
-  }, [concept, location.pathname])
+  }, [concept])
 
   const handleMenuClick = (key: string) => {
     setCurrent(key)
     setSidebarOpen(false)
-    // Update URL without page reload using React Router
+    // Update URL without page reload
     window.history.pushState({}, '', `/${key}`)
     setViewedPagesCount(prev => {
       const newCount = prev + 1
@@ -174,11 +168,6 @@ function App() {
   }, [viewedPagesCount, isLoggedIn])
 
   useEffect(() => {
-    // Don't load HTML content for /public/ routes
-    if (location.pathname.startsWith('/public/')) {
-      return
-    }
-
     const loadHtmlContent = async () => {
       try {
         // Convert the current category to a filename (e.g., "fundamentals" -> "fundamentals")
@@ -202,7 +191,7 @@ function App() {
     }
 
     loadHtmlContent()
-  }, [current, location.pathname])
+  }, [current])
 
 
 

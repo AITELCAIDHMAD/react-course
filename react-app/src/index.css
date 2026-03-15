@@ -2,9 +2,7 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-* {
-  @apply text-gray-800 dark:text-gray-200;
-}
+
 
 
 .code-block {
