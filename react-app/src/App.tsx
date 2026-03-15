@@ -1,6 +1,5 @@
 import { MenuOutlined } from '@ant-design/icons'
 import { useEffect, useState } from 'react'
-import { useParams } from 'react-router-dom'
 import './App.css'
 import { saveUserData } from './modals/fetchServer'
 import LoginModal, { type UserData } from './modals/login-modal'
@@ -13,12 +12,11 @@ import { MENU } from './pages/menu'
 function App() {
 
 
-  const { concept } = useParams<{ concept?: string }>()
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [current, setCurrent] = useState(() => {
     // Initialize from URL or default
     const path = window.location.pathname.slice(1) // Remove leading slash
-    return path || concept || 'fundamentals'
+    return path || 'fundamentals'
   })
   const [expandedCategories, setExpandedCategories] = useState<Record<string, boolean>>(() => {
     // Initialize all categories as expanded by default
@@ -76,14 +74,14 @@ function App() {
 
 
 
-  // Update current when concept param changes or URL changes
+  // Update current when URL changes
   useEffect(() => {
     const path = window.location.pathname.slice(1) // Remove leading slash
-    const newConcept = concept || path || 'fundamentals'
+    const newConcept = path || 'fundamentals'
     if (newConcept !== current) {
       setCurrent(newConcept)
     }
-  }, [concept])
+  }, [])
 
   const handleMenuClick = (key: string) => {
     setCurrent(key)
