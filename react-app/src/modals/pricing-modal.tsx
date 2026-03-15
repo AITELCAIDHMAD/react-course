@@ -44,7 +44,7 @@ export default function PricingModal({ open, onClose }: PricingModalProps) {
 
                 <div className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-lg p-8 mb-6 text-center">
                     <div className="mb-4">
-                        <span className="text-5xl font-bold text-gray-900">$20</span>
+                        <span className="text-5xl font-bold text-gray-900">$35</span>
                     </div>
                     <p className="text-sm text-gray-600 font-medium">
                         One-time payment • Lifetime access
