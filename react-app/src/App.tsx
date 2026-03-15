@@ -144,7 +144,7 @@ function App() {
       // Track conversion event
       if (typeof (window as any).gtag === 'function') {
         (window as any).gtag('event', 'conversion', {
-          'send_to': 'AW-16654625620/3SS9CP2t34gcENTWxYU-',
+          'send_to': 'AW-16654625620/g_SKCK73jIkcENTWxYU-',
           'transaction_id': '',
           'value': 1,
           'currency': 'USD',
