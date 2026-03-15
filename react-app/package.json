@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && cp -r dist/ ../system-design/",
+    "build": "tsc -b && vite build && cp -r dist/ ../system-design/ && mkdir -p ../system-design/public/animations && mv ../system-design/animations/* ../system-design/public/animations/ 2>/dev/null || true && rmdir ../system-design/animations 2>/dev/null || true",
     "lint": "eslint .",
     "preview": "vite preview"
   },

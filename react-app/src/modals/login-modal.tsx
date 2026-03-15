@@ -54,11 +54,11 @@ export default function LoginModal({ open, onClose, onSuccess }: LoginModalProps
         const savedUserData = await saveUserData(userData)
         console.log('Saved user data:', savedUserData)
 
-        localStorage.setItem('userEmail', userData.userEmail)
+        localStorage.setItem('userEmail', savedUserData.userEmail)
         localStorage.setItem('_id', savedUserData._id || '')
-        localStorage.setItem('browserId', userData.browserId)
-        localStorage.setItem('isPaid', userData.isPaid ? 'true' : 'false')
-        localStorage.setItem('userName', userData.userName)
+        localStorage.setItem('browserId', savedUserData.browserId)
+        localStorage.setItem('isPaid', savedUserData.isPaid ? 'true' : 'false')
+        localStorage.setItem('userName', savedUserData.userName)
 
         setIsLoadingGmail(false)
         onClose()
