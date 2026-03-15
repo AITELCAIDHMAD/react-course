@@ -8,11 +8,13 @@
         <p class="mb-4 text-gray-800 dark:text-gray-200">
             Load balancing is the process of distributing incoming network traffic across multiple servers.
             It ensures that no single server becomes overloaded, improving performance, reliability, and scalability.
+            A load balancer acts as a reverse proxy that sits between clients and servers, intelligently routing requests
+            to optimize resource utilization and prevent any single server from becoming a bottleneck.
         </p>
 
         <p class="mb-4 text-gray-800 dark:text-gray-200">
             Instead of users directly connecting to a server, they send requests to a <b>load balancer</b>,
-            which decides which backend server should handle the request.
+            which decides which backend server should handle the request based on various algorithms and health checks.
         </p>
 
         <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md font-mono text-sm whitespace-pre border border-blue-200 dark:border-blue-800">
@@ -33,11 +35,12 @@
         <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">2. Why Load Balancing is Important</h2>
 
         <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
-            <li>Improves system scalability</li>
-            <li>Prevents server overload</li>
-            <li>Provides high availability</li>
-            <li>Improves application response time</li>
-            <li>Enables failover when servers crash</li>
+            <li><b>Scalability</b> - Enables horizontal scaling by adding more servers to handle increased traffic</li>
+            <li><b>High Availability</b> - Automatically routes traffic away from failed servers to healthy ones</li>
+            <li><b>Performance</b> - Reduces response time by distributing load evenly across servers</li>
+            <li><b>Flexibility</b> - Allows for maintenance and updates without downtime</li>
+            <li><b>Redundancy</b> - Eliminates single points of failure in the system</li>
+            <li><b>Resource Optimization</b> - Maximizes server utilization and prevents overload</li>
         </ul>
 
     </div>
@@ -45,21 +48,31 @@
     <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
         <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">3. Types of Load Balancers</h2>
 
-        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Layer 4 Load Balancer</h3>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Layer 4 Load Balancer (Transport Layer)</h3>
         <p class="mb-4 text-gray-800 dark:text-gray-200">
-            Operates at the transport layer (TCP/UDP). Routing decisions are made using IP addresses and ports.
+            Operates at the transport layer (TCP/UDP) of the OSI model. Routing decisions are made using IP addresses and ports
+            without inspecting packet contents. This makes L4 load balancers extremely fast but less intelligent.
         </p>
+        
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
+            <li><b>Faster</b> - Lower latency since it doesn't inspect packet contents</li>
+            <li><b>Protocol agnostic</b> - Works with any TCP/UDP traffic</li>
+            <li><b>Simple</b> - Routes based on IP and port only</li>
+            <li><b>Examples:</b> AWS Network Load Balancer (NLB), HAProxy in TCP mode</li>
+        </ul>
 
-        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Layer 7 Load Balancer</h3>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Layer 7 Load Balancer (Application Layer)</h3>
         <p class="mb-2 text-gray-800 dark:text-gray-200">
-            Operates at the application layer (HTTP/HTTPS). It can inspect requests and route based on:
+            Operates at the application layer (HTTP/HTTPS) and can inspect request contents.
+            It makes intelligent routing decisions based on application-level data:
         </p>
 
-        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
-            <li>URL path</li>
-            <li>Headers</li>
-            <li>Cookies</li>
-            <li>Request content</li>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
+            <li><b>URL path</b> - Route /api/* to API servers, /static/* to CDN</li>
+            <li><b>Headers</b> - Route based on User-Agent, Accept-Language, etc.</li>
+            <li><b>Cookies</b> - Session affinity and A/B testing</li>
+            <li><b>Request content</b> - Query parameters, body data</li>
+            <li><b>Examples:</b> AWS Application Load Balancer (ALB), Nginx, HAProxy in HTTP mode</li>
         </ul>
 
     </div>
@@ -70,33 +83,66 @@
         <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Round Robin</h3>
 
         <p class="mb-2 text-gray-800 dark:text-gray-200">
-            Requests are distributed sequentially across servers.
+            Requests are distributed sequentially across servers in a circular order. Simple and effective when servers
+            have similar capacity and requests have similar processing times.
         </p>
 
         <div class="code-block">
             Request1 → Server1
             Request2 → Server2
             Request3 → Server3
-            Request4 → Server1
+            Request4 → Server1  // Cycle repeats
+            Request5 → Server2
         </div>
 
         <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Least Connections</h3>
 
-        <p class="mb-4 text-gray-800 dark:text-gray-200">
-            The request is sent to the server with the fewest active connections.
+        <p class="mb-2 text-gray-800 dark:text-gray-200">
+            The request is sent to the server with the fewest active connections. Ideal for scenarios where
+            requests have varying processing times and some may be long-lived (e.g., database queries, uploads).
         </p>
+        
+        <div class="code-block">
+            Server1: 5 active connections
+            Server2: 3 active connections ← New request goes here
+            Server3: 7 active connections
+        </div>
 
         <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">IP Hash</h3>
 
-        <p class="mb-4 text-gray-800 dark:text-gray-200">
-            A hash of the client's IP determines which server receives the request.
-            Useful for session persistence.
+        <p class="mb-2 text-gray-800 dark:text-gray-200">
+            A hash function is applied to the client's IP address to determine which server receives the request.
+            This ensures the same client always connects to the same server, providing session persistence (sticky sessions).
         </p>
+        
+        <div class="code-block">
+            hash(client_ip) % server_count = server_index
+            
+            Example:
+            hash("192.168.1.100") % 3 = 1 → Server2
+            hash("192.168.1.101") % 3 = 0 → Server1
+        </div>
 
         <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Weighted Round Robin</h3>
 
+        <p class="mb-2 text-gray-800 dark:text-gray-200">
+            Servers with higher capacity receive more requests. Each server is assigned a weight,
+            and requests are distributed proportionally to these weights.
+        </p>
+        
+        <div class="code-block">
+            Server1 (weight: 3) → Gets 3 requests
+            Server2 (weight: 2) → Gets 2 requests
+            Server3 (weight: 1) → Gets 1 request
+            
+            Request distribution: S1, S1, S1, S2, S2, S3, repeat...
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Least Response Time</h3>
+
         <p class="mb-4 text-gray-800 dark:text-gray-200">
-            Servers with higher capacity receive more requests.
+            Routes requests to the server with the lowest response time and fewest active connections.
+            Combines connection count with server performance metrics for optimal distribution.
         </p>
 
     </div>
@@ -105,16 +151,55 @@
         <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">5. Health Checks</h2>
 
         <p class="mb-4 text-gray-800 dark:text-gray-200">
-            Load balancers continuously check server health. If a server fails, traffic is automatically redirected to
-            healthy servers.
+            Load balancers continuously monitor server health through periodic health checks. If a server fails
+            to respond or returns errors, traffic is automatically redirected to healthy servers. This ensures
+            high availability and prevents users from experiencing downtime.
         </p>
 
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Types of Health Checks</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
+            <li><b>Active Health Checks</b> - Load balancer proactively sends requests to servers (e.g., HTTP GET to /health)</li>
+            <li><b>Passive Health Checks</b> - Monitor actual traffic and mark servers as unhealthy based on failed requests</li>
+            <li><b>Deep Health Checks</b> - Verify dependencies like database connectivity, not just server responsiveness</li>
+        </ul>
+
         <div class="code-block">
-            if(server.status == healthy){
-            routeTraffic(server)
-            }else{
-            removeFromPool(server)
+// Pseudocode for health check logic
+function healthCheck(server) {
+    try {
+        response = http.get(server.url + '/health', { timeout: 5000 });
+        
+        if (response.status === 200) {
+            server.healthyCount++;
+            server.unhealthyCount = 0;
+            
+            if (server.healthyCount >= 2) {
+                server.status = 'healthy';
+                addToActivePool(server);
             }
+        } else {
+            markUnhealthy(server);
+        }
+    } catch (error) {
+        markUnhealthy(server);
+    }
+}
+
+function markUnhealthy(server) {
+    server.unhealthyCount++;
+    server.healthyCount = 0;
+    
+    if (server.unhealthyCount >= 3) {
+        server.status = 'unhealthy';
+        removeFromActivePool(server);
+        logAlert('Server ' + server.id + ' marked unhealthy');
+    }
+}
+
+// Run health checks every 10 seconds
+setInterval(() => {
+    servers.forEach(server => healthCheck(server));
+}, 10000);
         </div>
 
     </div>
@@ -123,8 +208,18 @@
         <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">6. Horizontal Scaling with Load Balancers</h2>
 
         <p class="mb-4 text-gray-800 dark:text-gray-200">
-            Load balancing enables horizontal scaling by allowing additional servers to be added easily.
+            Load balancing enables horizontal scaling by allowing additional servers to be added easily without
+            modifying client applications. As traffic grows, you can simply add more servers behind the load balancer
+            to distribute the load. This is more cost-effective and flexible than vertical scaling (upgrading server hardware).
         </p>
+
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Advantages of Horizontal Scaling</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
+            <li><b>Cost-effective</b> - Use commodity hardware instead of expensive high-end servers</li>
+            <li><b>No downtime</b> - Add or remove servers without affecting availability</li>
+            <li><b>Fault tolerance</b> - Single server failure doesn't bring down the entire system</li>
+            <li><b>Unlimited scalability</b> - No theoretical limit to capacity growth</li>
+        </ul>
 
         <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md font-mono text-sm whitespace-pre border border-blue-200 dark:border-blue-800">
             Internet
@@ -132,8 +227,10 @@
             +--------------+
             | LoadBalancer |
             +--------------+
-            / | \
-            AppServer1 AppServer2 AppServer3
+            / | | \
+            / | | \
+            v v v v
+            App1 App2 App3 App4 ← Can add more servers as needed
         </div>
 
     </div>
@@ -141,51 +238,150 @@
     <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
         <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">7. Common Load Balancers</h2>
 
-        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
-            <li>Nginx</li>
-            <li>HAProxy</li>
-            <li>AWS Application Load Balancer</li>
-            <li>AWS Network Load Balancer</li>
-            <li>Envoy Proxy</li>
-            <li>Kong</li>
-        </ul>
-
-    </div>
-
-    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">8. Example Nginx Load Balancer</h2>
-
-        <div class="code-block">
-            http {
-
-            upstream backend {
-            server app1.example.com;
-            server app2.example.com;
-            server app3.example.com;
-            }
-
-            server {
-            listen 80;
-
-            location / {
-            proxy_pass http://backend;
-            }
-            }
-
-            }
+        <div class="space-y-4">
+            <div>
+                <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-1">Nginx</h3>
+                <p class="text-gray-800 dark:text-gray-200">High-performance web server and reverse proxy. Excellent for HTTP/HTTPS traffic with advanced features.</p>
+            </div>
+            
+            <div>
+                <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-1">HAProxy</h3>
+                <p class="text-gray-800 dark:text-gray-200">Reliable, high-performance TCP/HTTP load balancer. Known for stability and low resource usage.</p>
+            </div>
+            
+            <div>
+                <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-1">AWS Application Load Balancer (ALB)</h3>
+                <p class="text-gray-800 dark:text-gray-200">Layer 7 load balancer for HTTP/HTTPS with advanced routing, SSL termination, and AWS integration.</p>
+            </div>
+            
+            <div>
+                <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-1">AWS Network Load Balancer (NLB)</h3>
+                <p class="text-gray-800 dark:text-gray-200">Layer 4 load balancer for ultra-high performance and low latency TCP/UDP traffic.</p>
+            </div>
+            
+            <div>
+                <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-1">Envoy Proxy</h3>
+                <p class="text-gray-800 dark:text-gray-200">Modern cloud-native proxy designed for microservices. Used in service mesh architectures.</p>
+            </div>
+            
+            <div>
+                <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-1">Kong</h3>
+                <p class="text-gray-800 dark:text-gray-200">API gateway built on Nginx with load balancing, authentication, and rate limiting.</p>
+            </div>
         </div>
 
     </div>
 
     <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">9. Key Interview Takeaways</h2>
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">8. Example: Nginx Load Balancer Configuration</h2>
+
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
+            Here's a practical example of setting up Nginx as a load balancer with health checks and multiple routing strategies.
+        </p>
+
+        <div class="code-block">
+http {
+    # Define upstream server pool
+    upstream backend {
+        # Load balancing method (default: round-robin)
+        least_conn;  # Use least connections algorithm
+        
+        # Backend servers with weights
+        server app1.example.com:3000 weight=3 max_fails=3 fail_timeout=30s;
+        server app2.example.com:3000 weight=2 max_fails=3 fail_timeout=30s;
+        server app3.example.com:3000 weight=1 max_fails=3 fail_timeout=30s;
+        
+        # Backup server (used only if all others fail)
+        server app4.example.com:3000 backup;
+        
+        # Health check settings
+        keepalive 32;  # Keep connections alive for performance
+    }
+    
+    # Logging
+    access_log /var/log/nginx/loadbalancer_access.log;
+    error_log /var/log/nginx/loadbalancer_error.log;
+
+    server {
+        listen 80;
+        server_name example.com;
+
+        # Redirect HTTP to HTTPS
+        return 301 https://$server_name$request_uri;
+    }
+
+    server {
+        listen 443 ssl http2;
+        server_name example.com;
+        
+        # SSL Configuration
+        ssl_certificate /etc/nginx/ssl/cert.pem;
+        ssl_certificate_key /etc/nginx/ssl/key.pem;
+        
+        # Route all requests to backend
+        location / {
+            proxy_pass http://backend;
+            
+            # Headers to pass to backend
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto $scheme;
+            
+            # Timeouts
+            proxy_connect_timeout 5s;
+            proxy_send_timeout 60s;
+            proxy_read_timeout 60s;
+            
+            # Enable keepalive
+            proxy_http_version 1.1;
+            proxy_set_header Connection "";
+        }
+        
+        # Health check endpoint
+        location /health {
+            access_log off;
+            return 200 "healthy\n";
+            add_header Content-Type text/plain;
+        }
+    }
+}
+        </div>
+
+    </div>
+
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">9. Session Persistence (Sticky Sessions)</h2>
+
+        <p class="mb-4 text-gray-800 dark:text-gray-200">
+            Some applications require that a user's requests always go to the same server to maintain session state.
+            This is called session persistence or sticky sessions.
+        </p>
+
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Methods for Session Persistence</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
+            <li><b>Cookie-based</b> - Load balancer sets a cookie to track which server handles the session</li>
+            <li><b>IP Hash</b> - Client IP determines which server receives requests</li>
+            <li><b>Session ID in URL</b> - Session identifier in URL routes to specific server</li>
+        </ul>
+
+        <div class="bg-yellow-50 dark:bg-yellow-900/20 p-4 rounded-md border border-yellow-200 dark:border-yellow-800">
+            <p class="text-gray-800 dark:text-gray-200"><b>⚠️ Best Practice:</b> Prefer stateless applications with centralized session storage (Redis, database)
+            over sticky sessions. This provides better fault tolerance and more flexible load distribution.</p>
+        </div>
+    </div>
+
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">10. Key Interview Takeaways</h2>
 
         <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
-            <li>Load balancers distribute traffic across servers</li>
-            <li>Improve scalability, reliability, and availability</li>
-            <li>Support multiple algorithms like Round Robin and Least Connections</li>
-            <li>Perform health checks to detect failures</li>
-            <li>Used in almost every large-scale distributed system</li>
+            <li><b>Purpose</b> - Load balancers distribute traffic across servers to improve scalability, availability, and performance</li>
+            <li><b>Layers</b> - Layer 4 (TCP/UDP) is faster; Layer 7 (HTTP/HTTPS) enables intelligent routing</li>
+            <li><b>Algorithms</b> - Round Robin, Least Connections, IP Hash, Weighted Round Robin, Least Response Time</li>
+            <li><b>Health Checks</b> - Continuous monitoring ensures traffic only goes to healthy servers</li>
+            <li><b>Horizontal Scaling</b> - Essential for distributed systems and enables elastic scaling</li>
+            <li><b>Session Persistence</b> - Some apps need sticky sessions, but stateless design is preferred</li>
+            <li><b>Real-world Usage</b> - Used in almost every large-scale system (Netflix, AWS, Facebook, etc.)</li>
         </ul>
 
     </div>

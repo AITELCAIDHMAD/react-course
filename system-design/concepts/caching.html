@@ -1,208 +1,180 @@
-<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 p-8 max-w-5xl mx-auto">
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 p-8 max-w-5xl mx-auto">
 
-    <h1 class="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-8">Caching in System Design</h1>
+    <h1 class="text-4xl font-bold text-gray-900 dark:text-white mb-8">Caching in System Design</h1>
 
     <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">1. In-Memory Caching</h2>
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">1. In-Memory Caching</h2>
 
-        <p class="mb-4 text-gray-800 dark:text-gray-200">
-            In-memory caching stores frequently accessed data in RAM for ultra-fast retrieval. 
+        <p class="mb-4">
+            In-memory caching stores frequently accessed data in RAM for ultra-fast retrieval.
             This eliminates expensive database queries and reduces latency significantly.
         </p>
 
-        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Why Use Caching?</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
-            <li>Reduces database load</li>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-2">Why Use Caching?</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4">
+            <li>Reduces database load by 70-90%</li>
             <li>Improves response times (microseconds vs milliseconds)</li>
-            <li>Handles traffic spikes better</li>
-            <li>Reduces costs by decreasing database queries</li>
+            <li>Handles traffic spikes better with horizontal scaling</li>
+            <li>Reduces costs by decreasing database queries and compute resources</li>
+            <li>Enables better user experience with faster page loads</li>
         </ul>
 
         <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md mb-4 border border-blue-200 dark:border-blue-800">
-            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Performance Comparison</h4>
+            <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-2">Performance Comparison</h4>
             <p class="mb-1 text-gray-800 dark:text-gray-200">Database query: 10-100ms</p>
             <p class="mb-1 text-gray-800 dark:text-gray-200">In-memory cache: 0.1-1ms</p>
             <p><b>Speed improvement: 10-1000x faster</b></p>
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Popular In-Memory Caches</h3>
-        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
-            <li><b>Redis</b> - Feature-rich, supports data structures</li>
-            <li><b>Memcached</b> - Simple, fast key-value store</li>
-            <li><b>Hazelcast</b> - Distributed caching</li>
-            <li><b>Application-level cache</b> - In-process memory (e.g., Node.js Map)</li>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-2">Popular In-Memory Caches</h3>
+        <ul class="list-disc ml-6 space-y-2">
+            <li><b>Redis</b> - Feature-rich, supports data structures (lists, sets, sorted sets), pub/sub, persistence
+            </li>
+            <li><b>Memcached</b> - Simple, fast key-value store, multi-threaded, great for simple caching</li>
+            <li><b>Hazelcast</b> - Distributed caching with built-in clustering and data partitioning</li>
+            <li><b>Application-level cache</b> - In-process memory (e.g., Node.js Map, LRU cache)</li>
         </ul>
     </div>
 
     <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">2. Cache-Aside Pattern</h2>
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">2. Cache-Aside Pattern (Lazy Loading)</h2>
 
-        <p class="mb-4 text-gray-800 dark:text-gray-200">
-            Also known as <b>lazy loading</b>, the application manages the cache. 
-            Data is loaded into cache only when requested.
+        <p class="mb-4">
+            Also known as <b>lazy loading</b>, the application manages the cache explicitly.
+            Data is loaded into cache only when requested, making it the most common and flexible pattern.
         </p>
 
-        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">How It Works</h3>
-        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md font-mono text-sm whitespace-pre mb-4 border border-blue-200 dark:border-blue-800">
-1. Application checks cache for data
-2. If found (cache hit) → return data
-3. If not found (cache miss):
-   - Query database
-   - Store result in cache
-   - Return data to client
-        </div>
-
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-2">How It Works</h3>
         <div class="code-block">
-async function getUser(userId) {
-    // Check cache first
-    let user = await cache.get(`user:${userId}`);
-    
-    if (user) {
-        return user; // Cache hit
-    }
-    
-    // Cache miss - query database
-    user = await db.query('SELECT * FROM users WHERE id = ?', [userId]);
-    
-    // Store in cache for future requests
-    await cache.set(`user:${userId}`, user, { ttl: 3600 });
-    
-    return user;
-}
+            1. Application checks cache for data
+            2. If found (cache hit) → return data immediately
+            3. If not found (cache miss):
+            - Query database
+            - Store result in cache with TTL
+            - Return data to client
+            4. On updates: invalidate or update cache entry
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Pros & Cons</h3>
-        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
-            <li><b>Pros:</b> Simple, only caches what's needed, cache failures don't break app</li>
-            <li><b>Cons:</b> Cache misses add latency, potential for stale data</li>
-        </ul>
+        <div
+            class="bg-gray-900 dark:bg-gray-950 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4 border border-gray-700">
+            async function getUser(userId) {
+            // Check cache first
+            let user = await cache.get(`user:${userId}`);
+
+            if (user) {
+            console.log('Cache hit');
+            return user; // Cache hit
+            }
+
+            console.log('Cache miss - querying database');
+            // Cache miss - query database
+            user = await db.query('SELECT * FROM users WHERE id = ?', [userId]);
+
+            // Store in cache for future requests (1 hour TTL)
+            await cache.set(`user:${userId}`, user, { ttl: 3600 });
+
+            return user;
+            }
+
+            // On update, invalidate cache
+            async function updateUser(userId, data) {
+            await db.query('UPDATE users SET ? WHERE id = ?', [data, userId]);
+            await cache.del(`user:${userId}`); // Invalidate cache
+            }
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-2">Pros & Cons</h3>
+        <div class="grid md:grid-cols-2 gap-4">
+            <div class="bg-green-50 dark:bg-green-900/20 p-4 rounded-md border border-green-200 dark:border-green-800">
+                <h4 class="font-semibold mb-2 text-green-800 dark:text-green-300">Pros</h4>
+                <ul class="list-disc ml-6 space-y-1 text-sm">
+                    <li>Simple to implement and understand</li>
+                    <li>Only caches what's actually needed</li>
+                    <li>Cache failures don't break the application</li>
+                    <li>Works with any database</li>
+                    <li>Application has full control</li>
+                </ul>
+            </div>
+            <div class="bg-red-50 dark:bg-red-900/20 p-4 rounded-md border border-red-200 dark:border-red-800">
+                <h4 class="font-semibold mb-2 text-red-800 dark:text-red-300">Cons</h4>
+                <ul class="list-disc ml-6 space-y-1 text-sm">
+                    <li>Cache misses add latency (3 round trips)</li>
+                    <li>Potential for stale data</li>
+                    <li>Requires manual cache invalidation</li>
+                    <li>More code to maintain</li>
+                </ul>
+            </div>
+        </div>
     </div>
 
     <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">3. Read-Through Cache</h2>
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">3. Read-Through Cache</h2>
 
-        <p class="mb-4 text-gray-800 dark:text-gray-200">
-            The cache sits between application and database. The cache library automatically loads data 
-            from the database on cache misses.
+        <p class="mb-4">
+            The cache sits between application and database. The cache library automatically loads data
+            from the database on cache misses, abstracting away the cache management logic.
         </p>
 
-        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">How It Works</h3>
-        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md font-mono text-sm whitespace-pre mb-4 border border-blue-200 dark:border-blue-800">
-1. Application requests data from cache
-2. Cache checks if data exists
-3. If miss, cache automatically fetches from database
-4. Cache stores and returns data
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-2">How It Works</h3>
+        <div
+            class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md font-mono text-sm whitespace-pre mb-4 border border-blue-200 dark:border-blue-800">
+            1. Application requests data from cache
+            2. Cache checks if data exists
+            3. If miss, cache automatically fetches from database
+            4. Cache stores and returns data
+            5. Application receives data (doesn't know if hit or miss)
         </div>
 
-        <div class="code-block">
-// Application code is simpler
-async function getUser(userId) {
-    // Cache handles database queries internally
-    return await cache.get(`user:${userId}`);
-}
+        <div
+            class="bg-gray-900 dark:bg-gray-950 text-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto mb-4 border border-gray-700 code-block">
+            // Application code is simpler - no cache miss handling
+            async function getUser(userId) {
+            // Cache handles database queries internally
+            return await cache.get(`user:${userId}`);
+            }
 
-// Cache configuration
-const cache = new ReadThroughCache({
-    loader: async (key) => {
-        return await db.query('SELECT * FROM users WHERE id = ?', [key]);
-    },
-    ttl: 3600
-});
+            // Cache configuration with loader function
+            const cache = new ReadThroughCache({
+            loader: async (key) => {
+            // This function is called automatically on cache miss
+            const userId = key.split(':')[1];
+            return await db.query('SELECT * FROM users WHERE id = ?', [userId]);
+            },
+            ttl: 3600,
+            maxSize: 10000 // Optional: limit cache size
+            });
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Difference from Cache-Aside</h3>
-        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
-            <li><b>Cache-Aside:</b> Application manages cache loading</li>
-            <li><b>Read-Through:</b> Cache manages database queries</li>
-            <li>Read-through simplifies application code</li>
-            <li>Both have similar performance characteristics</li>
-        </ul>
-    </div>
-
-    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">4. Write-Through Cache</h2>
-
-        <p class="mb-4 text-gray-800 dark:text-gray-200">
-            Data is written to cache and database simultaneously. This ensures cache is always consistent 
-            with the database but adds latency to write operations.
-        </p>
-
-        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">How It Works</h3>
-        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md font-mono text-sm whitespace-pre mb-4 border border-blue-200 dark:border-blue-800">
-1. Application writes data
-2. Cache updates its entry
-3. Cache synchronously writes to database
-4. Success response after both complete
-        </div>
-
-        <div class="code-block">
-async function updateUser(userId, data) {
-    // Write to cache and database together
-    await cache.set(`user:${userId}`, data, {
-        writeThrough: true  // Ensures DB write happens
-    });
-    
-    return data;
-}
-
-// Behind the scenes:
-// 1. Cache stores data
-// 2. Cache writes to database
-// 3. Both succeed before returning
-        </div>
-
-        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Pros & Cons</h3>
-        <ul class="list-disc ml-6 space-y-2 mb-4 text-gray-800 dark:text-gray-200">
-            <li><b>Pros:</b> Cache always consistent, no stale data, reliable</li>
-            <li><b>Cons:</b> Higher write latency, more complexity</li>
-        </ul>
-
-        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Write-Behind Cache (Alternative)</h3>
-        <p class="mb-2 text-gray-800 dark:text-gray-200">Writes to cache immediately, database write happens asynchronously</p>
-        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
-            <li>Faster writes (no database wait)</li>
-            <li>Risk of data loss if cache fails</li>
-            <li>Good for write-heavy workloads</li>
-        </ul>
-    </div>
-
-    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Caching Strategies Comparison</h2>
-
-        <div class="bg-gray-50 p-4 rounded-md">
-            <table class="w-full text-sm">
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-2">Difference from Cache-Aside</h3>
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm border-collapse">
                 <thead>
-                    <tr class="border-b-2 border-gray-300">
-                        <th class="text-left py-2 px-2">Strategy</th>
-                        <th class="text-left py-2 px-2">Consistency</th>
-                        <th class="text-left py-2 px-2">Latency</th>
-                        <th class="text-left py-2 px-2">Complexity</th>
+                    <tr class="border-b-2 border-gray-300 dark:border-gray-600">
+                        <th class="text-left py-2 px-2">Aspect</th>
+                        <th class="text-left py-2 px-2">Cache-Aside</th>
+                        <th class="text-left py-2 px-2">Read-Through</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <tr class="border-b border-gray-200">
-                        <td class="py-2 px-2"><b>Cache-Aside</b></td>
-                        <td class="py-2 px-2">Eventual</td>
-                        <td class="py-2 px-2">Low read</td>
-                        <td class="py-2 px-2">Medium</td>
+                    <tr class="border-b border-gray-200 dark:border-gray-700">
+                        <td class="py-2 px-2"><b>Management</b></td>
+                        <td class="py-2 px-2">Application manages cache</td>
+                        <td class="py-2 px-2">Cache manages database queries</td>
                     </tr>
-                    <tr class="border-b border-gray-200">
-                        <td class="py-2 px-2"><b>Read-Through</b></td>
-                        <td class="py-2 px-2">Eventual</td>
-                        <td class="py-2 px-2">Low read</td>
-                        <td class="py-2 px-2">Low</td>
+                    <tr class="border-b border-gray-200 dark:border-gray-700">
+                        <td class="py-2 px-2"><b>Code Complexity</b></td>
+                        <td class="py-2 px-2">More code in application</td>
+                        <td class="py-2 px-2">Simpler application code</td>
                     </tr>
-                    <tr class="border-b border-gray-200">
-                        <td class="py-2 px-2"><b>Write-Through</b></td>
-                        <td class="py-2 px-2">Strong</td>
-                        <td class="py-2 px-2">High write</td>
-                        <td class="py-2 px-2">High</td>
+                    <tr class="border-b border-gray-200 dark:border-gray-700">
+                        <td class="py-2 px-2"><b>Flexibility</b></td>
+                        <td class="py-2 px-2">More control</td>
+                        <td class="py-2 px-2">Less control</td>
                     </tr>
                     <tr>
-                        <td class="py-2 px-2"><b>Write-Behind</b></td>
-                        <td class="py-2 px-2">Eventual</td>
-                        <td class="py-2 px-2">Low write</td>
-                        <td class="py-2 px-2">High</td>
+                        <td class="py-2 px-2"><b>Performance</b></td>
+                        <td class="py-2 px-2">Similar</td>
+                        <td class="py-2 px-2">Similar</td>
                     </tr>
                 </tbody>
             </table>
@@ -210,59 +182,412 @@ async function updateUser(userId, data) {
     </div>
 
     <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Common Caching Patterns</h2>
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">4. Write-Through Cache</h2>
 
-        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">1. Cache Popular Items</h3>
-        <p class="mb-4 text-gray-800 dark:text-gray-200">Cache frequently accessed data (hot data) to maximize hit rate</p>
-
-        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">2. TTL (Time To Live)</h3>
-        <div class="code-block">
-// Expire cache after 1 hour
-cache.set('user:123', userData, { ttl: 3600 });
-        </div>
-
-        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">3. Cache Warming</h3>
-        <p class="mb-4 text-gray-800 dark:text-gray-200">Pre-populate cache with expected data before traffic arrives</p>
-
-        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">4. Multi-Level Caching</h3>
-        <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md font-mono text-sm whitespace-pre border border-blue-200 dark:border-blue-800">
-L1: Browser Cache (fastest, smallest)
-L2: CDN Cache
-L3: Application Cache (Redis)
-L4: Database Query Cache
-L5: Database
-        </div>
-    </div>
-
-    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Cache Invalidation Challenges</h2>
-
-        <p class="mb-4 italic">
-            "There are only two hard things in Computer Science: cache invalidation and naming things." 
-            - Phil Karlton
+        <p class="mb-4">
+            Data is written to cache and database simultaneously. This ensures cache is always consistent
+            with the database but adds latency to write operations since both writes must complete.
         </p>
 
-        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">Common Strategies</h3>
-        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
-            <li><b>TTL-based:</b> Cache expires after time period</li>
-            <li><b>Event-based:</b> Invalidate on data updates</li>
-            <li><b>Manual:</b> Explicit cache deletion</li>
-            <li><b>Version-based:</b> Include version in cache key</li>
-        </ul>
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-2">How It Works</h3>
+        <div
+            class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md font-mono text-sm whitespace-pre mb-4 border border-blue-200 dark:border-blue-800">
+            1. Application writes data to cache
+            2. Cache updates its entry
+            3. Cache synchronously writes to database
+            4. Success response only after both complete
+            5. If either fails, entire operation fails (atomic)
+        </div>
+
+        <div class="code-block">
+            async function updateUser(userId, data) {
+            // Write to cache and database together
+            await cache.set(`user:${userId}`, data, {
+            writeThrough: true // Ensures DB write happens synchronously
+            });
+
+            return data;
+            }
+
+            // Behind the scenes (cache library handles this):
+            // 1. Cache stores data in memory
+            // 2. Cache writes to database
+            // 3. Both succeed before returning
+            // 4. If DB write fails, cache entry is rolled back
+
+            // Configuration
+            const cache = new WriteThroughCache({
+            writer: async (key, value) => {
+            const userId = key.split(':')[1];
+            await db.query('UPDATE users SET ? WHERE id = ?', [value, userId]);
+            }
+            });
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-2">Pros & Cons</h3>
+        <div class="grid md:grid-cols-2 gap-4 mb-4">
+            <div class="bg-green-50 dark:bg-green-900/20 p-4 rounded-md border border-green-200 dark:border-green-800">
+                <h4 class="font-semibold mb-2 text-green-800 dark:text-green-300">Pros</h4>
+                <ul class="list-disc ml-6 space-y-1 text-sm">
+                    <li>Cache always consistent with database</li>
+                    <li>No stale data issues</li>
+                    <li>Reliable and predictable</li>
+                    <li>Simpler invalidation logic</li>
+                </ul>
+            </div>
+            <div class="bg-red-50 dark:bg-red-900/20 p-4 rounded-md border border-red-200 dark:border-red-800">
+                <h4 class="font-semibold mb-2 text-red-800 dark:text-red-300">Cons</h4>
+                <ul class="list-disc ml-6 space-y-1 text-sm">
+                    <li>Higher write latency (2x slower)</li>
+                    <li>More complexity in cache library</li>
+                    <li>Writes can fail if DB is down</li>
+                    <li>May cache rarely-read data</li>
+                </ul>
+            </div>
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-2">Write-Behind Cache (Alternative)</h3>
+        <p class="mb-2">Writes to cache immediately, database write happens asynchronously in the background.</p>
+        <div class="bg-yellow-50 dark:bg-yellow-900/20 p-4 rounded-md border border-yellow-200 dark:border-yellow-800">
+            <ul class="list-disc ml-6 space-y-2 text-sm">
+                <li><b>Faster writes</b> - No database wait time</li>
+                <li><b>Risk of data loss</b> - If cache fails before DB write</li>
+                <li><b>Good for write-heavy workloads</b> - Batch writes to DB</li>
+                <li><b>Eventual consistency</b> - DB may lag behind cache</li>
+                <li><b>Complex error handling</b> - What if DB write fails later?</li>
+            </ul>
+        </div>
     </div>
 
     <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
-        <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Key Interview Takeaways</h2>
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">5. Refresh-Ahead Cache</h2>
 
-        <ul class="list-disc ml-6 space-y-2 text-gray-800 dark:text-gray-200">
-            <li>Caching dramatically improves performance and reduces load</li>
-            <li>Cache-aside is most common pattern - simple and flexible</li>
-            <li>Read-through simplifies application code</li>
-            <li>Write-through ensures consistency but adds latency</li>
-            <li>Choose strategy based on consistency requirements</li>
-            <li>Always set TTL to prevent stale data</li>
-            <li>Monitor cache hit rate to measure effectiveness</li>
-            <li>Cache invalidation is one of the hardest problems</li>
+        <p class="mb-4">
+            Proactively refreshes cache entries before they expire. The cache predicts which items will be
+            requested soon and refreshes them in the background, reducing cache misses.
+        </p>
+
+        <div
+            class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md font-mono text-sm whitespace-pre mb-4 border border-blue-200 dark:border-blue-800">
+            1. Cache monitors access patterns
+            2. Before TTL expires, cache refreshes data from DB
+            3. Users always get cached data (no misses)
+            4. Works best for predictable access patterns
+        </div>
+
+        <div class="code-block">
+            const cache = new RefreshAheadCache({
+            loader: async (key) => {
+            return await db.query('SELECT * FROM users WHERE id = ?', [key]);
+            },
+            ttl: 3600,
+            refreshThreshold: 0.8 // Refresh when 80% of TTL elapsed
+            });
+
+            // Cache automatically refreshes popular items
+            // before they expire, keeping hit rate high
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4">
+            <div class="bg-green-50 dark:bg-green-900/20 p-4 rounded-md border border-green-200 dark:border-green-800">
+                <h4 class="font-semibold mb-2 text-green-800 dark:text-green-300">Best For</h4>
+                <ul class="list-disc ml-6 space-y-1 text-sm">
+                    <li>Frequently accessed data</li>
+                    <li>Predictable access patterns</li>
+                    <li>Expensive database queries</li>
+                </ul>
+            </div>
+            <div class="bg-red-50 dark:bg-red-900/20 p-4 rounded-md border border-red-200 dark:border-red-800">
+                <h4 class="font-semibold mb-2 text-red-800 dark:text-red-300">Watch Out For</h4>
+                <ul class="list-disc ml-6 space-y-1 text-sm">
+                    <li>Increased database load</li>
+                    <li>Wasted refreshes for cold data</li>
+                    <li>More complex implementation</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">Caching Strategies Comparison</h2>
+
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm border-collapse">
+                <thead>
+                    <tr class="border-b-2 border-gray-300 dark:border-gray-600">
+                        <th class="text-left py-2 px-2">Strategy</th>
+                        <th class="text-left py-2 px-2">Consistency</th>
+                        <th class="text-left py-2 px-2">Read Latency</th>
+                        <th class="text-left py-2 px-2">Write Latency</th>
+                        <th class="text-left py-2 px-2">Complexity</th>
+                        <th class="text-left py-2 px-2">Best Use Case</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="border-b border-gray-200 dark:border-gray-700">
+                        <td class="py-2 px-2"><b>Cache-Aside</b></td>
+                        <td class="py-2 px-2">Eventual</td>
+                        <td class="py-2 px-2">Low</td>
+                        <td class="py-2 px-2">Low</td>
+                        <td class="py-2 px-2">Medium</td>
+                        <td class="py-2 px-2">General purpose, read-heavy</td>
+                    </tr>
+                    <tr class="border-b border-gray-200 dark:border-gray-700">
+                        <td class="py-2 px-2"><b>Read-Through</b></td>
+                        <td class="py-2 px-2">Eventual</td>
+                        <td class="py-2 px-2">Low</td>
+                        <td class="py-2 px-2">Low</td>
+                        <td class="py-2 px-2">Low</td>
+                        <td class="py-2 px-2">Simplified code, read-heavy</td>
+                    </tr>
+                    <tr class="border-b border-gray-200 dark:border-gray-700">
+                        <td class="py-2 px-2"><b>Write-Through</b></td>
+                        <td class="py-2 px-2">Strong</td>
+                        <td class="py-2 px-2">Low</td>
+                        <td class="py-2 px-2">High</td>
+                        <td class="py-2 px-2">High</td>
+                        <td class="py-2 px-2">Strong consistency needed</td>
+                    </tr>
+                    <tr class="border-b border-gray-200 dark:border-gray-700">
+                        <td class="py-2 px-2"><b>Write-Behind</b></td>
+                        <td class="py-2 px-2">Eventual</td>
+                        <td class="py-2 px-2">Low</td>
+                        <td class="py-2 px-2">Very Low</td>
+                        <td class="py-2 px-2">High</td>
+                        <td class="py-2 px-2">Write-heavy workloads</td>
+                    </tr>
+                    <tr>
+                        <td class="py-2 px-2"><b>Refresh-Ahead</b></td>
+                        <td class="py-2 px-2">Eventual</td>
+                        <td class="py-2 px-2">Very Low</td>
+                        <td class="py-2 px-2">Low</td>
+                        <td class="py-2 px-2">High</td>
+                        <td class="py-2 px-2">Predictable access patterns</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">Common Caching Patterns & Best Practices
+        </h2>
+
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-2">1. Cache Popular Items (Hot Data)</h3>
+        <p class="mb-4">Cache frequently accessed data to maximize hit rate. Use LRU (Least Recently Used) eviction to
+            automatically keep hot data.</p>
+
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-2">2. TTL (Time To Live)</h3>
+        <div class="code-block">
+            // Different TTLs for different data types
+            cache.set('user:123', userData, { ttl: 3600 }); // 1 hour
+            cache.set('session:abc', sessionData, { ttl: 1800 }); // 30 minutes
+            cache.set('config', configData, { ttl: 86400 }); // 24 hours
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-2">3. Cache Warming</h3>
+        <p class="mb-2">Pre-populate cache with expected data before traffic arrives to avoid cold start issues.</p>
+        <div class="code-block">
+            // On application startup
+            async function warmCache() {
+            const popularUsers = await db.query('SELECT * FROM users ORDER BY views DESC LIMIT 100');
+            for (const user of popularUsers) {
+            await cache.set(`user:${user.id}`, user, { ttl: 3600 });
+            }
+            }
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-2">4. Multi-Level Caching</h3>
+        <div class="code-block">
+            L1: Browser Cache (fastest, smallest, 100ms-1s TTL)
+            L2: CDN Cache (edge locations, 1-60 min TTL)
+            L3: Application Cache / Redis (centralized, 1-24 hour TTL)
+            L4: Database Query Cache (built-in DB cache)
+            L5: Database (source of truth)
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-2">5. Cache Key Design</h3>
+        <div class="code-block">
+            // Good: Hierarchical, descriptive keys
+            cache.set('user:123:profile', data);
+            cache.set('user:123:posts', data);
+            cache.set('product:456:details', data);
+
+            // Bad: Unclear, hard to invalidate
+            cache.set('u123', data);
+            cache.set('data_456', data);
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-2">6. Thundering Herd Prevention</h3>
+        <p class="mb-2">When cache expires, multiple requests may hit the database simultaneously. Use locking to
+            prevent this.</p>
+        <div class="code-block">
+            async function getUser(userId) {
+            let user = await cache.get(`user:${userId}`);
+            if (user) return user;
+
+            // Acquire lock to prevent multiple DB queries
+            const lock = await cache.lock(`lock:user:${userId}`, { ttl: 10 });
+            if (!lock) {
+            // Another request is fetching, wait and retry
+            await sleep(100);
+            return getUser(userId);
+            }
+
+            try {
+            user = await db.query('SELECT * FROM users WHERE id = ?', [userId]);
+            await cache.set(`user:${userId}`, user, { ttl: 3600 });
+            return user;
+            } finally {
+            await lock.release();
+            }
+            }
+        </div>
+    </div>
+
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">Cache Invalidation Challenges</h2>
+
+        <p class="mb-4 italic text-lg">
+            "There are only two hard things in Computer Science: cache invalidation and naming things."
+            <span class="text-gray-600 dark:text-gray-400">- Phil Karlton</span>
+        </p>
+
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-2">Why It's Hard</h3>
+        <ul class="list-disc ml-6 space-y-2 mb-4">
+            <li>Distributed systems make coordination difficult</li>
+            <li>Race conditions between reads and writes</li>
+            <li>Cascading dependencies (invalidating one item affects others)</li>
+            <li>Balancing freshness vs performance</li>
+        </ul>
+
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-2">Common Strategies</h3>
+
+        <div class="space-y-4">
+            <div class="bg-gray-50 dark:bg-gray-900/50 p-4 rounded-md border border-gray-200 dark:border-gray-700">
+                <h4 class="font-semibold mb-2 text-gray-800 dark:text-gray-200">1. TTL-based (Time-based)</h4>
+                <p class="text-sm mb-2">Cache expires after a time period. Simple but may serve stale data.</p>
+                <div class="code-block">
+                    cache.set('user:123', data, { ttl: 3600 }); // Expires in 1 hour
+                </div>
+            </div>
+
+            <div class="bg-gray-50 dark:bg-gray-900/50 p-4 rounded-md border border-gray-200 dark:border-gray-700">
+                <h4 class="font-semibold mb-2 text-gray-800 dark:text-gray-200">2. Event-based (Write-through)</h4>
+                <p class="text-sm mb-2">Invalidate cache immediately when data changes. Most accurate but complex.</p>
+                <div class="code-block">
+                    async function updateUser(userId, data) {
+                    await db.update(userId, data);
+                    await cache.del(`user:${userId}`); // Invalidate immediately
+                    }
+                </div>
+            </div>
+
+            <div class="bg-gray-50 dark:bg-gray-900/50 p-4 rounded-md border border-gray-200 dark:border-gray-700">
+                <h4 class="font-semibold mb-2 text-gray-800 dark:text-gray-200">3. Version-based</h4>
+                <p class="text-sm mb-2">Include version number in cache key. Old versions naturally expire.</p>
+                <div class="code-block">
+                    cache.set(`user:123:v${version}`, data); // New version = new key
+                </div>
+            </div>
+
+            <div class="bg-gray-50 dark:bg-gray-900/50 p-4 rounded-md border border-gray-200 dark:border-gray-700">
+                <h4 class="font-semibold mb-2 text-gray-800 dark:text-gray-200">4. Tag-based</h4>
+                <p class="text-sm mb-2">Group related cache entries with tags for bulk invalidation.</p>
+                <div class="code-block">
+                    cache.set('post:1', data, { tags: ['user:123', 'posts'] });
+                    cache.invalidateTag('user:123'); // Invalidates all user's posts
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-white dark:bg-gray-800 p-6 mb-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">Cache Metrics & Monitoring</h2>
+
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-2">Key Metrics to Track</h3>
+
+        <div class="grid md:grid-cols-2 gap-4 mb-4">
+            <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md border border-blue-200 dark:border-blue-800">
+                <h4 class="font-semibold mb-2 text-gray-800 dark:text-gray-200">Cache Hit Rate</h4>
+                <p class="text-sm mb-2">Percentage of requests served from cache</p>
+                <div class="font-mono text-xs">Hit Rate = Hits / (Hits + Misses)</div>
+                <p class="text-sm mt-2"><b>Target: 80-95%</b></p>
+            </div>
+
+            <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md border border-blue-200 dark:border-blue-800">
+                <h4 class="font-semibold mb-2 text-gray-800 dark:text-gray-200">Eviction Rate</h4>
+                <p class="text-sm mb-2">How often items are removed from cache</p>
+                <p class="text-sm mt-2">High rate = cache too small or TTL too short</p>
+            </div>
+
+            <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md border border-blue-200 dark:border-blue-800">
+                <h4 class="font-semibold mb-2 text-gray-800 dark:text-gray-200">Latency (P50, P95, P99)</h4>
+                <p class="text-sm mb-2">Response time distribution</p>
+                <p class="text-sm mt-2">Cache hits should be &lt;1ms</p>
+            </div>
+
+            <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-md border border-blue-200 dark:border-blue-800">
+                <h4 class="font-semibold mb-2 text-gray-800 dark:text-gray-200">Memory Usage</h4>
+                <p class="text-sm mb-2">Current cache size vs capacity</p>
+                <p class="text-sm mt-2">Monitor to prevent OOM errors</p>
+            </div>
+        </div>
+
+        <div class="code-block">
+            // Example monitoring code
+            const stats = await cache.getStats();
+            console.log(`Hit Rate: ${(stats.hits / (stats.hits + stats.misses) * 100).toFixed(2)}%`);
+            console.log(`Memory: ${stats.memoryUsed} / ${stats.memoryLimit}`);
+            console.log(`Keys: ${stats.keyCount}`);
+        </div>
+    </div>
+
+    <div
+        class="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 p-6 mb-6 rounded-lg shadow-md border border-blue-200 dark:border-blue-800">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">Key Interview Takeaways</h2>
+
+        <ul class="space-y-3">
+            <li class="flex items-start">
+                <span class="text-blue-600 dark:text-blue-400 mr-2">✓</span>
+                <span><b>Caching dramatically improves performance</b> - 10-1000x faster than database queries</span>
+            </li>
+            <li class="flex items-start">
+                <span class="text-blue-600 dark:text-blue-400 mr-2">✓</span>
+                <span><b>Cache-aside is most common</b> - Simple, flexible, and works with any database</span>
+            </li>
+            <li class="flex items-start">
+                <span class="text-blue-600 dark:text-blue-400 mr-2">✓</span>
+                <span><b>Read-through simplifies code</b> - Cache handles database queries automatically</span>
+            </li>
+            <li class="flex items-start">
+                <span class="text-blue-600 dark:text-blue-400 mr-2">✓</span>
+                <span><b>Write-through ensures consistency</b> - But adds latency to writes</span>
+            </li>
+            <li class="flex items-start">
+                <span class="text-blue-600 dark:text-blue-400 mr-2">✓</span>
+                <span><b>Choose strategy based on requirements</b> - Consistency vs latency vs complexity</span>
+            </li>
+            <li class="flex items-start">
+                <span class="text-blue-600 dark:text-blue-400 mr-2">✓</span>
+                <span><b>Always set TTL</b> - Prevents stale data and memory leaks</span>
+            </li>
+            <li class="flex items-start">
+                <span class="text-blue-600 dark:text-blue-400 mr-2">✓</span>
+                <span><b>Monitor cache hit rate</b> - Target 80-95% for optimal performance</span>
+            </li>
+            <li class="flex items-start">
+                <span class="text-blue-600 dark:text-blue-400 mr-2">✓</span>
+                <span><b>Cache invalidation is hard</b> - Use TTL + event-based for best results</span>
+            </li>
+            <li class="flex items-start">
+                <span class="text-blue-600 dark:text-blue-400 mr-2">✓</span>
+                <span><b>Prevent thundering herd</b> - Use locking when cache expires</span>
+            </li>
+            <li class="flex items-start">
+                <span class="text-blue-600 dark:text-blue-400 mr-2">✓</span>
+                <span><b>Multi-level caching</b> - Browser → CDN → Redis → Database for best performance</span>
+            </li>
         </ul>
     </div>
 
