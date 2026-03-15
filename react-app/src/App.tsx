@@ -5,13 +5,14 @@ import './App.css'
 import { saveUserData } from './modals/fetchServer'
 import LoginModal, { type UserData } from './modals/login-modal'
 import PricingModal from './modals/pricing-modal'
-import ContentPage from './pages/content-page'
 import Footer from './pages/footer'
 import { SystemDesignLogo } from './pages/logo'
 import { MENU } from './pages/menu'
 
 
 function App() {
+
+
   const { concept } = useParams<{ concept?: string }>()
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [current, setCurrent] = useState(() => {
@@ -19,7 +20,14 @@ function App() {
     const path = window.location.pathname.slice(1) // Remove leading slash
     return path || concept || 'fundamentals'
   })
-  const [expandedCategories, setExpandedCategories] = useState<Record<string, boolean>>({})
+  const [expandedCategories, setExpandedCategories] = useState<Record<string, boolean>>(() => {
+    // Initialize all categories as expanded by default
+    const initialExpanded: Record<string, boolean> = {}
+    Object.keys(MENU).forEach(levelKey => {
+      initialExpanded[levelKey] = true
+    })
+    return initialExpanded
+  })
   const [searchQuery, setSearchQuery] = useState('')
   const [htmlContent, setHtmlContent] = useState<string>('')
 
@@ -33,6 +41,18 @@ function App() {
     // Initialize from localStorage
     return !!localStorage.getItem('userEmail')
   })
+
+
+  const scrollToTop = () => {
+    setTimeout(() => {
+      const pageContainer = document.querySelector('#page-container');
+      if (pageContainer) {
+        pageContainer.scrollTo({ top: 0 });
+      }
+    }, 100);
+  }
+
+
 
   // Update current when concept param changes or URL changes
   useEffect(() => {
@@ -53,7 +73,10 @@ function App() {
       localStorage.setItem('viewedPagesCount', newCount.toString())
       return newCount
     })
+
+    scrollToTop()
   }
+
 
   const handleLoginSuccess = () => {
     setLoginModalOpen(false)
@@ -133,6 +156,10 @@ function App() {
         if (response.ok) {
           const html = await response.text()
           setHtmlContent(html)
+
+
+
+
         } else {
           setHtmlContent('')
         }
@@ -182,9 +209,6 @@ function App() {
     const { previous } = getNavigationInfo()
     if (previous) {
       handleMenuClick(previous)
-      setTimeout(() => {
-        document.getElementById('content-page')?.scrollTo({ top: 0, behavior: 'smooth' })
-      }, 100)
     }
   }
 
@@ -192,9 +216,6 @@ function App() {
     const { next } = getNavigationInfo()
     if (next) {
       handleMenuClick(next)
-      setTimeout(() => {
-        document.getElementById('content-page')?.scrollTo({ top: 0, behavior: 'smooth' })
-      }, 100)
     }
   }
 
@@ -203,22 +224,22 @@ function App() {
     localStorage.removeItem('isPaid')
     setIsLoggedIn(false)
   }
-
   const renderContent = () => {
     if (htmlContent) {
       return (
-        <>
+        <div id="page-container" className="h-full overflow-y-auto">
           <div
+            id="content-page"
             className="max-w-7xl mx-auto px-4 py-8"
             dangerouslySetInnerHTML={{ __html: htmlContent }}
           />
 
 
 
-        </>
+        </div>
       )
     }
-    return <ContentPage content={`Content for ${current}`} />
+    return null
   }
 
   const filterMenuBySearch = () => {
@@ -391,7 +412,7 @@ function App() {
       {/* Sidebar - Desktop */}
       <aside className="hidden md:flex md:flex-col md:w-80 bg-white border-r border-gray-200">
         <div className="p-4 border-b border-gray-200">
-          <div className="flex items-center gap-3">
+          <div id="logo-id" className="flex items-center gap-3">
             <SystemDesignLogo />
             <h1 className="text-xl font-bold">System Design</h1>
           </div>
