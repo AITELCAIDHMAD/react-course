@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Design Concepts Course - Master System Design Interview Questions & Architecture</title>
+    <meta name="description"
+        content="Comprehensive system design course covering interview preparation, architecture patterns, and real-world examples. Learn system design concepts from beginner to expert level with practical case studies.">
+    <meta name="keywords"
+        content="system design concepts, system design interview, system design interview questions, system design interview preparation, learn system design, system design course, system design tutorial, system design architecture, system design examples, system design case study, system design interview practice">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="canonical" href="https://jspro.online/system-design-concepts-course">
+    <meta property="og:title" content="System Design Concepts Course - Master System Design Interviews">
+    <meta property="og:description"
+        content="Learn system design from fundamentals to expert level. Comprehensive course covering architecture patterns, distributed systems, and FAANG interview preparation.">
+    <meta property="og:type" content="website">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50">
+    <!-- Hero Section -->
+    <header class="gradient-bg text-white py-20">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <h1 class="text-5xl md:text-6xl font-bold mb-6">Master System Design Concepts</h1>
+                <p class="text-xl md:text-2xl mb-8 text-gray-100">Complete System Design Interview Preparation Course -
+                    From Fundamentals to Expert Level</p>
+                <p class="text-lg mb-10 text-gray-200">Learn system design architecture, distributed systems, and ace
+                    your system design interview with real-world examples and case studies</p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="index.html"
+                        class="bg-white text-purple-600 px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition">Start
+                        Learning</a>
+
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Introduction Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-4xl font-bold text-gray-800 mb-6 text-center">Why Learn System Design?</h2>
+                <p class="text-lg text-gray-600 mb-4 leading-relaxed">System design is a critical skill for software
+                    engineers, especially when preparing for technical interviews at top tech companies. This
+                    comprehensive system design course covers everything from basic concepts to advanced distributed
+                    systems architecture.</p>
+                <p class="text-lg text-gray-600 leading-relaxed">Whether you're preparing for system design interview
+                    questions at FAANG companies or looking to improve your architectural skills, this tutorial provides
+                    practical examples and case studies to help you master system design concepts.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Beginner Level -->
+    <section id="beginner" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <span
+                    class="inline-block bg-green-100 text-green-800 px-4 py-2 rounded-full text-sm font-semibold mb-4">BEGINNER
+                    LEVEL</span>
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">System Design Fundamentals</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">Start your system design journey with essential
+                    concepts and foundational architecture patterns</p>
+            </div>
+
+            <!-- Fundamentals -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                    <span
+                        class="bg-blue-500 text-white w-10 h-10 rounded-full flex items-center justify-center mr-3">1</span>
+                    Fundamentals
+                </h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white rounded-lg shadow-md p-6 card-hover cursor-pointer">
+                        <div class="text-blue-500 text-3xl mb-3">🌐</div>
+                        <h4 class="font-bold text-lg mb-2">Client-Server Architecture</h4>
+                        <p class="text-gray-600 text-sm">Foundation of distributed systems</p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md p-6 card-hover cursor-pointer">
+                        <div class="text-blue-500 text-3xl mb-3">🔒</div>
+                        <h4 class="font-bold text-lg mb-2">HTTP / HTTPS</h4>
+                        <p class="text-gray-600 text-sm">Web communication protocols</p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md p-6 card-hover cursor-pointer">
+                        <div class="text-blue-500 text-3xl mb-3">📡</div>
+                        <h4 class="font-bold text-lg mb-2">DNS</h4>
+                        <p class="text-gray-600 text-sm">Domain name resolution system</p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md p-6 card-hover cursor-pointer">
+                        <div class="text-blue-500 text-3xl mb-3">🔌</div>
+                        <h4 class="font-bold text-lg mb-2">REST APIs</h4>
+                        <p class="text-gray-600 text-sm">RESTful service architecture</p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md p-6 card-hover cursor-pointer">
+                        <div class="text-blue-500 text-3xl mb-3">⚡</div>
+                        <h4 class="font-bold text-lg mb-2">WebSockets</h4>
+                        <p class="text-gray-600 text-sm">Real-time bidirectional communication</p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md p-6 card-hover cursor-pointer">
+                        <div class="text-blue-500 text-3xl mb-3">📦</div>
+                        <h4 class="font-bold text-lg mb-2">Serialization (JSON, Protobuf)</h4>
+                        <p class="text-gray-600 text-sm">Data format and encoding</p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md p-6 card-hover cursor-pointer">
+                        <div class="text-blue-500 text-3xl mb-3">⏱️</div>
+                        <h4 class="font-bold text-lg mb-2">Latency vs Throughput</h4>
+                        <p class="text-gray-600 text-sm">Performance metrics explained</p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md p-6 card-hover cursor-pointer">
+                        <div class="text-blue-500 text-3xl mb-3">📈</div>
+                        <h4 class="font-bold text-lg mb-2">Vertical vs Horizontal Scaling</h4>
+                        <p class="text-gray-600 text-sm">Scaling strategies comparison</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Storage -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                    <span
+                        class="bg-purple-500 text-white w-10 h-10 rounded-full flex items-center justify-center mr-3">2</span>
+                    Data Storage
+                </h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-white rounded-lg shadow-md p-6 card-hover cursor-pointer">
+                        <div class="text-purple-500 text-3xl mb-3">🗄️</div>
+                        <h4 class="font-bold text-lg mb-2">Relational Databases (SQL)</h4>
+                        <p class="text-gray-600 text-sm">Structured data storage</p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md p-6 card-hover cursor-pointer">
+                        <div class="text-purple-500 text-3xl mb-3">📊</div>
+                        <h4 class="font-bold text-lg mb-2">Basic NoSQL Concepts</h4>
+                        <p class="text-gray-600 text-sm">Non-relational databases</p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md p-6 card-hover cursor-pointer">
+                        <div class="text-purple-500 text-3xl mb-3">🔍</div>
+                        <h4 class="font-bold text-lg mb-2">Indexes</h4>
+                        <p class="text-gray-600 text-sm">Query optimization techniques</p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md p-6 card-hover cursor-pointer">
+                        <div class="text-purple-500 text-3xl mb-3">✅</div>
+                        <h4 class="font-bold text-lg mb-2">ACID Transactions</h4>
+                        <p class="text-gray-600 text-sm">Data consistency guarantees</p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md p-6 card-hover cursor-pointer">
+                        <div class="text-purple-500 text-3xl mb-3">🎯</div>
+                        <h4 class="font-bold text-lg mb-2">CAP Theorem</h4>
+                        <p class="text-gray-600 text-sm">Distributed systems tradeoffs</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Caching -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                    <span
+                        class="bg-green-500 text-white w-10 h-10 rounded-full flex items-center justify-center mr-3">3</span>
+                    Caching
+                </h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white rounded-lg shadow-md p-6 card-hover cursor-pointer">
+                        <div class="text-green-500 text-3xl mb-3">💾</div>
+                        <h4 class="font-bold text-lg mb-2">In-memory Caching</h4>
+                        <p class="text-gray-600 text-sm">Fast data access layer</p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md p-6 card-hover cursor-pointer">
+                        <div class="text-green-500 text-3xl mb-3">📝</div>
+                        <h4 class="font-bold text-lg mb-2">Cache-aside Pattern</h4>
+                        <p class="text-gray-600 text-sm">Lazy loading strategy</p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md p-6 card-hover cursor-pointer">
+                        <div class="text-green-500 text-3xl mb-3">📖</div>
+                        <h4 class="font-bold text-lg mb-2">Read-through Cache</h4>
+                        <p class="text-gray-600 text-sm">Automatic cache population</p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md p-6 card-hover cursor-pointer">
+                        <div class="text-green-500 text-3xl mb-3">✍️</div>
+                        <h4 class="font-bold text-lg mb-2">Write-through Cache</h4>
+                        <p class="text-gray-600 text-sm">Synchronous write strategy</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Load Balancing -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                    <span
+                        class="bg-orange-500 text-white w-10 h-10 rounded-full flex items-center justify-center mr-3">4</span>
+                    Load Balancing
+                </h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white rounded-lg shadow-md p-6 card-hover cursor-pointer">
+                        <div class="text-orange-500 text-3xl mb-3">⚖️</div>
+                        <h4 class="font-bold text-lg mb-2">What is a Load Balancer</h4>
+                        <p class="text-gray-600 text-sm">Traffic distribution basics</p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md p-6 card-hover cursor-pointer">
+                        <div class="text-orange-500 text-3xl mb-3">🔄</div>
+                        <h4 class="font-bold text-lg mb-2">Round Robin</h4>
+                        <p class="text-gray-600 text-sm">Sequential distribution</p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md p-6 card-hover cursor-pointer">
+                        <div class="text-orange-500 text-3xl mb-3">📊</div>
+                        <h4 class="font-bold text-lg mb-2">Least Connections</h4>
+                        <p class="text-gray-600 text-sm">Dynamic load distribution</p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md p-6 card-hover cursor-pointer">
+                        <div class="text-orange-500 text-3xl mb-3">❤️</div>
+                        <h4 class="font-bold text-lg mb-2">Health Checks</h4>
+                        <p class="text-gray-600 text-sm">Server availability monitoring</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Basic Architecture Patterns -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                    <span
+                        class="bg-red-500 text-white w-10 h-10 rounded-full flex items-center justify-center mr-3">5</span>
+                    Basic Architecture Patterns
+                </h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-white rounded-lg shadow-md p-6 card-hover cursor-pointer">
+                        <div class="text-red-500 text-3xl mb-3">🏛️</div>
+                        <h4 class="font-bold text-lg mb-2">Monolith Architecture</h4>
+                        <p class="text-gray-600 text-sm">Single unified application</p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md p-6 card-hover cursor-pointer">
+                        <div class="text-red-500 text-3xl mb-3">🎂</div>
+                        <h4 class="font-bold text-lg mb-2">3-tier Architecture</h4>
+                        <p class="text-gray-600 text-sm">Presentation, logic, data layers</p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md p-6 card-hover cursor-pointer">
+                        <div class="text-red-500 text-3xl mb-3">🎨</div>
+                        <h4 class="font-bold text-lg mb-2">MVC Pattern</h4>
+                        <p class="text-gray-600 text-sm">Model-View-Controller design</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Intermediate Level -->
+    <section id="intermediate" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <span
+                    class="inline-block bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-semibold mb-4">INTERMEDIATE
+                    LEVEL</span>
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Advanced System Design Concepts</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">Dive deeper into distributed systems, scalability
+                    patterns, and production-ready architectures</p>
+            </div>
+
+            <!-- Distributed Systems -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                    <span
+                        class="bg-indigo-500 text-white w-10 h-10 rounded-full flex items-center justify-center mr-3">1</span>
+                    Distributed Systems
+                </h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-gray-50 rounded-lg shadow-md p-6 card-hover cursor-pointer border-2 border-gray-200">
+                        <div class="text-indigo-500 text-3xl mb-3">🎯</div>
+                        <h4 class="font-bold text-lg mb-2">CAP Theorem</h4>
+                        <p class="text-gray-600 text-sm">Consistency, Availability, Partition tolerance</p>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg shadow-md p-6 card-hover cursor-pointer border-2 border-gray-200">
+                        <div class="text-indigo-500 text-3xl mb-3">🔄</div>
+                        <h4 class="font-bold text-lg mb-2">Consistency Models</h4>
+                        <p class="text-gray-600 text-sm">Data consistency patterns</p>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg shadow-md p-6 card-hover cursor-pointer border-2 border-gray-200">
+                        <div class="text-indigo-500 text-3xl mb-3">⏳</div>
+                        <h4 class="font-bold text-lg mb-2">Eventual Consistency</h4>
+                        <p class="text-gray-600 text-sm">Asynchronous data convergence</p>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg shadow-md p-6 card-hover cursor-pointer border-2 border-gray-200">
+                        <div class="text-indigo-500 text-3xl mb-3">💪</div>
+                        <h4 class="font-bold text-lg mb-2">Strong Consistency</h4>
+                        <p class="text-gray-600 text-sm">Immediate data consistency</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Databases -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                    <span
+                        class="bg-purple-500 text-white w-10 h-10 rounded-full flex items-center justify-center mr-3">2</span>
+                    Advanced Databases
+                </h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-gray-50 rounded-lg shadow-md p-6 card-hover cursor-pointer border-2 border-gray-200">
+                        <div class="text-purple-500 text-3xl mb-3">🔪</div>
+                        <h4 class="font-bold text-lg mb-2">Sharding</h4>
+                        <p class="text-gray-600 text-sm">Horizontal data partitioning</p>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg shadow-md p-6 card-hover cursor-pointer border-2 border-gray-200">
+                        <div class="text-purple-500 text-3xl mb-3">📋</div>
+                        <h4 class="font-bold text-lg mb-2">Replication</h4>
+                        <p class="text-gray-600 text-sm">Data redundancy strategies</p>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg shadow-md p-6 card-hover cursor-pointer border-2 border-gray-200">
+                        <div class="text-purple-500 text-3xl mb-3">👑</div>
+                        <h4 class="font-bold text-lg mb-2">Leader-Follower Replication</h4>
+                        <p class="text-gray-600 text-sm">Primary-replica pattern</p>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg shadow-md p-6 card-hover cursor-pointer border-2 border-gray-200">
+                        <div class="text-purple-500 text-3xl mb-3">👥</div>
+                        <h4 class="font-bold text-lg mb-2">Multi-leader Replication</h4>
+                        <p class="text-gray-600 text-sm">Multiple write nodes</p>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg shadow-md p-6 card-hover cursor-pointer border-2 border-gray-200">
+                        <div class="text-purple-500 text-3xl mb-3">🗂️</div>
+                        <h4 class="font-bold text-lg mb-2">Database Partitioning</h4>
+                        <p class="text-gray-600 text-sm">Data distribution techniques</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Caching Strategies -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                    <span
+                        class="bg-green-500 text-white w-10 h-10 rounded-full flex items-center justify-center mr-3">3</span>
+                    Advanced Caching Strategies
+                </h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-gray-50 rounded-lg shadow-md p-6 card-hover cursor-pointer border-2 border-gray-200">
+                        <div class="text-green-500 text-3xl mb-3">🗑️</div>
+                        <h4 class="font-bold text-lg mb-2">Cache Invalidation</h4>
+                        <p class="text-gray-600 text-sm">Stale data management</p>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg shadow-md p-6 card-hover cursor-pointer border-2 border-gray-200">
+                        <div class="text-green-500 text-3xl mb-3">⏪</div>
+                        <h4 class="font-bold text-lg mb-2">Write-back Cache</h4>
+                        <p class="text-gray-600 text-sm">Asynchronous write strategy</p>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg shadow-md p-6 card-hover cursor-pointer border-2 border-gray-200">
+                        <div class="text-green-500 text-3xl mb-3">🌐</div>
+                        <h4 class="font-bold text-lg mb-2">Distributed Cache</h4>
+                        <p class="text-gray-600 text-sm">Shared cache across nodes</p>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg shadow-md p-6 card-hover cursor-pointer border-2 border-gray-200">
+                        <div class="text-green-500 text-3xl mb-3">🔄</div>
+                        <h4 class="font-bold text-lg mb-2">Cache Eviction Policies</h4>
+                        <p class="text-gray-600 text-sm">LRU, LFU algorithms</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Messaging -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                    <span
+                        class="bg-yellow-500 text-white w-10 h-10 rounded-full flex items-center justify-center mr-3">4</span>
+                    Messaging Systems
+                </h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-gray-50 rounded-lg shadow-md p-6 card-hover cursor-pointer border-2 border-gray-200">
+                        <div class="text-yellow-500 text-3xl mb-3">📬</div>
+                        <h4 class="font-bold text-lg mb-2">Message Queues</h4>
+                        <p class="text-gray-600 text-sm">Asynchronous communication</p>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg shadow-md p-6 card-hover cursor-pointer border-2 border-gray-200">
+                        <div class="text-yellow-500 text-3xl mb-3">📡</div>
+                        <h4 class="font-bold text-lg mb-2">Pub/Sub</h4>
+                        <p class="text-gray-600 text-sm">Publish-subscribe pattern</p>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg shadow-md p-6 card-hover cursor-pointer border-2 border-gray-200">
+                        <div class="text-yellow-500 text-3xl mb-3">⚡</div>
+                        <h4 class="font-bold text-lg mb-2">Event-driven Architecture</h4>
+                        <p class="text-gray-600 text-sm">Event-based systems</p>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg shadow-md p-6 card-hover cursor-pointer border-2 border-gray-200">
+                        <div class="text-yellow-500 text-3xl mb-3">🔌</div>
+                        <h4 class="font-bold text-lg mb-2">Message Brokers</h4>
+                        <p class="text-gray-600 text-sm">Kafka, RabbitMQ, etc.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scalability Patterns -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                    <span
+                        class="bg-pink-500 text-white w-10 h-10 rounded-full flex items-center justify-center mr-3">5</span>
+                    Scalability Patterns
+                </h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-gray-50 rounded-lg shadow-md p-6 card-hover cursor-pointer border-2 border-gray-200">
+                        <div class="text-pink-500 text-3xl mb-3">🔓</div>
+                        <h4 class="font-bold text-lg mb-2">Stateless Services</h4>
+                        <p class="text-gray-600 text-sm">No server-side state</p>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg shadow-md p-6 card-hover cursor-pointer border-2 border-gray-200">
+                        <div class="text-pink-500 text-3xl mb-3">📈</div>
+                        <h4 class="font-bold text-lg mb-2">Autoscaling</h4>
+                        <p class="text-gray-600 text-sm">Dynamic resource allocation</p>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg shadow-md p-6 card-hover cursor-pointer border-2 border-gray-200">
+                        <div class="text-pink-500 text-3xl mb-3">🔍</div>
+                        <h4 class="font-bold text-lg mb-2">Service Discovery</h4>
+                        <p class="text-gray-600 text-sm">Dynamic service location</p>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg shadow-md p-6 card-hover cursor-pointer border-2 border-gray-200">
+                        <div class="text-pink-500 text-3xl mb-3">🚪</div>
+                        <h4 class="font-bold text-lg mb-2">API Gateway</h4>
+                        <p class="text-gray-600 text-sm">Single entry point</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reliability -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                    <span
+                        class="bg-red-500 text-white w-10 h-10 rounded-full flex items-center justify-center mr-3">6</span>
+                    Reliability Patterns
+                </h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-gray-50 rounded-lg shadow-md p-6 card-hover cursor-pointer border-2 border-gray-200">
+                        <div class="text-red-500 text-3xl mb-3">🔁</div>
+                        <h4 class="font-bold text-lg mb-2">Retries</h4>
+                        <p class="text-gray-600 text-sm">Automatic retry logic</p>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg shadow-md p-6 card-hover cursor-pointer border-2 border-gray-200">
+                        <div class="text-red-500 text-3xl mb-3">⏰</div>
+                        <h4 class="font-bold text-lg mb-2">Timeouts</h4>
+                        <p class="text-gray-600 text-sm">Request time limits</p>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg shadow-md p-6 card-hover cursor-pointer border-2 border-gray-200">
+                        <div class="text-red-500 text-3xl mb-3">🔌</div>
+                        <h4 class="font-bold text-lg mb-2">Circuit Breaker</h4>
+                        <p class="text-gray-600 text-sm">Failure prevention pattern</p>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg shadow-md p-6 card-hover cursor-pointer border-2 border-gray-200">
+                        <div class="text-red-500 text-3xl mb-3">🚦</div>
+                        <h4 class="font-bold text-lg mb-2">Rate Limiting</h4>
+                        <p class="text-gray-600 text-sm">Request throttling</p>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg shadow-md p-6 card-hover cursor-pointer border-2 border-gray-200">
+                        <div class="text-red-500 text-3xl mb-3">💧</div>
+                        <h4 class="font-bold text-lg mb-2">Backpressure</h4>
+                        <p class="text-gray-600 text-sm">Flow control mechanism</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Security -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                    <span
+                        class="bg-gray-700 text-white w-10 h-10 rounded-full flex items-center justify-center mr-3">7</span>
+                    Security
+                </h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-gray-50 rounded-lg shadow-md p-6 card-hover cursor-pointer border-2 border-gray-200">
+                        <div class="text-gray-700 text-3xl mb-3">🔐</div>
+                        <h4 class="font-bold text-lg mb-2">Authentication</h4>
+                        <p class="text-gray-600 text-sm">Identity verification</p>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg shadow-md p-6 card-hover cursor-pointer border-2 border-gray-200">
+                        <div class="text-gray-700 text-3xl mb-3">🛡️</div>
+                        <h4 class="font-bold text-lg mb-2">Authorization</h4>
+                        <p class="text-gray-600 text-sm">Access control</p>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg shadow-md p-6 card-hover cursor-pointer border-2 border-gray-200">
+                        <div class="text-gray-700 text-3xl mb-3">🎫</div>
+                        <h4 class="font-bold text-lg mb-2">OAuth</h4>
+                        <p class="text-gray-600 text-sm">Delegated authorization</p>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg shadow-md p-6 card-hover cursor-pointer border-2 border-gray-200">
+                        <div class="text-gray-700 text-3xl mb-3">🔑</div>
+                        <h4 class="font-bold text-lg mb-2">JWT</h4>
+                        <p class="text-gray-600 text-sm">JSON Web Tokens</p>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg shadow-md p-6 card-hover cursor-pointer border-2 border-gray-200">
+                        <div class="text-gray-700 text-3xl mb-3">🗝️</div>
+                        <h4 class="font-bold text-lg mb-2">API Keys</h4>
+                        <p class="text-gray-600 text-sm">Simple authentication</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advanced Level -->
+    <section id="advanced" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <span
+                    class="inline-block bg-purple-100 text-purple-800 px-4 py-2 rounded-full text-sm font-semibold mb-4">ADVANCED
+                    LEVEL</span>
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Enterprise System Design</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">Master complex architectures and large-scale
+                    distributed systems</p>
+            </div>
+
+            <!-- Architecture -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6">Advanced Architecture Patterns</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div
+                        class="bg-white rounded-lg shadow-lg p-6 card-hover cursor-pointer border-l-4 border-purple-500">
+                        <div class="text-purple-500 text-3xl mb-3">🔷</div>
+                        <h4 class="font-bold text-lg mb-2">Microservices Architecture</h4>
+                        <p class="text-gray-600 text-sm">Distributed service-based design</p>
+                    </div>
+                    <div
+                        class="bg-white rounded-lg shadow-lg p-6 card-hover cursor-pointer border-l-4 border-purple-500">
+                        <div class="text-purple-500 text-3xl mb-3">🕸️</div>
+                        <h4 class="font-bold text-lg mb-2">Service Mesh</h4>
+                        <p class="text-gray-600 text-sm">Infrastructure layer for microservices</p>
+                    </div>
+                    <div
+                        class="bg-white rounded-lg shadow-lg p-6 card-hover cursor-pointer border-l-4 border-purple-500">
+                        <div class="text-purple-500 text-3xl mb-3">📜</div>
+                        <h4 class="font-bold text-lg mb-2">Event Sourcing</h4>
+                        <p class="text-gray-600 text-sm">Event-based state management</p>
+                    </div>
+                    <div
+                        class="bg-white rounded-lg shadow-lg p-6 card-hover cursor-pointer border-l-4 border-purple-500">
+                        <div class="text-purple-500 text-3xl mb-3">📊</div>
+                        <h4 class="font-bold text-lg mb-2">CQRS</h4>
+                        <p class="text-gray-600 text-sm">Command Query Responsibility Segregation</p>
+                    </div>
+                    <div
+                        class="bg-white rounded-lg shadow-lg p-6 card-hover cursor-pointer border-l-4 border-purple-500">
+                        <div class="text-purple-500 text-3xl mb-3">⬡</div>
+                        <h4 class="font-bold text-lg mb-2">Hexagonal Architecture</h4>
+                        <p class="text-gray-600 text-sm">Ports and adapters pattern</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Management -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6">Advanced Data Management</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white rounded-lg shadow-lg p-6 card-hover cursor-pointer border-l-4 border-blue-500">
+                        <div class="text-blue-500 text-3xl mb-3">🔄</div>
+                        <h4 class="font-bold text-lg mb-2">Distributed Transactions</h4>
+                        <p class="text-gray-600 text-sm">Cross-service transactions</p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-lg p-6 card-hover cursor-pointer border-l-4 border-blue-500">
+                        <div class="text-blue-500 text-3xl mb-3">2️⃣</div>
+                        <h4 class="font-bold text-lg mb-2">Two Phase Commit</h4>
+                        <p class="text-gray-600 text-sm">Atomic commit protocol</p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-lg p-6 card-hover cursor-pointer border-l-4 border-blue-500">
+                        <div class="text-blue-500 text-3xl mb-3">📖</div>
+                        <h4 class="font-bold text-lg mb-2">Saga Pattern</h4>
+                        <p class="text-gray-600 text-sm">Long-running transactions</p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-lg p-6 card-hover cursor-pointer border-l-4 border-blue-500">
+                        <div class="text-blue-500 text-3xl mb-3">🌍</div>
+                        <h4 class="font-bold text-lg mb-2">Multi-region Databases</h4>
+                        <p class="text-gray-600 text-sm">Global data distribution</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scaling -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6">Global Scaling</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div
+                        class="bg-white rounded-lg shadow-lg p-6 card-hover cursor-pointer border-l-4 border-green-500">
+                        <div class="text-green-500 text-3xl mb-3">🌐</div>
+                        <h4 class="font-bold text-lg mb-2">Global Load Balancing</h4>
+                        <p class="text-gray-600 text-sm">Worldwide traffic distribution</p>
+                    </div>
+                    <div
+                        class="bg-white rounded-lg shadow-lg p-6 card-hover cursor-pointer border-l-4 border-green-500">
+                        <div class="text-green-500 text-3xl mb-3">🚀</div>
+                        <h4 class="font-bold text-lg mb-2">CDN</h4>
+                        <p class="text-gray-600 text-sm">Content delivery networks</p>
+                    </div>
+                    <div
+                        class="bg-white rounded-lg shadow-lg p-6 card-hover cursor-pointer border-l-4 border-green-500">
+                        <div class="text-green-500 text-3xl mb-3">⚡</div>
+                        <h4 class="font-bold text-lg mb-2">Edge Computing</h4>
+                        <p class="text-gray-600 text-sm">Computation at network edge</p>
+                    </div>
+                    <div
+                        class="bg-white rounded-lg shadow-lg p-6 card-hover cursor-pointer border-l-4 border-green-500">
+                        <div class="text-green-500 text-3xl mb-3">🗺️</div>
+                        <h4 class="font-bold text-lg mb-2">Geo-replication</h4>
+                        <p class="text-gray-600 text-sm">Geographic data replication</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Streaming -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6">Data Streaming</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div
+                        class="bg-white rounded-lg shadow-lg p-6 card-hover cursor-pointer border-l-4 border-orange-500">
+                        <div class="text-orange-500 text-3xl mb-3">🌊</div>
+                        <h4 class="font-bold text-lg mb-2">Stream Processing</h4>
+                        <p class="text-gray-600 text-sm">Real-time data processing</p>
+                    </div>
+                    <div
+                        class="bg-white rounded-lg shadow-lg p-6 card-hover cursor-pointer border-l-4 border-orange-500">
+                        <div class="text-orange-500 text-3xl mb-3">📡</div>
+                        <h4 class="font-bold text-lg mb-2">Event Streaming</h4>
+                        <p class="text-gray-600 text-sm">Continuous event flow</p>
+                    </div>
+                    <div
+                        class="bg-white rounded-lg shadow-lg p-6 card-hover cursor-pointer border-l-4 border-orange-500">
+                        <div class="text-orange-500 text-3xl mb-3">⚡</div>
+                        <h4 class="font-bold text-lg mb-2">Real-time Pipelines</h4>
+                        <p class="text-gray-600 text-sm">Live data pipelines</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Observability -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6">Observability</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white rounded-lg shadow-lg p-6 card-hover cursor-pointer border-l-4 border-red-500">
+                        <div class="text-red-500 text-3xl mb-3">📝</div>
+                        <h4 class="font-bold text-lg mb-2">Logging</h4>
+                        <p class="text-gray-600 text-sm">Centralized log management</p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-lg p-6 card-hover cursor-pointer border-l-4 border-red-500">
+                        <div class="text-red-500 text-3xl mb-3">📊</div>
+                        <h4 class="font-bold text-lg mb-2">Metrics</h4>
+                        <p class="text-gray-600 text-sm">Performance measurements</p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-lg p-6 card-hover cursor-pointer border-l-4 border-red-500">
+                        <div class="text-red-500 text-3xl mb-3">🔍</div>
+                        <h4 class="font-bold text-lg mb-2">Distributed Tracing</h4>
+                        <p class="text-gray-600 text-sm">Request flow tracking</p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-lg p-6 card-hover cursor-pointer border-l-4 border-red-500">
+                        <div class="text-red-500 text-3xl mb-3">👁️</div>
+                        <h4 class="font-bold text-lg mb-2">Monitoring</h4>
+                        <p class="text-gray-600 text-sm">System health tracking</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Consistency -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6">Advanced Data Consistency</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div
+                        class="bg-white rounded-lg shadow-lg p-6 card-hover cursor-pointer border-l-4 border-indigo-500">
+                        <div class="text-indigo-500 text-3xl mb-3">🎯</div>
+                        <h4 class="font-bold text-lg mb-2">Quorum Reads/Writes</h4>
+                        <p class="text-gray-600 text-sm">Consensus-based operations</p>
+                    </div>
+                    <div
+                        class="bg-white rounded-lg shadow-lg p-6 card-hover cursor-pointer border-l-4 border-indigo-500">
+                        <div class="text-indigo-500 text-3xl mb-3">⚔️</div>
+                        <h4 class="font-bold text-lg mb-2">Conflict Resolution</h4>
+                        <p class="text-gray-600 text-sm">Handling data conflicts</p>
+                    </div>
+                    <div
+                        class="bg-white rounded-lg shadow-lg p-6 card-hover cursor-pointer border-l-4 border-indigo-500">
+                        <div class="text-indigo-500 text-3xl mb-3">🔄</div>
+                        <h4 class="font-bold text-lg mb-2">CRDTs</h4>
+                        <p class="text-gray-600 text-sm">Conflict-free replicated data types</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Expert Level -->
+    <section id="expert" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <span
+                    class="inline-block bg-red-100 text-red-800 px-4 py-2 rounded-full text-sm font-semibold mb-4">EXPERT
+                    LEVEL</span>
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Expert System Design Mastery</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">Deep dive into advanced algorithms, specialized
+                    systems, and cutting-edge architectures</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Distributed Systems Deep -->
+                <div class="bg-gradient-to-br from-purple-50 to-indigo-50 rounded-xl shadow-lg p-8">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">Distributed Systems Deep Dive</h3>
+                    <div class="space-y-4">
+                        <div class="bg-white rounded-lg p-4 shadow card-hover cursor-pointer">
+                            <h4 class="font-bold text-lg mb-1">Consensus Algorithms</h4>
+                            <p class="text-gray-600 text-sm">Distributed agreement protocols</p>
+                        </div>
+                        <div class="bg-white rounded-lg p-4 shadow card-hover cursor-pointer">
+                            <h4 class="font-bold text-lg mb-1">Raft</h4>
+                            <p class="text-gray-600 text-sm">Understandable consensus algorithm</p>
+                        </div>
+                        <div class="bg-white rounded-lg p-4 shadow card-hover cursor-pointer">
+                            <h4 class="font-bold text-lg mb-1">Paxos</h4>
+                            <p class="text-gray-600 text-sm">Classic consensus protocol</p>
+                        </div>
+                        <div class="bg-white rounded-lg p-4 shadow card-hover cursor-pointer">
+                            <h4 class="font-bold text-lg mb-1">Leader Election</h4>
+                            <p class="text-gray-600 text-sm">Distributed leader selection</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Large Scale Storage -->
+                <div class="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-xl shadow-lg p-8">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">Large Scale Storage</h3>
+                    <div class="space-y-4">
+                        <div class="bg-white rounded-lg p-4 shadow card-hover cursor-pointer">
+                            <h4 class="font-bold text-lg mb-1">LSM Trees</h4>
+                            <p class="text-gray-600 text-sm">Log-structured merge trees</p>
+                        </div>
+                        <div class="bg-white rounded-lg p-4 shadow card-hover cursor-pointer">
+                            <h4 class="font-bold text-lg mb-1">B-Trees</h4>
+                            <p class="text-gray-600 text-sm">Balanced tree data structures</p>
+                        </div>
+                        <div class="bg-white rounded-lg p-4 shadow card-hover cursor-pointer">
+                            <h4 class="font-bold text-lg mb-1">Columnar Storage</h4>
+                            <p class="text-gray-600 text-sm">Column-oriented databases</p>
+                        </div>
+                        <div class="bg-white rounded-lg p-4 shadow card-hover cursor-pointer">
+                            <h4 class="font-bold text-lg mb-1">Data Compaction</h4>
+                            <p class="text-gray-600 text-sm">Storage optimization techniques</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fault Tolerance -->
+                <div class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl shadow-lg p-8">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">Fault Tolerance</h3>
+                    <div class="space-y-4">
+                        <div class="bg-white rounded-lg p-4 shadow card-hover cursor-pointer">
+                            <h4 class="font-bold text-lg mb-1">Replication Strategies</h4>
+                            <p class="text-gray-600 text-sm">Advanced replication patterns</p>
+                        </div>
+                        <div class="bg-white rounded-lg p-4 shadow card-hover cursor-pointer">
+                            <h4 class="font-bold text-lg mb-1">Self-healing Systems</h4>
+                            <p class="text-gray-600 text-sm">Automatic recovery mechanisms</p>
+                        </div>
+                        <div class="bg-white rounded-lg p-4 shadow card-hover cursor-pointer">
+                            <h4 class="font-bold text-lg mb-1">Disaster Recovery</h4>
+                            <p class="text-gray-600 text-sm">Business continuity planning</p>
+                        </div>
+                        <div class="bg-white rounded-lg p-4 shadow card-hover cursor-pointer">
+                            <h4 class="font-bold text-lg mb-1">Multi-region Failover</h4>
+                            <p class="text-gray-600 text-sm">Global redundancy strategies</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Performance Engineering -->
+                <div class="bg-gradient-to-br from-orange-50 to-red-50 rounded-xl shadow-lg p-8">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">Performance Engineering</h3>
+                    <div class="space-y-4">
+                        <div class="bg-white rounded-lg p-4 shadow card-hover cursor-pointer">
+                            <h4 class="font-bold text-lg mb-1">Hot Partition Mitigation</h4>
+                            <p class="text-gray-600 text-sm">Handling skewed data access</p>
+                        </div>
+                        <div class="bg-white rounded-lg p-4 shadow card-hover cursor-pointer">
+                            <h4 class="font-bold text-lg mb-1">Tail Latency Reduction</h4>
+                            <p class="text-gray-600 text-sm">Optimizing worst-case performance</p>
+                        </div>
+                        <div class="bg-white rounded-lg p-4 shadow card-hover cursor-pointer">
+                            <h4 class="font-bold text-lg mb-1">Load Shedding</h4>
+                            <p class="text-gray-600 text-sm">Graceful degradation under load</p>
+                        </div>
+                        <div class="bg-white rounded-lg p-4 shadow card-hover cursor-pointer">
+                            <h4 class="font-bold text-lg mb-1">Adaptive Throttling</h4>
+                            <p class="text-gray-600 text-sm">Dynamic rate limiting</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Specialized Systems -->
+            <div class="mt-12">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">Specialized Systems</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div
+                        class="bg-gradient-to-br from-purple-100 to-pink-100 rounded-lg shadow-lg p-6 card-hover cursor-pointer">
+                        <div class="text-4xl mb-3">🔍</div>
+                        <h4 class="font-bold text-lg mb-2">Search Systems</h4>
+                        <p class="text-gray-600 text-sm">Full-text search engines</p>
+                    </div>
+                    <div
+                        class="bg-gradient-to-br from-blue-100 to-indigo-100 rounded-lg shadow-lg p-6 card-hover cursor-pointer">
+                        <div class="text-4xl mb-3">🎯</div>
+                        <h4 class="font-bold text-lg mb-2">Recommendation Systems</h4>
+                        <p class="text-gray-600 text-sm">Personalization engines</p>
+                    </div>
+                    <div
+                        class="bg-gradient-to-br from-green-100 to-teal-100 rounded-lg shadow-lg p-6 card-hover cursor-pointer">
+                        <div class="text-4xl mb-3">📢</div>
+                        <h4 class="font-bold text-lg mb-2">Ad Serving Systems</h4>
+                        <p class="text-gray-600 text-sm">Real-time ad platforms</p>
+                    </div>
+                    <div
+                        class="bg-gradient-to-br from-orange-100 to-red-100 rounded-lg shadow-lg p-6 card-hover cursor-pointer">
+                        <div class="text-4xl mb-3">📊</div>
+                        <h4 class="font-bold text-lg mb-2">Real-time Analytics</h4>
+                        <p class="text-gray-600 text-sm">Live data analysis systems</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAANG Systems Design -->
+    <section id="faang" class="py-16 bg-gradient-to-br from-gray-900 to-gray-800 text-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <span
+                    class="inline-block bg-yellow-400 text-gray-900 px-4 py-2 rounded-full text-sm font-semibold mb-4">FAANG
+                    SYSTEMS DESIGN</span>
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Real-World System Design Case Studies</h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">Master system design interview questions with real
+                    examples from top tech companies</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Facebook -->
+                <div class="bg-white text-gray-800 rounded-xl shadow-2xl overflow-hidden card-hover cursor-pointer">
+                    <div class="bg-blue-600 text-white p-6">
+                        <div class="text-5xl mb-3">📘</div>
+                        <h3 class="text-2xl font-bold">Facebook</h3>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-bold text-xl mb-3">News Feed</h4>
+                        <p class="text-gray-600 mb-4">Design a scalable news feed system handling billions of users with
+                            personalized content delivery</p>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li>✓ Fan-out architecture</li>
+                            <li>✓ Content ranking algorithms</li>
+                            <li>✓ Real-time updates</li>
+                            <li>✓ Caching strategies</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Google -->
+                <div class="bg-white text-gray-800 rounded-xl shadow-2xl overflow-hidden card-hover cursor-pointer">
+                    <div class="bg-red-600 text-white p-6">
+                        <div class="text-5xl mb-3">🔍</div>
+                        <h3 class="text-2xl font-bold">Google</h3>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-bold text-xl mb-3">Google Search</h4>
+                        <p class="text-gray-600 mb-4">Build a web-scale search engine with crawling, indexing, and
+                            ranking capabilities</p>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li>✓ Web crawling system</li>
+                            <li>✓ Inverted index</li>
+                            <li>✓ PageRank algorithm</li>
+                            <li>✓ Query processing</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Amazon -->
+                <div class="bg-white text-gray-800 rounded-xl shadow-2xl overflow-hidden card-hover cursor-pointer">
+                    <div class="bg-orange-500 text-white p-6">
+                        <div class="text-5xl mb-3">📦</div>
+                        <h3 class="text-2xl font-bold">Amazon</h3>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-bold text-xl mb-3">E-commerce Platform</h4>
+                        <p class="text-gray-600 mb-4">Design a highly available e-commerce system with inventory
+                            management and order processing</p>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li>✓ Product catalog</li>
+                            <li>✓ Shopping cart</li>
+                            <li>✓ Payment processing</li>
+                            <li>✓ Order fulfillment</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Netflix -->
+                <div class="bg-white text-gray-800 rounded-xl shadow-2xl overflow-hidden card-hover cursor-pointer">
+                    <div class="bg-red-700 text-white p-6">
+                        <div class="text-5xl mb-3">🎬</div>
+                        <h3 class="text-2xl font-bold">Netflix</h3>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-bold text-xl mb-3">Video Streaming</h4>
+                        <p class="text-gray-600 mb-4">Create a global video streaming platform with adaptive bitrate and
+                            content delivery</p>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li>✓ CDN architecture</li>
+                            <li>✓ Adaptive streaming</li>
+                            <li>✓ Recommendation engine</li>
+                            <li>✓ Content encoding</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Uber -->
+                <div class="bg-white text-gray-800 rounded-xl shadow-2xl overflow-hidden card-hover cursor-pointer">
+                    <div class="bg-black text-white p-6">
+                        <div class="text-5xl mb-3">🚗</div>
+                        <h3 class="text-2xl font-bold">Uber</h3>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-bold text-xl mb-3">Ride Matching</h4>
+                        <p class="text-gray-600 mb-4">Design a real-time ride-matching system with geospatial indexing
+                            and routing</p>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li>✓ Geospatial indexing</li>
+                            <li>✓ Real-time matching</li>
+                            <li>✓ Dynamic pricing</li>
+                            <li>✓ Route optimization</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Common Systems -->
+                <div class="bg-white text-gray-800 rounded-xl shadow-2xl overflow-hidden card-hover cursor-pointer">
+                    <div class="bg-purple-600 text-white p-6">
+                        <div class="text-5xl mb-3">🔗</div>
+                        <h3 class="text-2xl font-bold">Common Systems</h3>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-bold text-xl mb-3">URL Shortener</h4>
+                        <p class="text-gray-600 mb-4">Build a scalable URL shortening service with analytics and custom
+                            aliases</p>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li>✓ Hash generation</li>
+                            <li>✓ Database design</li>
+                            <li>✓ Redirect service</li>
+                            <li>✓ Analytics tracking</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-gradient-to-r from-purple-600 to-indigo-600 text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl font-bold mb-6">Ready to Master System Design?</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">Start your journey from fundamentals to expert level and ace your
+                system design interviews</p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="/index.html"
+                    class="bg-white text-purple-600 px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition text-lg">Start
+                    Learning Now</a>
+                <a href="/index.html"
+                    class="bg-purple-700 text-white px-8 py-4 rounded-lg font-semibold hover:bg-purple-800 transition border-2 border-white text-lg">View
+                    Case Studies</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-12">
+        <div class="container mx-auto px-4">
+
+            <div class="border-t border-gray-800 pt-8 text-center text-sm">
+                <p>&copy; 2024 System Design Concepts Course. All rights reserved. | Master system design interviews
+                    with comprehensive tutorials and real-world examples.</p>
+            </div>
+
+            <div class="flex justify-center items-center gap-4 text-sm">
+                <a href="terms.html" class="text-gray-400 hover:text-white transition">Terms of Service</a>
+                <span class="text-gray-600">|</span>
+                <a href="privacy.html" class="text-gray-400 hover:text-white transition">Privacy Policy</a>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
