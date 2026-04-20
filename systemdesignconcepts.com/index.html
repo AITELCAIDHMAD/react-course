@@ -1,6 +1,5 @@
 <!-- 
-    Landing page for System Design Concepts - Modern Gradient Theme
-    Adds fade-in/out animation, expanded content, and large reviews with user pictures.
+    Landing page for System Design Concepts - Mobile-first, Animated, Gradient Light Background
 -->
 <html lang="en" class="scroll-smooth">
 
@@ -11,217 +10,187 @@
     <link rel="icon" href="favicon.ico" />
     <script src="https://cdn.tailwindcss.com"></script>
     <meta name="theme-color" content="#4f46e5" />
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="Modern, concise system design education, FANG system design interview preparation, architecture case studies, diagrams, and cheat sheets. Learn system design concepts and ace interviews at FAANG and top tech companies.">
+    <meta name="keywords"
+        content="system design, system design concepts, system design interview, system design interview preparation, FAANG system design, FAANG interview prep, tech interview, distributed systems, architecture, scalable systems, high availability, microservices, case studies, system design diagrams, interview questions, scalability, performance, backend engineering, cloud design, FANG, big tech, real-world examples, system design cheat sheet, source diagrams, example library, prepare for system design interviews, software engineering">
+    <meta name="author" content="System Design Concepts">
     <meta property="og:title" content="System Design Concepts" />
-    <meta property="og:description" content="Modern, concise system design education made direct." />
+    <meta property="og:description"
+        content="Concise, modern system design lessons, diagrams, and FANG interview walk-throughs. Prepare for FAANG and top tech company interviews with real-world case studies." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://systemdesignconcepts.com/" />
+    <meta property="og:image" content="https://systemdesignconcepts.com/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="System Design Concepts" />
+    <meta name="twitter:description"
+        content="System design concepts, real-world case studies, and FAANG interview walkthroughs to help you succeed in big tech interviews." />
+    <meta name="twitter:image" content="https://systemdesignconcepts.com/og-image.png" />
     <style>
-        @keyframes fadeInUp {
-            0% {
-                opacity: 0;
-                transform: translateY(60px);
-            }
-
-            100% {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        body {
+            font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
         }
 
-        .fade-in-up {
-            animation: fadeInUp 1s ease-out;
+        .subtle-p {
+            color: #555;
         }
 
-        @keyframes fadeIn {
-            0% {
-                opacity: 0;
-            }
-
-            100% {
-                opacity: 1;
-            }
-        }
-
-        .fade-in {
-            animation: fadeIn 1.2s cubic-bezier(.41, .19, .37, 1.19) both;
-        }
-
-        .fade-delay-1 {
-            animation-delay: 0.3s;
-        }
-
-        .fade-delay-2 {
-            animation-delay: 0.6s;
-        }
-
-        .fade-delay-3 {
-            animation-delay: 0.9s;
-        }
-
-        .fade-delay-4 {
-            animation-delay: 1.1s;
-        }
+        /* Remove .simple-fade-in and .card, replaced with Tailwind classes + animations */
     </style>
 </head>
 
-<body class="min-h-screen bg-gradient-to-br from-violet-50 to-white text-black font-sans antialiased">
+<body class="min-h-screen text-gray-900 bg-gradient-to-br from-indigo-50 via-fuchsia-50 to-white relative">
+
+    <!-- Animated Background Gradient Overlay for extra light flare -->
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 z-0">
+        <div
+            class="absolute -top-32 left-1/2 -translate-x-1/2 w-full h-96 opacity-60 blur-2xl bg-gradient-to-tr from-indigo-200 via-fuchsia-100 to-white ">
+        </div>
+        <div
+            class="absolute bottom-0 right-0 w-1/3 h-48 bg-gradient-to-tr from-indigo-100 via-fuchsia-50 to-white opacity-70 blur-3xl animate-[pulse_9s_ease-in-out_infinite]">
+        </div>
+    </div>
 
     <!-- Header -->
-    <header class="w-full bg-white/90 backdrop-blur border-b border-gray-200 sticky top-0 z-50 shadow-sm">
-        <div class="max-w-6xl mx-auto flex items-center justify-between px-6 py-3 fade-in fade-delay-1">
-            <div class="flex items-center gap-4">
-                <!-- Modern Logo -->
-                <span
-                    class="inline-flex items-center justify-center p-1.5 bg-gradient-to-tr from-indigo-600 to-purple-400 rounded-xl shadow">
-                    <svg width="34" height="34" fill="none" viewBox="0 0 34 34">
-                        <rect width="34" height="34" rx="9" fill="url(#g1)" />
-                        <text x="17" y="22" text-anchor="middle" font-size="14" fill="#fff"
-                            font-family="Inter, Verdana, Geneva, sans-serif">SD</text>
-                        <defs>
-                            <linearGradient id="g1" x1="0" y1="0" x2="34" y2="34" gradientUnits="userSpaceOnUse">
-                                <stop stop-color="#6366F1" />
-                                <stop offset="1" stop-color="#A78BFA" />
-                            </linearGradient>
-                        </defs>
+    <header
+        class="w-full bg-white/80 border-b border-gray-200 backdrop-blur sticky top-0 z-10 animate-fadeInDown transition duration-700">
+        <div class="max-w-3xl mx-auto flex items-center justify-between px-4 sm:px-5 py-3 sm:py-4">
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Simple Logo -->
+                <span class="inline-flex items-center justify-center p-1 bg-indigo-600 rounded-lg shadow-sm">
+                    <svg width="28" height="28" fill="none" viewBox="0 0 28 28">
+                        <rect width="28" height="28" rx="7" fill="#6366F1" />
+                        <text x="14" y="19" text-anchor="middle" font-size="12" fill="#fff"
+                            font-family="Inter, Verdana, Geneva, sans-serif">SDC</text>
                     </svg>
                 </span>
-                <span class="font-extrabold text-xl tracking-tight text-black select-none">
+                <span class="font-bold text-lg tracking-tight select-none">
                     SystemDesign<span
-                        class="bg-gradient-to-r from-indigo-600 to-fuchsia-400 bg-clip-text text-transparent">Concepts</span>
+                        class="bg-gradient-to-r from-indigo-600 to-fuchsia-500 bg-clip-text text-transparent">Concepts</span>
                 </span>
             </div>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="flex flex-col items-center justify-center min-h-[60vh] px-4 text-center bg-white">
-        <h1 class="text-4xl font-bold text-black mb-4"> System Design Concepts & FANG Interview Preparation</h1>
-        <p class="text-lg text-black mb-6">
-            Learn Concepts in easy, no much talking, just the concepts and how to apply them in the interview.
+    <!-- Hero Section with Embedded Video Section -->
+    <section
+        class="flex flex-col items-center justify-center min-h-[60vh] px-2 text-center mt-9 sm:mt-12 animate-fadeIn delay-100">
+        <h1
+            class="text-2xl sm:text-4xl font-bold mb-3 tracking-tight bg-gradient-to-br from-indigo-700 to-fuchsia-700 bg-clip-text text-transparent animate-fadeInDown">
+            System Design Concepts &amp; FANG Interview Preparation
+        </h1>
+        <p class="text-base subtle-p mb-5 max-w-xl animate-fadeInUp delay-200">
+            Learn concepts simply. No lengthy lectures, just crisp explanations and how to apply them in interviews.
         </p>
         <a href="#pricing"
-            class="px-8 py-3 rounded-full bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition">
+            class="inline-block px-7 py-3 rounded-md bg-gradient-to-r from-indigo-600 to-fuchsia-500 text-white font-semibold shadow transition hover:scale-[1.03] hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-indigo-300 ">
             Start Now
         </a>
-        <div class="mt-6 text-black text-sm">Learn. Practice. Win the interview.</div>
+        <div class="mt-3 text-sm text-gray-500 animate-fadeInUp delay-300">Learn. Practice. Win the interview.</div>
 
-    </section>
-
-    <!-- Video Hero & Thumbnails Section -->
-    <section id="videos" class="py-16 bg-white/70 fade-in-up fade-delay-1">
-        <div class="max-w-6xl mx-auto px-6">
-            <h2 class="text-2xl md:text-4xl font-extrabold text-center mb-12 text-black fade-in">
-                <span class="bg-gradient-to-r from-indigo-600 to-fuchsia-400 bg-clip-text text-transparent">See It In
-                    Action</span>
-            </h2>
-            <div class="flex justify-center mb-10">
-                <div class="w-full max-w-3xl fade-in fade-delay-1">
-                    <div
-                        class="aspect-video bg-black rounded-2xl overflow-hidden shadow-2xl mb-5 border-2 border-gray-200">
-                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/2-Ol7ZB0MmU"
-                            title="Course Intro" frameborder="0" allowfullscreen></iframe>
-                    </div>
-                    <span class="block text-base text-black font-bold text-center tracking-wide">Course
-                        Introduction</span>
-                </div>
+        <!-- Video Hero (wider) -->
+        <div class="w-full max-w-5xl mx-auto mt-7 mb-4">
+            <div
+                class="aspect-video rounded-lg overflow-hidden border border-indigo-100 bg-black shadow-lg animate-fadeInUp">
+                <video class="w-full h-full min-h-[270px]" src="./demo/introduction.mp4" title="Course Introduction"
+                    controls preload="metadata">
+                    <source src="./demo/introduction.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-7">
-                <div
-                    class="rounded-2xl bg-gradient-to-br from-white via-indigo-50 to-white hover:from-indigo-100/90 hover:to-fuchsia-100/90 shadow-lg p-4 flex flex-col transition fade-in fade-delay-2">
-                    <div class="aspect-video bg-black rounded-xl overflow-hidden mb-3">
-                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/mAei3R5gU1Q" title="Sample 1"
-                            frameborder="0" allowfullscreen></iframe>
-                    </div>
-                    <span class="text-sm text-black font-semibold text-center">Scalability &amp; Sharding</span>
-                </div>
-                <div
-                    class="rounded-2xl bg-gradient-to-br from-white via-indigo-50 to-white hover:from-indigo-100/90 hover:to-fuchsia-100/90 shadow-lg p-4 flex flex-col transition fade-in fade-delay-3">
-                    <div class="aspect-video bg-black rounded-xl overflow-hidden mb-3">
-                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/v5R3jG1CMfs" title="Sample 2"
-                            frameborder="0" allowfullscreen></iframe>
-                    </div>
-                    <span class="text-sm text-black font-semibold text-center">Caching Strategies</span>
-                </div>
-                <div
-                    class="rounded-2xl bg-gradient-to-br from-white via-indigo-50 to-white hover:from-indigo-100/90 hover:to-fuchsia-100/90 shadow-lg p-4 flex flex-col transition fade-in fade-delay-4">
-                    <div class="aspect-video bg-black rounded-xl overflow-hidden mb-3">
-                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/T2XeIhktH4g" title="Sample 3"
-                            frameborder="0" allowfullscreen></iframe>
-                    </div>
-                    <span class="text-sm text-black font-semibold text-center">Consistency Models</span>
-                </div>
-            </div>
+            <span class="block text-base font-semibold text-center text-gray-700 animate-fadeIn mt-2">Course
+                Introduction</span>
+        </div>
 
+        <!-- Video Thumbnails Row (wider) -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full max-w-5xl mx-auto mb-1">
+            <div
+                class="bg-white rounded-xl shadow-sm border border-indigo-50 p-3 flex flex-col duration-200 hover:shadow-lg animate-fadeInUp delay-200">
+                <div class="aspect-video bg-black rounded-md overflow-hidden mb-2 min-h-[120px]">
+                    <video class="w-full h-full" src="./demo/introduction.mp4" title="Scalability &amp; Sharding"
+                        controls preload="metadata">
+                        <source src="./demo/introduction.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+
+                </div>
+                <span class="text-xs font-medium text-center">Scalability &amp; Sharding</span>
+            </div>
+            <div
+                class="bg-white rounded-xl shadow-sm border border-indigo-50 p-3 flex flex-col duration-200 hover:shadow-lg animate-fadeInUp delay-300">
+                <div class="aspect-video bg-black rounded-md overflow-hidden mb-2 min-h-[120px]">
+                    <video class="w-full h-full" src="./demo/introduction.mp4" title="Caching Strategies" controls
+                        preload="metadata">
+                        <source src="./demo/introduction.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <span class="text-xs font-medium text-center">Caching Strategies</span>
+            </div>
+            <div
+                class="bg-white rounded-xl shadow-sm border border-indigo-50 p-3 flex flex-col duration-200 hover:shadow-lg animate-fadeInUp delay-400">
+                <div class="aspect-video bg-black rounded-md overflow-hidden mb-2 min-h-[120px]">
+                    <video class="w-full h-full" src="./demo/introduction.mp4" title="Consistency Models" controls
+                        preload="metadata">
+                        <source src="./demo/introduction.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <span class="text-xs font-medium text-center">Consistency Models</span>
+            </div>
         </div>
     </section>
 
     <!-- Concepts Section -->
-    <section id="concepts" class="py-20 bg-white/90 fade-in-up fade-delay-2">
-        <div class="max-w-5xl mx-auto px-6">
+    <section id="concepts" class="py-14 sm:py-16 animate-fadeInUp delay-200">
+        <div class="max-w-4xl mx-auto px-4">
             <h2
-                class="text-3xl md:text-4xl font-extrabold text-center mb-14 text-black tracking-tight bg-gradient-to-r from-indigo-600 to-fuchsia-400 bg-clip-text text-transparent fade-in">
+                class="text-xl sm:text-2xl font-bold text-center mb-8 sm:mb-11 tracking-tight bg-gradient-to-r from-indigo-600 to-fuchsia-400 bg-clip-text text-transparent">
                 Key System Design Concepts
             </h2>
-            <div class="grid sm:grid-cols-2 gap-8">
+            <div class="grid sm:grid-cols-2 gap-5 sm:gap-7">
                 <div
-                    class="rounded-2xl border border-indigo-100 bg-white/80 shadow-sm p-6 flex flex-col gap-2 hover:shadow-lg transition duration-150 fade-in fade-delay-1">
-                    <span class="font-semibold text-lg text-black flex items-center gap-2">
-                        <svg class="w-6 h-6 text-indigo-500" fill="none" stroke="currentColor" stroke-width="2"
-                            viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 17h16M4 12h8m-8-5h16" />
-                        </svg>
-                        1. Scalability
-                        <span class="ml-2 rounded px-2 py-1 bg-indigo-50 text-xs font-bold text-indigo-600"
-                            style="color:black">Vertical vs
+                    class="bg-white rounded-xl shadow-sm border border-gray-100 p-5 flex flex-col gap-1 hover:shadow-lg duration-150 animate-fadeInRight">
+                    <span class="font-semibold flex items-center gap-2 text-gray-800">
+                        <span class="text-indigo-600">1.</span> Scalability
+                        <span class="ml-2 px-2 py-0.5 bg-indigo-50 text-xs rounded text-indigo-600">Vertical vs
                             Horizontal</span>
                     </span>
-                    <span class="text-black pl-2 text-sm mt-1">Q: <span class="font-bold text-black">How will this
+                    <span class="text-sm subtle-p mt-0.5 pl-2">Q: <span class="font-bold text-gray-900">How will this
                             scale?</span></span>
                 </div>
                 <div
-                    class="rounded-2xl border border-indigo-100 bg-white/80 shadow-sm p-6 flex flex-col gap-2 hover:shadow-lg transition duration-150 fade-in fade-delay-2">
-                    <span class="font-semibold text-lg text-black flex items-center gap-2">
-                        <svg class="w-6 h-6 text-fuchsia-500" fill="none" stroke="currentColor" stroke-width="2"
-                            viewBox="0 0 24 24">
-                            <path d="M17 17V7a4 4 0 00-8 0v10" />
-                        </svg>
-                        2. Latency vs Throughput
+                    class="bg-white rounded-xl shadow-sm border border-gray-100 p-5 flex flex-col gap-1 hover:shadow-lg duration-150 animate-fadeInRight delay-100">
+                    <span class="font-semibold flex items-center gap-2 text-gray-800">
+                        <span class="text-fuchsia-600">2.</span> Latency vs Throughput
                     </span>
-                    <span class="text-black pl-2 text-sm">Trade-offs for optimizing systems</span>
+                    <span class="text-sm subtle-p pl-2">Trade-offs for optimizing systems</span>
                 </div>
                 <div
-                    class="rounded-2xl border border-indigo-100 bg-white/80 shadow-sm p-6 flex flex-col gap-2 hover:shadow-lg transition duration-150 fade-in fade-delay-3">
-                    <span class="font-semibold text-lg text-black flex items-center gap-2">
-                        <svg class="w-6 h-6 text-pink-500" fill="none" stroke="currentColor" stroke-width="2"
-                            viewBox="0 0 24 24">
-                            <circle cx="12" cy="12" r="8" />
-                            <path d="M8 12l2 2 4-4" />
-                        </svg>
-                        3. CAP Theorem
+                    class="bg-white rounded-xl shadow-sm border border-gray-100 p-5 flex flex-col gap-1 hover:shadow-lg duration-150 animate-fadeInRight delay-200">
+                    <span class="font-semibold flex items-center gap-2 text-gray-800">
+                        <span class="text-pink-600">3.</span> CAP Theorem
                     </span>
-                    <span class="text-black pl-2 text-sm">Distributed DB trade-offs</span>
+                    <span class="text-sm subtle-p pl-2">Distributed DB trade-offs</span>
                 </div>
                 <div
-                    class="rounded-2xl border border-indigo-100 bg-white/80 shadow-sm p-6 flex flex-col gap-2 hover:shadow-lg transition duration-150 fade-in fade-delay-4">
-                    <span class="font-semibold text-lg text-black flex items-center gap-2">
-                        <svg class="w-6 h-6 text-amber-500" fill="none" stroke="currentColor" stroke-width="2"
-                            viewBox="0 0 24 24">
-                            <path d="M17 8h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2" />
-                            <rect width="6" height="6" x="9" y="2" rx="2" />
-                        </svg>
-                        4. Availability vs Consistency
+                    class="bg-white rounded-xl shadow-sm border border-gray-100 p-5 flex flex-col gap-1 hover:shadow-lg duration-150 animate-fadeInRight delay-300">
+                    <span class="font-semibold flex items-center gap-2 text-gray-800">
+                        <span class="text-amber-600">4.</span> Availability vs Consistency
                     </span>
-                    <span class="text-black pl-2 text-sm">Social vs financial systems</span>
+                    <span class="text-sm subtle-p pl-2">Social vs financial systems</span>
                 </div>
             </div>
 
-            <div class="my-14 border-t border-gray-200"></div>
+            <div class="my-8 sm:my-10 border-t border-gray-200"></div>
 
-            <div class="grid md:grid-cols-2 gap-8">
-                <div class="space-y-5 fade-in fade-delay-1">
-                    <span class="text-black font-semibold text-base flex items-center gap-2 tracking-wide">
-                        <span class="text-2xl">⚙️</span>
-                        Traffic Handling &amp; Performance
+            <div class="grid md:grid-cols-2 gap-7">
+                <div class="animate-fadeInLeft">
+                    <span class="font-semibold flex items-center gap-1 mb-2 text-base text-gray-700">
+                        ⚙️ Traffic Handling &amp; Performance
                     </span>
-                    <ul class="list-disc pl-7 space-y-2 text-black text-sm leading-relaxed">
+                    <ul class="list-disc pl-6 text-sm text-gray-700 space-y-1">
                         <li><b>Load Balancing</b>: L4 vs L7, health checks</li>
                         <li><b>Caching</b>: Cache-aside, write-through, TTL</li>
                         <li><b>CDN</b>: Content delivery for video/images</li>
@@ -229,12 +198,11 @@
                         <li><b>Autoscaling</b>: Dynamic resource allocation for cloud</li>
                     </ul>
                 </div>
-                <div class="space-y-5 fade-in fade-delay-2">
-                    <span class="text-black font-semibold text-base flex items-center gap-2 tracking-wide">
-                        <span class="text-2xl">🗄️</span>
-                        Data Layer
+                <div class="animate-fadeInLeft delay-100">
+                    <span class="font-semibold flex items-center gap-1 mb-2 text-base text-gray-700">
+                        🗄️ Data Layer
                     </span>
-                    <ul class="list-disc pl-7 space-y-2 text-black text-sm leading-relaxed">
+                    <ul class="list-disc pl-6 text-sm text-gray-700 space-y-1">
                         <li><b>SQL vs NoSQL</b>: Which DB and why?</li>
                         <li><b>Database Indexing</b>: Reasons for slow queries</li>
                         <li><b>Replication</b>: Scaling reads, high availability</li>
@@ -243,12 +211,11 @@
                         <li><b>Backup Strategies</b>: Disaster recovery & backup types</li>
                     </ul>
                 </div>
-                <div class="space-y-5 fade-in fade-delay-3">
-                    <span class="text-black font-semibold text-base flex items-center gap-2 tracking-wide">
-                        <span class="text-2xl">🔄</span>
-                        Async &amp; Distributed Systems
+                <div class="animate-fadeInLeft delay-200">
+                    <span class="font-semibold flex items-center gap-1 mb-2 text-base text-gray-700">
+                        🔄 Async &amp; Distributed Systems
                     </span>
-                    <ul class="list-disc pl-7 space-y-2 text-black text-sm leading-relaxed">
+                    <ul class="list-disc pl-6 text-sm text-gray-700 space-y-1">
                         <li><b>Message Queues</b>: Decoupling services</li>
                         <li><b>Event-Driven</b>: Pub/Sub architectures</li>
                         <li><b>Idempotency</b>: Safe retries</li>
@@ -257,12 +224,11 @@
                         <li><b>Service Discovery</b>: Dynamic microservices communication</li>
                     </ul>
                 </div>
-                <div class="space-y-5 fade-in fade-delay-4">
-                    <span class="text-black font-semibold text-base flex items-center gap-2 tracking-wide">
-                        <span class="text-2xl">🏗️</span>
-                        System Architecture
+                <div class="animate-fadeInLeft delay-300">
+                    <span class="font-semibold flex items-center gap-1 mb-2 text-base text-gray-700">
+                        🏗️ System Architecture
                     </span>
-                    <ul class="list-disc pl-7 space-y-2 text-black text-sm leading-relaxed">
+                    <ul class="list-disc pl-6 text-sm text-gray-700 space-y-1">
                         <li><b>Microservices vs Monolith</b>: Common interview Q</li>
                         <li><b>API Design</b>: REST, versioning, pagination</li>
                         <li><b>Fault Tolerance</b>: Retries, circuit breakers</li>
@@ -271,265 +237,328 @@
                     </ul>
                 </div>
             </div>
-            <div class="mt-14 text-center fade-in fade-delay-4">
-                <span
-                    class="inline-block px-5 py-2 bg-gradient-to-r from-indigo-100 to-fuchsia-100 rounded-full text-black font-semibold tracking-wide shadow">—
-                    All concepts come with in-depth examples and real engineering trade-offs —</span>
+            <div class="mt-8 sm:mt-10 text-center animate-fadeInUp delay-400">
+                <span class="inline-block px-4 py-2 bg-gray-50 rounded text-gray-700 font-medium shadow-sm">
+                    — All concepts come with in-depth examples and real engineering trade-offs —
+                </span>
             </div>
         </div>
     </section>
 
     <!-- Review Section -->
-    <section class="py-20 bg-gradient-to-t from-white via-indigo-50/80 to-white fade-in-up fade-delay-3">
-        <div class="max-w-6xl mx-auto px-6 text-center">
+    <section class="py-10 sm:py-14 animate-fadeInUp delay-300">
+        <div class="max-w-5xl mx-auto px-4 text-center">
             <h2
-                class="text-3xl md:text-4xl font-extrabold mb-16 text-black bg-gradient-to-r from-indigo-600 to-fuchsia-400 bg-clip-text text-transparent fade-in">
+                class="text-xl sm:text-2xl font-bold mb-7 sm:mb-10 bg-gradient-to-r from-indigo-600 to-fuchsia-400 bg-clip-text text-transparent animate-fadeInDown">
                 Hear From Students
             </h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
                 <!-- Amit Review -->
                 <div
-                    class="rounded-3xl bg-white/90 border-2 border-indigo-100 shadow-lg p-9 flex flex-col gap-6 items-center hover:shadow-2xl transition fade-in fade-delay-1">
+                    class="bg-white rounded-xl shadow-sm border border-indigo-100 p-6 flex flex-col items-center gap-3 hover:shadow-lg transition animate-fadeInUp">
                     <img src="https://randomuser.me/api/portraits/men/1.jpg" alt="Amit S."
-                        class="w-20 h-20 rounded-full border-4 border-indigo-200 shadow-lg mb-2 object-cover"
-                        loading="lazy">
-                    <p class="italic text-xl text-black font-medium">“After this course, I nailed my FAANG
-                        interviews. Clear, actionable content that actually sticks.”</p>
-                    <div class="flex flex-col items-center gap-2">
-                        <span class="flex items-center gap-3 font-semibold text-black text-lg">
-                            <svg class="h-5 w-5 text-indigo-400" fill="currentColor" viewBox="0 0 20 20">
-                                <path
-                                    d="M10 14.5l-5.878 3.09 1.123-6.545L.49 6.91l6.562-.953L10 0l2.949 5.957 6.561.953-4.753 4.135 1.123 6.545z" />
-                            </svg>
-                            Amit S.
-                        </span>
-                        <span class="font-normal text-xs text-black">ex-Amazon | Bengaluru, IN</span>
+                        class="w-16 h-16 rounded-full border border-indigo-100 object-cover mb-1 animate-fadeIn">
+                    <p class="italic text-base text-gray-800">“After this course, I nailed my FAANG interviews. Clear,
+                        actionable content that actually sticks.”</p>
+                    <div class="flex flex-col items-center gap-1">
+                        <span class="text-sm font-semibold text-gray-900">Amit S.</span>
+                        <span class="text-xs subtle-p">ex-Amazon | Bengaluru, IN</span>
                     </div>
                 </div>
                 <!-- Sarah Review -->
                 <div
-                    class="rounded-3xl bg-white/90 border-2 border-fuchsia-100 shadow-lg p-9 flex flex-col gap-6 items-center hover:shadow-2xl transition fade-in fade-delay-2">
+                    class="bg-white rounded-xl shadow-sm border border-fuchsia-100 p-6 flex flex-col items-center gap-3 hover:shadow-lg transition animate-fadeInUp delay-100">
                     <img src="https://randomuser.me/api/portraits/women/54.jpg" alt="Sarah T."
-                        class="w-20 h-20 rounded-full border-4 border-fuchsia-200 shadow-lg mb-2 object-cover"
-                        loading="lazy">
-                    <p class="italic text-xl text-black font-medium">“No fluff, just real interview concepts. I felt
-                        prepared for any scenario.”</p>
-                    <div class="flex flex-col items-center gap-2">
-                        <span class="flex items-center gap-3 font-semibold text-black text-lg">
-                            <svg class="h-5 w-5 text-fuchsia-400" fill="currentColor" viewBox="0 0 20 20">
-                                <path
-                                    d="M10 14.5l-5.878 3.09 1.123-6.545L.49 6.91l6.562-.953L10 0l2.949 5.957 6.561.953-4.753 4.135 1.123 6.545z" />
-                            </svg>
-                            Sarah T.
-                        </span>
-                        <span class="font-normal text-xs text-black">Startup Engineer | Toronto, CA</span>
+                        class="w-16 h-16 rounded-full border border-fuchsia-100 object-cover mb-1 animate-fadeIn">
+                    <p class="italic text-base text-gray-800">“No fluff, just real interview concepts. I felt prepared
+                        for any scenario.”</p>
+                    <div class="flex flex-col items-center gap-1">
+                        <span class="text-sm font-semibold text-gray-900">Sarah T.</span>
+                        <span class="text-xs subtle-p">Startup Engineer | Toronto, CA</span>
                     </div>
                 </div>
                 <!-- James Review -->
                 <div
-                    class="rounded-3xl bg-white/90 border-2 border-emerald-100 shadow-lg p-9 flex flex-col gap-6 items-center hover:shadow-2xl transition fade-in fade-delay-3">
+                    class="bg-white rounded-xl shadow-sm border border-emerald-100 p-6 flex flex-col items-center gap-3 hover:shadow-lg transition animate-fadeInUp delay-200">
                     <img src="https://randomuser.me/api/portraits/men/43.jpg" alt="James C."
-                        class="w-20 h-20 rounded-full border-4 border-emerald-200 shadow-lg mb-2 object-cover"
-                        loading="lazy">
-                    <p class="italic text-xl text-black font-medium">“The only resource I needed for system design
-                        prep. Everything is broken down perfectly.”</p>
-                    <div class="flex flex-col items-center gap-2">
-                        <span class="flex items-center gap-3 font-semibold text-black text-lg">
-                            <svg class="h-5 w-5 text-emerald-400" fill="currentColor" viewBox="0 0 20 20">
-                                <path
-                                    d="M10 14.5l-5.878 3.09 1.123-6.545L.49 6.91l6.562-.953L10 0l2.949 5.957 6.561.953-4.753 4.135 1.123 6.545z" />
-                            </svg>
-                            James C.
-                        </span>
-                        <span class="font-normal text-xs text-black">Google SDE | Bay Area, USA</span>
+                        class="w-16 h-16 rounded-full border border-emerald-100 object-cover mb-1 animate-fadeIn">
+                    <p class="italic text-base text-gray-800">“The only resource I needed for system design prep.
+                        Everything is broken down perfectly.”</p>
+                    <div class="flex flex-col items-center gap-1">
+                        <span class="text-sm font-semibold text-gray-900">James C.</span>
+                        <span class="text-xs subtle-p">Google SDE | Bay Area, USA</span>
                     </div>
                 </div>
-                <!-- Bonus: Priya Review -->
+                <!-- Priya Review -->
                 <div
-                    class="rounded-3xl bg-white/90 border-2 border-violet-100 shadow-lg p-9 flex flex-col gap-6 items-center hover:shadow-2xl transition fade-in fade-delay-4 md:col-span-2 lg:col-span-1">
+                    class="bg-white rounded-xl shadow-sm border border-violet-100 p-6 flex flex-col items-center gap-3 hover:shadow-lg transition animate-fadeInUp delay-300">
                     <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Priya G."
-                        class="w-20 h-20 rounded-full border-4 border-violet-200 shadow-lg mb-2 object-cover"
-                        loading="lazy">
-                    <p class="italic text-xl text-black font-medium">“I loved the real-world case studies and the
-                        community. My architectural thinking improved so much.”</p>
-                    <div class="flex flex-col items-center gap-2">
-                        <span class="flex items-center gap-3 font-semibold text-black text-lg">
-                            <svg class="h-5 w-5 text-violet-400" fill="currentColor" viewBox="0 0 20 20">
-                                <path
-                                    d="M10 14.5l-5.878 3.09 1.123-6.545L.49 6.91l6.562-.953L10 0l2.949 5.957 6.561.953-4.753 4.135 1.123 6.545z" />
-                            </svg>
-                            Priya G.
-                        </span>
-                        <span class="font-normal text-xs text-black">Senior SDE | Delhi, IN</span>
+                        class="w-16 h-16 rounded-full border border-violet-100 object-cover mb-1 animate-fadeIn">
+                    <p class="italic text-base text-gray-800">“I loved the real-world case studies and the community. My
+                        architectural thinking improved so much.”</p>
+                    <div class="flex flex-col items-center gap-1">
+                        <span class="text-sm font-semibold text-gray-900">Priya G.</span>
+                        <span class="text-xs subtle-p">Senior SDE | Delhi, IN</span>
                     </div>
                 </div>
-                <!-- Bonus: João Review -->
+                <!-- João Review -->
                 <div
-                    class="rounded-3xl bg-white/90 border-2 border-amber-100 shadow-lg p-9 flex flex-col gap-6 items-center hover:shadow-2xl transition fade-in fade-delay-3 md:col-span-2 lg:col-span-1">
+                    class="bg-white rounded-xl shadow-sm border border-amber-100 p-6 flex flex-col items-center gap-3 hover:shadow-lg transition animate-fadeInUp delay-400">
                     <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="João F."
-                        class="w-20 h-20 rounded-full border-4 border-amber-200 shadow-lg mb-2 object-cover"
-                        loading="lazy">
-                    <p class="italic text-xl text-black font-medium">“Great for learning quickly with visuals. The
-                        animations and diagrams make complex topics easy to grasp.”</p>
-                    <div class="flex flex-col items-center gap-2">
-                        <span class="flex items-center gap-3 font-semibold text-black text-lg">
-                            <svg class="h-5 w-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20">
-                                <path
-                                    d="M10 14.5l-5.878 3.09 1.123-6.545L.49 6.91l6.562-.953L10 0l2.949 5.957 6.561.953-4.753 4.135 1.123 6.545z" />
-                            </svg>
-                            João F.
-                        </span>
-                        <span class="font-normal text-xs text-black">System Architect | Lisbon, PT</span>
+                        class="w-16 h-16 rounded-full border border-amber-100 object-cover mb-1 animate-fadeIn">
+                    <p class="italic text-base text-gray-800">“Great for learning quickly with visuals. The animations
+                        and diagrams make complex topics easy to grasp.”</p>
+                    <div class="flex flex-col items-center gap-1">
+                        <span class="text-sm font-semibold text-gray-900">João F.</span>
+                        <span class="text-xs subtle-p">System Architect | Lisbon, PT</span>
                     </div>
                 </div>
-
-                <!-- Bonus: Aisha Review -->
+                <!-- Aisha Review -->
                 <div
-                    class="rounded-3xl bg-white/90 border-2 border-emerald-100 shadow-lg p-9 flex flex-col gap-6 items-center hover:shadow-2xl transition fade-in fade-delay-3 md:col-span-2 lg:col-span-1">
+                    class="bg-white rounded-xl shadow-sm border border-emerald-100 p-6 flex flex-col items-center gap-3 hover:shadow-lg transition animate-fadeInUp delay-500">
                     <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Aisha K."
-                        class="w-20 h-20 rounded-full border-4 border-emerald-200 shadow-lg mb-2 object-cover"
-                        loading="lazy">
-                    <p class="italic text-xl text-black font-medium">“The concise lessons helped me finally understand
+                        class="w-16 h-16 rounded-full border border-emerald-100 object-cover mb-1 animate-fadeIn">
+                    <p class="italic text-base text-gray-800">“The concise lessons helped me finally understand
                         distributed systems. Highly recommend for anyone preparing for interviews!”</p>
-                    <div class="flex flex-col items-center gap-2">
-                        <span class="flex items-center gap-3 font-semibold text-black text-lg">
-                            <svg class="h-5 w-5 text-emerald-400" fill="currentColor" viewBox="0 0 20 20">
-                                <path
-                                    d="M10 14.5l-5.878 3.09 1.123-6.545L.49 6.91l6.562-.953L10 0l2.949 5.957 6.561.953-4.753 4.135 1.123 6.545z" />
-                            </svg>
-                            Aisha K.
-                        </span>
-                        <span class="font-normal text-xs text-black">Software Engineer | London, UK</span>
+                    <div class="flex flex-col items-center gap-1">
+                        <span class="text-sm font-semibold text-gray-900">Aisha K.</span>
+                        <span class="text-xs subtle-p">Software Engineer | London, UK</span>
                     </div>
                 </div>
             </div>
-
         </div>
     </section>
 
     <!-- Pricing Section -->
-    <section id="pricing"
-        class="py-20 bg-gradient-to-r from-white via-indigo-50/80 to-fuchsia-50/70 fade-in-up fade-delay-4">
-        <div class="max-w-lg mx-auto px-6 text-center relative">
-            <div
-                class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-56 h-56 rounded-full bg-gradient-to-tr from-indigo-300/50 to-fuchsia-200/30 blur-3xl z-0">
-            </div>
-            <div class="relative z-10 bg-white/90 border border-indigo-100 rounded-3xl shadow-2xl px-10 py-14 fade-in">
-                <h2 class="text-3xl font-extrabold text-black mb-4">
-                    <span class="bg-gradient-to-r from-indigo-600 to-fuchsia-400 bg-clip-text text-transparent">One-Time
-                        Payment</span>
-                    <span class="ml-1 text-2xl" style="color:black;font-weight:bold;">$53</span>
+    <section id="pricing" class="py-14 sm:py-16 animate-fadeInUp delay-400">
+        <div class="max-w-md mx-auto px-4 text-center">
+            <div class="bg-white rounded-2xl shadow-xl border border-indigo-100 p-7 sm:p-9 relative animate-fadeInUp">
+                <h2
+                    class="text-xl sm:text-2xl font-bold mb-2 flex flex-col sm:flex-row items-center justify-center gap-1">
+                    <span class="bg-gradient-to-r from-indigo-600 to-fuchsia-400 bg-clip-text text-transparent">
+                        One-Time Payment
+                    </span>
+                    <span class="text-xl sm:ml-2 align-middle text-gray-900 font-bold">$53</span>
                 </h2>
-                <p class="mb-7 text-black text-base">Full access to all content, forever.<br>
-                    <span class="font-semibold" style="color:black">100% money back if you're not satisfied.</span>
+                <p class="mb-4 sm:mb-5 subtle-p text-base">Full access to all content, forever.<br>
+                    <span class="font-semibold text-gray-800">100% money back if you're not satisfied.</span>
                 </p>
-                <ul class="mb-7 text-base text-left max-w-md mx-auto list-disc pl-4 text-black space-y-2">
-                    <li>Lifetime access to all content & future updates</li>
+                <ul class="mb-5 sm:mb-6 text-base text-left max-w-xs mx-auto list-disc pl-4 text-gray-800 space-y-1">
+                    <li>Lifetime access to all content &amp; future updates</li>
                     <li>Source diagrams and system design example library</li>
-                    <li>Private learner community & support</li>
+                    <li>Private learner community &amp; support</li>
                     <li>All interview walk-through videos</li>
                     <li>Bonus: System design cheat sheets included</li>
                 </ul>
-                <a href="#"
-                    class="inline-flex items-center justify-center px-12 py-4 bg-gradient-to-r from-indigo-600 to-fuchsia-400 text-white rounded-full font-bold text-lg shadow-lg hover:scale-105 transition-all">
+                <a href="https://buy.stripe.com/aFa28tduA4BheKpc0o6Ri01"
+                    class="inline-block px-10 py-3 bg-gradient-to-r from-indigo-600 to-fuchsia-500 text-white rounded-md font-bold text-base shadow hover:scale-105 hover:shadow-lg transition  focus:outline-none focus:ring-2 focus:ring-indigo-300">
                     Get Full Access
                 </a>
-                <div class="text-xs text-black mt-3">No subscription. No extra fees. Instant access.</div>
+                <div class="text-xs text-gray-500 mt-3">No subscription. No extra fees. Instant access.</div>
             </div>
         </div>
     </section>
 
     <!-- FAQ Section -->
-    <section id="faq" class="py-16 bg-gradient-to-b from-white via-indigo-50/80 to-white fade-in-up fade-delay-2">
-        <div class="max-w-2xl mx-auto px-6 bg-white/90 rounded-2xl shadow-lg border border-indigo-100 fade-in">
+    <section id="faq" class="py-10 sm:py-12 animate-fadeInUp delay-500">
+        <div class="max-w-2xl mx-auto px-3 sm:px-4 bg-white rounded-lg shadow border border-indigo-50">
             <h2
-                class="text-2xl md:text-3xl font-extrabold text-black mb-8 text-center pt-10 bg-gradient-to-r from-indigo-600 to-fuchsia-400 bg-clip-text text-transparent">
+                class="text-lg sm:text-xl font-bold mb-5 sm:mb-7 text-center pt-6 sm:pt-7 bg-gradient-to-r from-indigo-600 to-fuchsia-400 bg-clip-text text-transparent">
                 FAQ</h2>
-            <div class="divide-y divide-gray-200">
-                <details class="py-5 group" open>
-                    <summary class="cursor-pointer font-semibold text-black mb-1 flex items-center gap-2 select-none">
-                        <svg class="h-5 w-5 group-open:rotate-180 transition-transform text-indigo-400" fill="none"
-                            stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
-                            <path d="M6 9l6 6 6-6" />
-                        </svg>
+            <div class="divide-y divide-gray-100">
+                <details class="py-5" open>
+                    <summary
+                        class="cursor-pointer font-semibold text-gray-800 mb-1 flex items-center gap-2 select-none hover:text-indigo-600 transition">
+                        <span class="text-indigo-400">?</span>
                         Is there a money-back guarantee?
                     </summary>
-                    <p class="text-black text-sm mt-2 ml-7">Absolutely! Email us within 30 days for a full refund.
-                    </p>
+                    <p class="text-gray-700 text-sm mt-2 ml-5 sm:ml-6">Absolutely! Email us within 30 days for a full
+                        refund.</p>
                 </details>
-                <details class="py-5 group">
-                    <summary class="cursor-pointer font-semibold text-black mb-1 flex items-center gap-2 select-none">
-                        <svg class="h-5 w-5 group-open:rotate-180 transition-transform text-indigo-400" fill="none"
-                            stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
-                            <path d="M6 9l6 6 6-6" />
-                        </svg>
+                <details class="py-5">
+                    <summary
+                        class="cursor-pointer font-semibold text-gray-800 mb-1 flex items-center gap-2 select-none hover:text-indigo-600 transition">
+                        <span class="text-indigo-400">?</span>
                         How long do I have access?
                     </summary>
-                    <p class="text-black text-sm mt-2 ml-7">Lifetime. No extra/hidden fees, ever.</p>
+                    <p class="text-gray-700 text-sm mt-2 ml-5 sm:ml-6">Lifetime. No extra/hidden fees, ever.</p>
                 </details>
-                <details class="py-5 group">
-                    <summary class="cursor-pointer font-semibold text-black mb-1 flex items-center gap-2 select-none">
-                        <svg class="h-5 w-5 group-open:rotate-180 transition-transform text-indigo-400" fill="none"
-                            stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
-                            <path d="M6 9l6 6 6-6" />
-                        </svg>
-                        Are there interactive diagrams or tools?
+                <details class="py-5">
+                    <summary
+                        class="cursor-pointer font-semibold text-gray-800 mb-1 flex items-center gap-2 select-none hover:text-indigo-600 transition">
+                        <span class="text-indigo-400">?</span>
+                        What is the format of the course?
                     </summary>
-                    <p class="text-black text-sm mt-2 ml-7">Yes! Many concepts include interactive diagrams or
-                        animations to help you reason and visualize architecture step-by-step.</p>
+                    <p class="text-gray-700 text-sm mt-2 ml-5 sm:ml-6">
+                        Course are in video format with real-world examples and case studies.</p>
                 </details>
-                <details class="py-5 group">
-                    <summary class="cursor-pointer font-semibold text-black mb-1 flex items-center gap-2 select-none">
-                        <svg class="h-5 w-5 group-open:rotate-180 transition-transform text-indigo-400" fill="none"
-                            stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
-                            <path d="M6 9l6 6 6-6" />
-                        </svg>
+                <details class="py-5">
+                    <summary
+                        class="cursor-pointer font-semibold text-gray-800 mb-1 flex items-center gap-2 select-none hover:text-indigo-600 transition">
+                        <span class="text-indigo-400">?</span>
                         What if I need support?
                     </summary>
-                    <p class="text-black text-sm mt-2 ml-7">Reach out anytime—actual support included. You’ll get
-                        access to the learner Discord.</p>
-                </details>
-                <details class="py-5 group">
-                    <summary class="cursor-pointer font-semibold text-black mb-1 flex items-center gap-2 select-none">
-                        <svg class="h-5 w-5 group-open:rotate-180 transition-transform text-indigo-400" fill="none"
-                            stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
-                            <path d="M6 9l6 6 6-6" />
-                        </svg>
-                        How is this different?
-                    </summary>
-                    <p class="text-black text-sm mt-2 ml-7">No-fluff, practical concepts, real interview questions,
-                        and concise explanations. Every topic includes hands-on notes, diagrams, and Q/A for practice.
+                    <p class="text-gray-700 text-sm mt-2 ml-5 sm:ml-6">
+                        support@systemdesignconcepts.com
                     </p>
                 </details>
-                <details class="py-5 group">
-                    <summary class="cursor-pointer font-semibold text-black mb-1 flex items-center gap-2 select-none">
-                        <svg class="h-5 w-5 group-open:rotate-180 transition-transform text-indigo-400" fill="none"
-                            stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
-                            <path d="M6 9l6 6 6-6" />
-                        </svg>
-                        Can I get a receipt or buy for my team?
+                <details class="py-5">
+                    <summary
+                        class="cursor-pointer font-semibold text-gray-800 mb-1 flex items-center gap-2 select-none hover:text-indigo-600 transition">
+                        <span class="text-indigo-400">?</span>
+                        How is this different?
                     </summary>
-                    <p class="text-black text-sm mt-2 ml-7">Yes, we provide instant receipts and can arrange group or
-                        team licenses. Email for team discounts.</p>
+                    <p class="text-gray-700 text-sm mt-2 ml-5 sm:ml-6">
+                        This course is different because it is a comprehensive guide to system design with real-world
+                        examples and case studies.
+                        Straight to the point and no fluff.
+                    </p>
+                </details>
+                <details class="py-5">
+                    <summary
+                        class="cursor-pointer font-semibold text-gray-800 mb-1 flex items-center gap-2 select-none hover:text-indigo-600 transition">
+                        <span class="text-indigo-400">?</span>
+                        Can I buy for my team?
+                    </summary>
+                    <p class="text-gray-700 text-sm mt-2 ml-5 sm:ml-6">
+                        Yes, we can arrange group or team licenses. Email for team discounts.
+                        support@systemdesignconcepts.com
+                    </p>
                 </details>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="bg-gradient-to-tr from-white/80 to-indigo-50 border-t border-indigo-100 py-8 fade-in">
-        <div
-            class="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center text-xs text-black gap-3">
-            <div class="mb-2 sm:mb-0">&copy; 2026 <span class="font-bold"
-                    style="color:black">SystemDesignConcepts.com</span></div>
+    <footer class="bg-white/90 border-t border-gray-100 py-6 sm:py-7 text-gray-500 text-xs animate-fadeInUp delay-700">
+        <div class="max-w-3xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-3">
+            <div class="mb-2 sm:mb-0">&copy; 2026 <span class="font-bold text-gray-800">SystemDesignConcepts.com</span>
+            </div>
             <div class="space-x-4">
-                <a href="legal/privacy.html" class="hover:text-black underline underline-offset-4">Privacy</a>
-                <a href="legal/terms.html" class="hover:text-black underline underline-offset-4">Terms</a>
-                <a href="legal/cookies.html" class="hover:text-black underline underline-offset-4">Cookies</a>
-                <a href="legal/refund.html" class="hover:text-black underline underline-offset-4">Refund</a>
+                <a href="legal/privacy.html" class="hover:text-gray-800 underline underline-offset-2">Privacy</a>
+                <a href="legal/terms.html" class="hover:text-gray-800 underline underline-offset-2">Terms</a>
+                <a href="legal/cookies.html" class="hover:text-gray-800 underline underline-offset-2">Cookies</a>
+                <a href="legal/refund.html" class="hover:text-gray-800 underline underline-offset-2">Refund</a>
             </div>
         </div>
     </footer>
+
+    <!-- Animations using Tailwind CSS (can be set in tailwind.config.js or inline via arbitrary values) -->
+    <style>
+        @media (max-width: 640px) {
+            html {
+                font-size: 16px;
+            }
+        }
+
+        /* Tailwind-compatible fade/slide animations */
+        .animate-fadeIn {
+            animation: fadeIn .8s cubic-bezier(.41, .19, .37, 1.19) both;
+        }
+
+        .animate-fadeInUp {
+            animation: fadeInUp .9s cubic-bezier(.41, .19, .37, 1.19) both;
+        }
+
+        .animate-fadeInRight {
+            animation: fadeInRight .9s cubic-bezier(.41, .19, .37, 1.19) both;
+        }
+
+        .animate-fadeInLeft {
+            animation: fadeInLeft .9s cubic-bezier(.41, .19, .37, 1.19) both;
+        }
+
+        .animate-fadeInDown {
+            animation: fadeInDown .9s cubic-bezier(.41, .19, .37, 1.19) both;
+        }
+
+        @keyframes fadeIn {
+            0% {
+                opacity: 0
+            }
+
+            100% {
+                opacity: 1
+            }
+        }
+
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(32px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            0% {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            0% {
+                opacity: 0;
+                transform: translateX(-40px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            0% {
+                opacity: 0;
+                transform: translateY(-32px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Animation delay helpers */
+        .delay-100 {
+            animation-delay: .1s
+        }
+
+        .delay-150 {
+            animation-delay: .15s
+        }
+
+        .delay-200 {
+            animation-delay: .2s
+        }
+
+        .delay-300 {
+            animation-delay: .3s
+        }
+
+        .delay-400 {
+            animation-delay: .4s
+        }
+
+        .delay-500 {
+            animation-delay: .5s
+        }
+
+        .delay-700 {
+            animation-delay: .7s
+        }
+    </style>
 </body>
 
 </html>
