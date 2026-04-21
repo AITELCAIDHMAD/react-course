@@ -7,7 +7,7 @@
     <title>System Design Concepts</title>
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <meta charset="UTF-8">
-    <link rel="icon" href="favicon.ico" />
+    <link rel="icon" href="./demo/logo.png" />
     <script src="https://cdn.tailwindcss.com"></script>
     <meta name="theme-color" content="#4f46e5" />
     <!-- SEO Meta Tags -->
@@ -40,7 +40,7 @@
     </style>
 </head>
 
-<body class="min-h-screen text-gray-900 bg-gradient-to-br from-indigo-50 via-fuchsia-50 to-white relative">
+<body class="min-h-screen text-gray-800 bg-[#F8FAFC] relative">
 
     <!-- Animated Background Gradient Overlay for extra light flare -->
     <div aria-hidden="true" class="pointer-events-none fixed inset-0 z-0">
@@ -57,17 +57,16 @@
         class="w-full bg-white/80 border-b border-gray-200 backdrop-blur sticky top-0 z-10 animate-fadeInDown transition duration-700">
         <div class="max-w-3xl mx-auto flex items-center justify-between px-4 sm:px-5 py-3 sm:py-4">
             <div class="flex items-center gap-2 sm:gap-3">
-                <!-- Simple Logo -->
-                <span class="inline-flex items-center justify-center p-1 bg-indigo-600 rounded-lg shadow-sm">
-                    <svg width="28" height="28" fill="none" viewBox="0 0 28 28">
-                        <rect width="28" height="28" rx="7" fill="#6366F1" />
-                        <text x="14" y="19" text-anchor="middle" font-size="12" fill="#fff"
-                            font-family="Inter, Verdana, Geneva, sans-serif">SDC</text>
-                    </svg>
-                </span>
-                <span class="font-bold text-lg tracking-tight select-none">
-                    SystemDesign<span
-                        class="bg-gradient-to-r from-indigo-600 to-fuchsia-500 bg-clip-text text-transparent">Concepts</span>
+                <div class="flex items-center justify-center bg-white">
+                    <h1 class="text-4xl font-extrabold tracking-tight">
+                        <span class="text-slate-900">S</span>
+                        <span class="text-blue-500">D</span>
+                        <span class="text-teal-500">C</span>
+                    </h1>
+                </div>
+
+                <span class="font-semibold text-lg tracking-tight select-none">
+                    SystemDesign<span style="color:#0F172A;">Concepts</span>
                 </span>
             </div>
         </div>
@@ -76,18 +75,20 @@
     <!-- Hero Section with Embedded Video Section -->
     <section
         class="flex flex-col items-center justify-center min-h-[60vh] px-2 text-center mt-9 sm:mt-12 animate-fadeIn delay-100">
-        <h1
-            class="text-2xl sm:text-4xl font-bold mb-3 tracking-tight bg-gradient-to-br from-indigo-700 to-fuchsia-700 bg-clip-text text-transparent animate-fadeInDown">
+        <h1 class="text-2xl sm:text-4xl font-bold mb-3 tracking-tight animate-fadeInDown" style="color: #0F172A;">
             System Design Concepts &amp; FANG Interview Preparation
         </h1>
+
         <p class="text-base subtle-p mb-5 max-w-xl animate-fadeInUp delay-200">
             Simple Way. No lengthy lectures, just crisp explanations and how to apply them in interviews.
         </p>
-        <a href="#pricing"
-            class="inline-block px-7 py-3 rounded-md bg-gradient-to-r from-indigo-600 to-fuchsia-500 text-white font-semibold shadow transition hover:scale-[1.03] hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-indigo-300 ">
+        <a href="#pricing" class="inline-block px-7 py-3 rounded-md"
+            style="background-color:#4F46E5;color:#fff; font-weight:600; box-shadow:0px 1.5px 8px 0 rgba(79,70,229,0.15); transition: all .2s;">
             Get Instant Access
         </a>
-        <div class="mt-3 text-sm text-gray-500 animate-fadeInUp delay-300">Learn. Anticipate. Win the interview.</div>
+
+        <div class="mt-3 text-sm text-gray-500 animate-fadeInUp delay-300">Learn. Anticipate Questions. Win the
+            interview.</div>
 
         <!-- Video Hero (wider) -->
         <div class="w-full max-w-5xl mx-auto mt-7 mb-4">
@@ -144,7 +145,8 @@
     <!-- Concepts Section -->
     <section id="concepts" style="padding: 2rem 0;">
         <div style="max-width: 700px; margin: 0 auto; padding: 0 1rem;">
-            <h2 style="font-size: 1.5rem; font-weight: bold; text-align: center; margin-bottom: 1.5rem;">
+            <h2
+                style="font-size: 1.5rem; font-weight: bold; text-align: center; margin-bottom: 1.5rem; color: #0F172A;">
                 Key System Design Concepts
             </h2>
             <ul style="list-style: disc; padding-left: 1.5rem; margin-bottom: 2rem;">
@@ -195,8 +197,7 @@
     <!-- Review Section -->
     <section class="py-10 sm:py-14 animate-fadeInUp delay-300">
         <div class="max-w-5xl mx-auto px-4 text-center">
-            <h2
-                class="text-xl sm:text-2xl font-bold mb-7 sm:mb-10 bg-gradient-to-r from-indigo-600 to-fuchsia-400 bg-clip-text text-transparent animate-fadeInDown">
+            <h2 class="text-xl sm:text-2xl font-bold mb-7 sm:mb-10 animate-fadeInDown" style="color: #0F172A;">
                 Hear From Students
             </h2>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
@@ -284,7 +285,7 @@
                 <div
                     class="bg-white rounded-2xl shadow-xl border border-indigo-100 p-7 sm:p-9 relative animate-fadeInUp flex flex-col items-center text-center">
                     <h2 class="text-xl sm:text-2xl font-bold mb-2 flex flex-col items-center gap-1">
-                        <span class="bg-gradient-to-r from-indigo-600 to-fuchsia-400 bg-clip-text text-transparent">
+                        <span style="color:#0F172A;">
                             Yearly Access
                         </span>
                         <span class="text-xl align-middle text-gray-900 font-bold">$53</span>
@@ -301,25 +302,34 @@
                         <li>1 year of updates included</li>
                     </ul>
                     <a href="https://buy.stripe.com/8wM7t7bts0FzdUcaEG"
-                        class="inline-block px-10 py-3 bg-gradient-to-r from-indigo-600 to-fuchsia-500 text-white rounded-md font-bold text-base shadow hover:scale-105 hover:shadow-lg transition focus:outline-none focus:ring-2 focus:ring-indigo-300">
+                        class="inline-block px-10 py-3 rounded-md font-bold text-base shadow hover:scale-105 hover:shadow-lg transition focus:outline-none focus:ring-2"
+                        style="background-color:#4F46E5;color:#fff;">
                         Start Yearly Access
                     </a>
                     <div class="text-xs text-gray-500 mt-3">Recurring yearly, cancel anytime.</div>
                 </div>
 
                 <!-- Lifetime Access Option -->
-                <div
-                    class="bg-white rounded-2xl shadow-xl border border-amber-100 p-7 sm:p-9 relative animate-fadeInUp flex flex-col items-center text-center">
-                    <h2 class="text-xl sm:text-2xl font-bold mb-2 flex flex-col items-center gap-1">
+                <div class="bg-white rounded-2xl shadow-2xl border-4 border-orange-400 p-7 sm:p-9 relative animate-fadeInUp flex flex-col items-center text-center scale-105"
+                    style="z-index:1; box-shadow: 0 10px 32px 0 rgba(255,140,0,0.13);">
+                    <!-- Preferable (popular) Badge -->
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2">
                         <span
-                            class="bg-gradient-to-r from-amber-500 via-fuchsia-400 to-indigo-400 bg-clip-text text-transparent">
+                            class="bg-orange-400 text-white text-xs font-bold uppercase tracking-wide px-4 py-1 rounded-full shadow"
+                            style="letter-spacing:0.03em;">
+                            Most Popular
+                        </span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold mb-2 flex flex-col items-center gap-1 mt-4">
+                        <span style="color:#0F172A;">
                             Lifetime Access
                         </span>
-                        <span class="text-xl align-middle text-gray-900 font-bold">$90</span>
+                        <span class="text-xl align-middle text-orange-600 font-bold">$90</span>
                         <span class="text-xs text-gray-500 font-medium">(pay once, own forever)</span>
                     </h2>
                     <p class="mb-4 sm:mb-5 subtle-p text-base">
-                        Get permanent, unlimited access to everything—one payment for life.<br>
+                        Get <span class="font-bold text-orange-600">permanent, unlimited access</span> to everything—one
+                        payment for life.<br>
                         <span class="font-semibold text-gray-800">100% money back if you're not satisfied.</span>
                     </p>
                     <ul
@@ -329,10 +339,11 @@
                         <li>No renewal required—one-time fee</li>
                     </ul>
                     <a href="https://buy.stripe.com/aFa28tduA4BheKpc0o6Ri01"
-                        class="inline-block px-10 py-3 bg-gradient-to-r from-amber-500 via-fuchsia-500 to-indigo-600 text-white rounded-md font-bold text-base shadow hover:scale-105 hover:shadow-lg transition focus:outline-none focus:ring-2 focus:ring-amber-300">
+                        class="inline-block px-10 py-3 rounded-md font-bold text-base shadow hover:scale-105 hover:shadow-lg transition focus:outline-none focus:ring-2"
+                        style="background-color:#fb923c;color:#fff;">
                         Get Lifetime Access
                     </a>
-                    <div class="text-xs text-gray-500 mt-3">No subscription. No extra fees. Instant lifetime access.
+                    <div class="text-xs text-gray-600 mt-3">No subscription. No extra fees. Instant lifetime access.
                     </div>
                 </div>
             </div>
@@ -342,8 +353,7 @@
     <!-- FAQ Section -->
     <section id="faq" class="py-10 sm:py-12 animate-fadeInUp delay-500">
         <div class="max-w-2xl mx-auto px-3 sm:px-4 bg-white rounded-lg shadow border border-indigo-50">
-            <h2
-                class="text-lg sm:text-xl font-bold mb-5 sm:mb-7 text-center pt-6 sm:pt-7 bg-gradient-to-r from-indigo-600 to-fuchsia-400 bg-clip-text text-transparent">
+            <h2 class="text-lg sm:text-xl font-bold mb-5 sm:mb-7 text-center pt-6 sm:pt-7" style="color: #0F172A;">
                 FAQ</h2>
             <div class="divide-y divide-gray-100">
                 <details class="py-5" open>
@@ -407,17 +417,7 @@
                     </p>
                 </details>
                 <!-- More FAQ entries added below -->
-                <details class="py-5">
-                    <summary
-                        class="cursor-pointer font-semibold text-gray-800 mb-1 flex items-center gap-2 select-none hover:text-indigo-600 transition">
-                        <span class="text-indigo-400">?</span>
-                        Is there a certificate of completion?
-                    </summary>
-                    <p class="text-gray-700 text-sm mt-2 ml-5 sm:ml-6">
-                        Yes! Upon finishing the course, you’ll receive a downloadable certificate to showcase your
-                        achievement.
-                    </p>
-                </details>
+
                 <details class="py-5">
                     <summary
                         class="cursor-pointer font-semibold text-gray-800 mb-1 flex items-center gap-2 select-none hover:text-indigo-600 transition">
@@ -450,16 +450,7 @@
                         Yes, we can provide invoices for business reimbursements. Contact us after purchase.
                     </p>
                 </details>
-                <details class="py-5">
-                    <summary
-                        class="cursor-pointer font-semibold text-gray-800 mb-1 flex items-center gap-2 select-none hover:text-indigo-600 transition">
-                        <span class="text-indigo-400">?</span>
-                        Are subtitles or transcripts available?
-                    </summary>
-                    <p class="text-gray-700 text-sm mt-2 ml-5 sm:ml-6">
-                        Yes, all core videos include English subtitles and downloadable transcripts.
-                    </p>
-                </details>
+
             </div>
         </div>
     </section>
